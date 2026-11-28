@@ -44,10 +44,10 @@ function nextWaveAir(){let n=0,a=0;try{for(const p of S.portals)for(const t of b
 function whatBuild(cfg){const deck=(S.deck||[]).filter(k=>TW[k]&&!TW[k].uniq);if(!deck.length)return null;const o=own(),cnt={};for(const t of o)cnt[t.type]=(cnt[t.type]||0)+1;
  const zone=zoneFor();const zu=o.filter(t=>t.zone===zone&&isU(t.type)).length;
  // soldados en cada zona (para parar a los enemigos y que la principal les pegue)
- const us=deck.filter(isU);if(us.length&&!zu&&o.length>=1)return{k:us[0],zone};
+ const air=nextWaveAir(),zd=o.filter(t=>t.zone===zone&&isDmg(t.type)).length;
+ const us=deck.filter(isU);if(us.length&&!zu&&zd>=1&&o.length>=(zone==='A'?1:4)&&air<.35)return{k:us[0],zone,alt:1};
  // apoyo (Altar o Dron) junto a la principal, una vez la haya
- const sp=deck.filter(isSup);if(sp.length&&mainOf(0)&&!o.some(t=>isSup(t.type))&&o.length>=4)return{k:sp[0],zone:mainOf(0).zone||'A'};
- const air=nextWaveAir();let dk=deck.filter(isDmg);if(!dk.length)dk=deck;
+ const sp=deck.filter(isSup);if(sp.length&&mainOf(0)&&!o.some(t=>isSup(t.type))&&o.length>=4)return{k:sp[0],zone:mainOf(0).zone||'A',alt:1};let dk=deck.filter(isDmg);if(!dk.length)dk=deck;
  // «apostar por 2-3 torres»: de las de daño, las 2-3 que mejor rinden (daño por oro invertido), y la principal la primera
  // de las que ya rinden, la que mejor; pero cubriendo antes los huecos (área y un objetivo, los tres tipos de daño, control)
  // y sin pasar de 2-3 tipos de torre de daño («apostar por 2-3 torres»)
@@ -57,8 +57,8 @@ function whatBuild(cfg){const deck=(S.deck||[]).filter(k=>TW[k]&&!TW[k].uniq);if
  const sc=k=>{let s=(k===mt?3:0)-(cnt[k]||0)*1.5;
   if(isArea(k)&&!bd.some(isArea))s+=8;if(!isArea(k)&&!bd.some(x=>!isArea(x)))s+=6;if(!dts.has(TW[k].dt))s+=6;if(isCtrl(k)&&!bd.some(isCtrl)&&o.length>=3)s+=5;
   if(bset.has(k)&&avg)s+=2*perf(k)/avg;if(bset.size>=3&&!bset.has(k))s-=6;
-  if(air>.25&&!hitsAir(k))s-=8;if(air>.25&&hitsAir(k))s+=2;return s+R();};
- return{k:dk.slice().sort((a,b)=>sc(b)-sc(a))[0],zone};}
+  if(air>.25&&!hitsAir(k))s-=8+air*20;if(air>.25&&hitsAir(k))s+=2+air*10;return s+R();};
+ return{k:dk.slice().sort((a,b)=>sc(b)-sc(a))[0],zone,ord:dk.slice().sort((a,b)=>sc(b)-sc(a))};}
 // ---- zonas: A lejos del núcleo (la primera) y B cerca del núcleo (para lo que se escapa) ----
 function zoneFor(){const o=own();if(o.length<2)return'A';const a=o.filter(t=>t.zone==='A').length,b=o.filter(t=>t.zone==='B').length;return b<Math.round((a+b+1)*.4)?'B':'A';}
 function band(z,f,mf){const r=f/mf;return z==='B'?(r<=.4?1:.2):(r>=.35&&r<=.92?1:r>.92?.5:.2);}
@@ -72,9 +72,12 @@ function spotScore(q,k,zone,mf,air){const T=TW[k],rg=T.range;let s=0;
  if(isU(k))s+=Math.min(30,dCoverArea(pc)*.5);
  return s;}
 const dCoverArea=pc=>{let n=0;for(const[x,y]of pc)n+=dCover(x,y)>0?1:0;return n;};
-function tryBuild(cfg,w){if(!w)return false;const T=TW[w.k],c=S.half?Math.ceil(T.cost/2):T.cost;if(S.gold<c)return false;const mf=maxF(),air=nextWaveAir();
- let b=null;for(const q of spots()){const v=spotScore(q,w.k,w.zone,mf,air);if(v>0&&(!b||v>b.v))b={...q,v};}if(!b)return false;
- const g0=S.gold,n0=S.list.length;S.tsel=w.k;build(b.x,b.y);S.tsel=null;if(S.list.length>n0){S.list[S.list.length-1].zone=w.zone;}return S.gold<g0;}
+function build1(k,zone,mf,air){const T=TW[k],c=S.half?Math.ceil(T.cost/2):T.cost;if(S.gold<c)return 0;
+ let b=null;for(const q of spots()){const v=spotScore(q,k,zone,mf,air);if(v>0&&(!b||v>b.v))b={...q,v};}if(!b)return -1;
+ const g0=S.gold,n0=S.list.length;S.tsel=k;build(b.x,b.y);S.tsel=null;if(S.list.length>n0){S.list[S.list.length-1].zone=zone;}return S.gold<g0?1:-1;}
+// si la elegida no tiene sitio (p. ej. el Altar sin torres de daño a su alcance), prueba la siguiente; si no llega el oro, espera
+function tryBuild(cfg,w){if(!w)return false;const mf=maxF(),air=nextWaveAir();const ks=[w.k,...(w.ord||(S.deck||[]).filter(k=>TW[k]&&isDmg(k))).filter(k=>k!==w.k)];
+ for(const k of ks){const r=build1(k,w.zone,mf,air);if(r===1)return true;if(r===0&&!w.alt)return false;}return false;}
 // ---- gastar el oro ----
 function spend(cfg){let guard=0;if(window.BOTDECK)S.deck=window.BOTDECK.slice();
  while(guard++<60){const o=own(),target=tgtN(cfg);let did=false;
@@ -88,7 +91,8 @@ function spend(cfg){let guard=0;if(window.BOTDECK)S.deck=window.BOTDECK.slice();
   if(!did&&!pend){ // habilidades de las principales y, si sobra, subir el resto (de la más barata a la más cara)
    for(let i=0;i<need&&!did;i++){const m=mainOf(i);const st=m&&stepOf(m,cfg);if(st&&S.gold>=st.c){const g0=S.gold;st.f();did=S.gold<g0;}}
    if(!did&&S.gold>=minC*(cfg.sobra||1.5)){const ups=[];for(const t of o){if((S.botM||[]).includes(t))continue;if(t.lvl>=3)continue;ups.push({c:upCost(TW[t.type],t.lvl+1),t});}
-    ups.sort((a,b)=>a.c-b.c);const u=ups[0];if(u&&S.gold-u.c>=minC*.5){const g0=S.gold;upgrade(u.t);did=S.gold<g0;}}}
+    ups.sort((a,b)=>a.c-b.c);const u=ups[0];if(u&&S.gold-u.c>=minC*.5){const g0=S.gold;upgrade(u.t);did=S.gold<g0;}}
+   if(!did&&S.gold>=minC*3)did=tryBuild(cfg,whatBuild(cfg));} // con mucho oro parado y nada que subir, otra torre
   if(!did)break;}}
 // ---- ofertas: torres, reliquias, eventos ----
 function towerScore(k){const deck=(S.deck||[]).filter(x=>TW[x]&&!TW[x].uniq);let s=0;
@@ -165,12 +169,12 @@ function relics(mf){if(!S.relics.length)return;const h=hard(mf);
   if(id==='crystal'){if(S.hp<=17){useRelic(id);S.botLog.act.push(id+'@'+S.round);}continue;}
   if(id==='hammer'||id==='coin'||id==='scale'||id==='map'||id==='square'||id==='mimic'||id==='idol')continue; // económicas y raras: se dejan con su pasivo
   if(!h)continue;
-  if(AIMR.includes(id)){let c=null;if(id==='barricade'){const e=escapes(mf)[0];if(!e)continue;c=pathNear(Math.round(e.x),Math.round(e.y));}
+  let c=null;if(id==='barricade'){const e=escapes(mf)[0];if(!e)continue;c=pathNear(Math.round(e.x),Math.round(e.y));}
    else if(id==='harpoon'){const f=S.enemies.filter(e=>e.hp>0&&ET[e.t].fly);if(f.length<3)continue;c={x:Math.round(f[0].x),y:Math.round(f[0].y)};}
    else if(id==='quiver'){const m=mainOf(0);if(!m)continue;c={x:m.x,y:m.y};}
-   else{const cl=cluster(1.5*K);if(!cl||cl.n<4)continue;c={x:Math.round(cl.e.x),y:Math.round(cl.e.y)};}
-   if(!c)continue;useRelic(id);if(S.aim===id){aimAt(c);S.botLog.act.push(id+'@'+S.round);}continue;}
-  useRelic(id);S.botLog.act.push(id+'@'+S.round);}}
+   else{const cl=cluster(1.5*K);if(cl&&cl.n>=4)c={x:Math.round(cl.e.x),y:Math.round(cl.e.y)};}
+  useRelic(id);if(S.aim===id){if(!c){S.aim=null;continue;}aimAt(c);}
+  const st=S.rs[id];if(st&&(st.cd>0||st.t>0))S.botLog.act.push(id+'@'+S.round);}}
 // ---- partida ----
 window.BOTP={play(cfg){
  cfg=cfg||{};const out={rounds:[],res:null};startGame(cfg.rounds||15);chooseHero(cfg.hero||'reinhart');if(window.BOTDECK)S.deck=window.BOTDECK.slice();
