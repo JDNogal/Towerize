@@ -1,7 +1,7 @@
 // Habilidades de los enemigos normales (v291): embeleso de la Súcubo, interferencia del Pirata, golpes de campeón, disparos en arco y Girocóptero
 const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const errs=[];
 const p=await b.newPage({viewport:{width:1280,height:720}});p.on('pageerror',e=>errs.push(e.message));
-await p.addInitScript(()=>{try{localStorage.clear();localStorage.setItem('rt-tutchoice','skip');}catch(e){}});
+await p.addInitScript(()=>{try{localStorage.clear();localStorage.setItem('rt-tutchoice','skip');localStorage.setItem('rt-guia','1');}catch(e){}});
 await p.goto('file://'+process.argv[2]);await p.waitForTimeout(800);
 const r=await p.evaluate(()=>{const out={};INTRO.on=false;STO.intro=1;OPT.hints=false;OPT.eter=false;let sol=[];
  for(let tr=0;tr<8&&sol.length<3;tr++){startGame(15);chooseHero('reinhart');if(DLG.on)dlgEnd();S.chests={};S.evts={};RL.open=false;HQ.q=[];
@@ -11,11 +11,12 @@ const r=await p.evaluate(()=>{const out={};INTRO.on=false;STO.intro=1;OPT.hints=
  S.tsel='bastion';build(sol[0][0],sol[0][1]);const bt=S.list[S.list.length-1];S.tsel='arrow';build(sol[1][0],sol[1][1]);const ar=S.list[S.list.length-1];
  for(const p of S.portals){p.sq=[];p.sqm=[];p.plan={norm:0,fast:0,tank:0,custodian:0,mini:0,elite:0,boss:0};}startWave();S.enemies=[];const mk=(t,x,y)=>{const e={t,x,y,tx:Math.round(x),ty:Math.round(y),hp:500,max:500,fx:{}};S.enemies.push(e);return e;};
  const sd=bt.sd;for(const s of sd){s.x=bt.x;s.y=bt.y;s.hp=s.max;}
- // Súcubo
- const su=mk('warlock',bt.x+1,bt.y);for(let i=0;i<70;i++)eSkillsTick(.05);out.charm=sd.some(s=>s.charm);
+ // Súcubo (v369: los soldados, en la celda de camino más cercana a su torre, como en partida; con casillas de 5×5 el centro de la torre puede quedar a más de 4 celdas del camino y el embelesado no tendría dónde aparecer)
+ const PC=(()=>{let b=null,bd=1e9;for(let y=0;y<N;y++)for(let x=0;x<N;x++){if(S.cells[y][x]!==2)continue;const f=S.field[y]&&S.field[y][x];if(f==null||!isFinite(f)||f<0)continue;const d=Math.hypot(x-bt.x,y-bt.y);if(d<bd){bd=d;b={x,y};}}return b;})();for(const s of sd){s.x=PC.x;s.y=PC.y;}
+ const su=mk('warlock',PC.x+1,PC.y);for(let i=0;i<70;i++)eSkillsTick(.05);out.charm=sd.some(s=>s.charm);
  const c=sd.find(s=>s.charm);out.free=!!c;let seen=false;withoutCharmed(()=>{seen=bt.sd.includes(c);});out.hidden=!seen;
  out.thrall=S.enemies.some(e=>e.t==='thrall'&&e.ths===c);for(let i=0;i<230;i++)eSkillsTick(.05);out.release=c&&!c.charm&&!S.enemies.some(e=>e.t==='thrall'&&e.ths===c);
- for(const s of sd){s.hp=s.max;s.charm=null;s.x=bt.x;s.y=bt.y;}su.chc=0;eSkillsTick(.05);const c2=sd.find(s=>s.charm);if(c2){const pr=c2.charm.e;pr.hp=0;S.enemies=S.enemies.filter(e=>e!==pr);eSkillsTick(.05);out.thKill=c2.hp<=0&&!c2.charm;c2.hp=c2.max;c2.rt=0;}else out.thKill=false;S.enemies=[];
+ for(const s of sd){s.hp=s.max;s.charm=null;s.x=PC.x;s.y=PC.y;}su.chc=0;eSkillsTick(.05);const c2=sd.find(s=>s.charm);if(c2){const pr=c2.charm.e;pr.hp=0;S.enemies=S.enemies.filter(e=>e!==pr);eSkillsTick(.05);out.thKill=c2.hp<=0&&!c2.charm;c2.hp=c2.max;c2.rt=0;}else out.thKill=false;S.enemies=[];
  // Pirata
  const hk=mk('hack',ar.x+1,ar.y);for(let i=0;i<64;i++)eSkillsTick(.05);out.jam=ar.jam>0&&hk.jc>0;out.jamRate=stats(ar).rate<.01;S.enemies=[];for(let i=0;i<10;i++)eSkillsTick(.05);out.jamStays=ar.jam>0;for(let i=0;i<120;i++)eSkillsTick(.05);out.unjam=!(ar.jam>0);
  // golpe de campeón

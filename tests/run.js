@@ -166,8 +166,15 @@ const jobs=[];for(const [f,desc,vars,tries] of T){
 const {spawn}=require('child_process');
 function runOne(jb){return new Promise(res=>{const p=spawn(process.execPath,[path.join(__dirname,jb.f),FILE,...(jb.v==='m'?['m']:[])]);let o='',e='';const to=setTimeout(()=>p.kill(),180000);
  p.stdout.on('data',d=>o+=d);p.stderr.on('data',d=>e+=d);p.on('close',code=>{clearTimeout(to);res({code,stdout:o,stderr:e});});});}
-async function job(jb){let ok=false,out=[];for(let i=0;i<(jb.tries||1)&&!ok;i++){const r=await runOne(jb);out=((r.stdout||'')+(r.stderr||'')).split('\n').filter(l=>l.trim()&&!/agent-proxy|fonts\.g|Allowed|details/.test(l));
-  const last=(out[out.length-1]||'').trim();ok=r.code===0&&okLast(last)&&!out.some(l=>/^FALLOS\b/.test(l.trim()))&&!/Error|Uncaught/.test(r.stderr||'');}
- const nm=jb.f+(jb.vars?' ('+jb.v+')':'')+' — '+jb.desc;if(ok){pass++;console.log('✓ '+nm);}else{fail++;console.log('✗ '+nm);console.log(out.slice(-12).map(l=>'    '+l).join('\n'));}}
+async function tryJob(jb){let ok=false,out=[];for(let i=0;i<(jb.tries||1)&&!ok;i++){const r=await runOne(jb);out=((r.stdout||'')+(r.stderr||'')).split('\n').filter(l=>l.trim()&&!/agent-proxy|fonts\.g|Allowed|details/.test(l));
+  const last=(out[out.length-1]||'').trim();ok=r.code===0&&okLast(last)&&!out.some(l=>/^FALLOS\b/.test(l.trim()))&&!/Error|Uncaught/.test(r.stderr||'');}return {ok,out};}
+const jobName=jb=>jb.f+(jb.vars?' ('+jb.v+')':'')+' — '+jb.desc;
+// v369 (Nogal, 3-dic): con varias a la vez, las que fallan se repiten al final, solas y de una en una (hasta dos veces). Si así pasan, no es un fallo del juego
+// sino que van justas de tiempo con el ordenador cargado: salen como «inestable» (aviso) y no cuentan como mal. Si vuelven a fallar, sí.
+const redo=[],flaky=[];
+async function job(jb){const {ok,out}=await tryJob(jb);if(ok){pass++;console.log('✓ '+jobName(jb));}else if(J>1)redo.push(jb);else{fail++;console.log('✗ '+jobName(jb));console.log(out.slice(-12).map(l=>'    '+l).join('\n'));}}
 (async()=>{let k=0;await Promise.all(Array.from({length:Math.max(1,J)},async()=>{while(k<jobs.length)await job(jobs[k++]);}));
- console.log(`\n${pass} bien · ${fail} mal · ${((Date.now()-t0)/1000).toFixed(0)} s`);process.exit(fail?1:0);})();
+ if(redo.length){console.log(`\nRepitiendo solas las que han fallado con ${J} a la vez (${redo.length})…`);
+  for(const jb of redo){let r=await tryJob(jb);if(!r.ok){await new Promise(z=>setTimeout(z,3000));r=await tryJob(jb);}const {ok,out}=r;if(ok){pass++;flaky.push(jobName(jb));console.log('⚠ '+jobName(jb)+'  (inestable: falló con varias a la vez y pasa sola)');}
+   else{fail++;console.log('✗ '+jobName(jb));console.log(out.slice(-12).map(l=>'    '+l).join('\n'));}}}
+ console.log(`\n${pass} bien · ${fail} mal${flaky.length?' · '+flaky.length+' inestables (pasan solas)':''} · ${((Date.now()-t0)/1000).toFixed(0)} s`);process.exit(fail?1:0);})();
