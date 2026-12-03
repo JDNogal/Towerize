@@ -57,7 +57,7 @@ function renderHeroPick(){if(typeof LB!=='undefined'&&LB.open&&LB.area==='prep')
 function heroSheet(id){const D=HEROES[id],b=D.base,R=RELIC[D.relic],lk=D.lockTxt;
  const bar=(l,v,c)=>`<div class="hbar"><span>${l}</span><span class="bt"><span class="bf" style="width:${Math.round(Math.min(1,v)*100)}%;background:${c}"></span></span></div>`;
  return lk?`<div class="hnm">???</div><div class="hcl">???</div><div class="hsec">🔒 Héroe bloqueado</div><small class="hds">${HUNL[id]?achLink(HUNL[id]):D.lockTxt}</small>`:
-  `<div class="hnm">${D.n}<small>Récord: Nv ${HLV[id]||1}</small></div><div class="chips">${(D.tags||[]).filter(t=>t!=='Cuerpo a cuerpo'&&t!=='A distancia').map(t=>`<span>${t}</span>`).join('')}</div><div class="hcl">${D.role} · ${D.ranged?'A distancia':'Cuerpo a cuerpo'}</div>`+
+  `<div class="hnm">${D.n}<small>Récord: Nv ${HLV[id]||1}</small></div><div class="chips">${(D.tags||[]).filter(t=>t!=='Cuerpo a cuerpo'&&t!=='A distancia'&&t!=='Alcance corto').map(t=>`<span>${t}</span>`).join('')}</div><div class="hcl">${D.role} · ${hClase(D)}</div>`+
   `<p class="hds">${D.d}</p>`+bar('Vida',b.hp/HMX.hp,'#6fe07a')+bar('Daño',b.dmg/b.cd*(D.area?1.3:1)/HMX.dp,'#e0605a')+bar('Alcance',(b.range||.5)/HMX.rg,'#5ab4ff')+
   (HAB[id]?`<div class="hsec">Habilidades</div><div class="habs">${[['b',1],['p4',4],['p8',8],['u',10]].map(([k2,l])=>`<span data-tip="habp:${id}.${k2}">${HAB[id][k2].ic}<em>${l}</em></span>`).join('')}</div>`:'')+
   `<div class="hsec">Reliquia inicial</div><div class="hrl"><span class="ri" style="background:${R.col}">${R.ic}</span><div style="flex:1;min-width:0"><b>${R.n}</b>${rdesc(R.id)}</div></div>`+
@@ -67,7 +67,7 @@ function renderHeroPickC(){const el=$('relic'),ids=HIDS();if(!ids.includes(RL.hs
  const bar=(l,v,c)=>`<div class="hbar"><span>${l}</span><span class="bt"><span class="bf" style="width:${Math.round(Math.min(1,v)*100)}%;background:${c}"></span></span></div>`;
  const roster=ids.map(h=>{const L=!!HEROES[h].lockTxt;return `<button class="rt${h===id?' on':''}${L?' lk':''}" data-a="hgo" data-id="${h}" title="${L?'???':HEROES[h].n}">${portrait(h,1,L)}${L?'<span class="lc">🔒</span>':''}</button>`;}).join('');
  const info=lk?`<div class="hnm">???</div><div class="hcl">???</div><div class="hsec">🔒 Héroe bloqueado</div><small class="hds">${HUNL[id]?achLink(HUNL[id]):D.lockTxt}</small>`:
-  `<div class="hnm">${D.n}<small>Récord: Nv ${HLV[id]||1}</small></div><div class="chips">${(D.tags||[]).filter(t=>t!=='Cuerpo a cuerpo'&&t!=='A distancia').map(t=>`<span>${t}</span>`).join('')}</div><div class="hcl">${D.role} · ${D.ranged?'A distancia':'Cuerpo a cuerpo'}</div>`+
+  `<div class="hnm">${D.n}<small>Récord: Nv ${HLV[id]||1}</small></div><div class="chips">${(D.tags||[]).filter(t=>t!=='Cuerpo a cuerpo'&&t!=='A distancia'&&t!=='Alcance corto').map(t=>`<span>${t}</span>`).join('')}</div><div class="hcl">${D.role} · ${hClase(D)}</div>`+
   `<p class="hds">${D.d}</p>`+bar('Vida',b.hp/HMX.hp,'#6fe07a')+bar('Daño',b.dmg/b.cd*(D.area?1.3:1)/HMX.dp,'#e0605a')+bar('Alcance',(b.range||.5)/HMX.rg,'#5ab4ff')+
   (HAB[id]?`<div class="hsec">Habilidades</div><div class="habs">${[['b',1],['p4',4],['p8',8],['u',10]].map(([k2,l])=>`<span data-tip="habp:${id}.${k2}">${HAB[id][k2].ic}<em>${l}</em></span>`).join('')}</div>`:'')+
   `<div class="hsec">Reliquia inicial</div><div class="hrl"><span class="ri" style="background:${R.col}">${R.ic}</span><div style="flex:1;min-width:0"><b>${R.n}</b>${rdesc(R.id)}</div></div>`+
@@ -82,7 +82,7 @@ function renderHeroPickOld(){
  el.innerHTML=`<div class="hpk" style="--hc:${D.col}"><div class="hpt"><button class="hback" data-a="menu">← Menú principal</button><b>Elige a tu héroe</b> <small>· te acompaña toda la partida; recibes su reliquia inicial y empiezas con su mazo.</small></div>`+
   `<div class="hlay"><button class="harr" data-a="hnav" data-v="-1" aria-label="Héroe anterior">‹</button>`+
   `<div class="hcols${anim}${lk?' hlock':''}">`+
-   `<div class="hleft"><div class="hport">${portrait(id,0,1)}</div><div class="hname">${lk?'???':D.n}</div><div class="hcls">${lk?'???':D.role+' · '+(D.ranged?'A Distancia':'Cuerpo a Cuerpo')}</div>`+
+   `<div class="hleft"><div class="hport">${portrait(id,0,1)}</div><div class="hname">${lk?'???':D.n}</div><div class="hcls">${lk?'???':D.role+' · '+hClase(D,1)}</div>`+
     (lk?'':`<div class="hbars">${bar('Vida',b.hp/HMX.hp,'#6fe07a')+bar('Daño',b.dmg/b.cd*(D.area?1.3:1)/HMX.dp,'#e0605a')+bar('Alcance',(b.range||.5)/HMX.rg,'#5ab4ff')}</div>`)+
     (HAB[id]&&!lk?`<div class="hpabs">${[['b',1],['p4',4],['p8',8],['u',10]].map(([k2,l])=>`<div class="hpab" data-tip="habp:${id}.${k2}"><span class="habi">${HAB[id][k2].ic}</span><span class="hpn">${HAB[id][k2].n}</span><span class="hpl">Nv ${l}</span></div>`).join('')}</div>`:'')+
     `<div class="hdots" title="Héroe ${ids.indexOf(id)+1} de ${ids.length}">${ids.map(h=>`<button class="hdot${h===id?' on':''}" data-a="hgo" data-id="${h}" title="${HEROES[h].lockTxt?'???':HEROES[h].n}"></button>`).join('')}</div>`+

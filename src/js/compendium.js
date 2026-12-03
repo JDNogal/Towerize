@@ -39,7 +39,7 @@ function uniqGlance(k,cur){const T=TW[k],src='shop:'+k,full=uniqInfo(null,k,cur)
 function heroGlance(id){const D=HEROES[id],x=hsAt(id,1),src='hero:'+id,R2=RELIC[D.relic],hs=Object.keys(HEROES).map(h=>hsAt(h,1)),mx=k=>Math.max(...hs.map(o=>o[k]));
  const mr=Math.max(...Object.keys(HEROES).map(h=>HEROES[h].ranged?HEROES[h].base.range:0)),mrate=Math.max(...hs.map(o=>1/o.cd));
  return `<div class="cport">${portrait(id)}</div><div class="ttl"><b>${D.n}</b></div><div class="gbody">`+gRow(kst('hhp','Vida',src),'chp',x.hp,mx('hp'),Math.round(x.hp))+gArm(Math.round(x.ap),0,src)+gRow(kst('hdmg','Daño',src),'cd',x.dmg,mx('dmg'),f(x.dmg))+
-  gRow(kst('hcd','Enfriamiento',src),'ccl',1/x.cd,mrate,f(x.cd)+' s')+gTxt('Ataque','',D.ranged?'A distancia':'Cuerpo a cuerpo')+
+  gRow(kst('hcd','Enfriamiento',src),'ccl',1/x.cd,mrate,f(x.cd)+' s')+gTxt('Ataque','',hClase(D))+
   gTxt(kst('hrel','Reliquia inicial',src),'cf',kw('rl_'+D.relic,R2.ic+' '+R2.n,src,'st'))+'</div>';}
 const EFAM=[['Guerreros',['norm','vet','champ']],['Rápidos',['fast','runner','raider']],['Tanques',['tank','armored']],['Voladores',['bat','harpy','griffin']],['A distancia',['sling','javelin']],['Místicos',['acolyte','warlock']],['Apoyo',['custodian','shaman']],['Élites',['mini','elite']],['Jefes',['bob','boss']],['Lobos',['cub','greyw','bigw']],['Dragones',['momdrg']]];
 const ehp1=k=>{const E=ET[k];return Math.round(E.hf?E.hf*hpR(1):HP0*HPOLD(1)*E.hp);},ecore=k=>['boss','bob'].includes(k)?20:ET[k].dmg;

@@ -170,6 +170,7 @@ function unitCombat(dt){
  for(const s of SL){
   if(s.H&&s.H.def.ranged){heroShoot(s,dt);continue;}
   if(s.rng){unitShoot(s,dt);continue;}
+  if(s.H&&s.H.def.hyb&&!s.fight&&heroHyb(s,dt))continue;/* wip: Yrsa, híbrida */
   if(!s.en){uRegen(s,dt);continue;}
   if(!s.fight){s.cd=0;continue;}
   const t=s.tw,st=stats(t);s.cd-=dt;let n=0;
@@ -191,6 +192,14 @@ function unitCombat(dt){
  for(const b of S.barr)for(const e of S.enemies)if(e.hp>0&&!isFly(e)&&segD(e.x+.5,e.y+.5,b.seg)<=1.1){e.stopped=true;if(!e.bq){e.bq=1;RS('barricade').n++;}}
 }
 // Sylvana: dispara desde su posición al enemigo más cercano dentro de su alcance; si uno la alcanza, lo bloquea y le pega cuerpo a cuerpo con la mitad de daño.
+// wip (Nogal, 3-dic) · héroe híbrido (Yrsa): mientras no pelea cuerpo a cuerpo, lanza su ataque a quien tenga a hyb casillas (también voladores),
+// con el daño entero y alternando fuego y hielo como sus golpes; al llegar el enemigo, sigue a golpes (sin el castigo de los de a distancia)
+function heroHyb(s,dt){const H=s.H,t=s.tw,st=stats(t),R=H.def.hyb*K;let tg=s.en&&s.en.hp>0&&Math.hypot(s.en.x-s.x,s.en.y-s.y)<=R?s.en:null;
+ if(!tg){let bd=R;for(const e of S.enemies)if(e.hp>0&&!(ET[e.t].dodge&&!(e.gpin>0))&&!(e.hk>0)&&!(typeof camoHid==='function'&&camoHid(e))){const d=Math.hypot(e.x-s.x,e.y-s.y);if(d<=bd){bd=d;tg=e;}}}
+ if(!tg)return false;s.cd-=dt;let n=0;
+ while(s.cd<=0&&n++<4){s.cd+=1/st.rate;const crit=Math.random()<st.crit+mkB(tg),dm=st.dmg*(crit?st.critm:1);s.alt=!s.alt;const fire=s.alt;
+  S.proj.push({x:s.x,y:s.y,e:tg,tx:tg.x,ty:tg.y,vx:0,vy:0,dm,dt:H.def.dt||'elem',src:t,sp:14,area:0,slow:0,pen:st.pen,col:fire?'#ff7a3c':'#9fe4ff',crit,yfx:e=>{if(fire)addBurn(e,t,2);else addChill(e,t,2);S.fx.push({x:e.x,y:e.y,t:.15,m:.15,r:.35*K,col:fire?'#ff7a3c':'#9fe4ff'});}});}
+ return true;}
 function heroShoot(s,dt){const H=s.H,t=s.tw,st=stats(t);s.cd-=dt;let tg=s.fight?s.en:null;
  if(!tg){let bd=st.range;for(const e of S.enemies)if(e.hp>0&&!(ET[e.t].dodge&&!(e.gpin>0))&&!(e.hk>0)){const d=Math.hypot(e.x-s.x,e.y-s.y);if(d<=bd){bd=d;tg=e;}}}
  if(!tg){s.cd=Math.max(s.cd,0);if(!s.en)uRegen(s,dt);return;}

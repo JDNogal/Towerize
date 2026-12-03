@@ -6,7 +6,7 @@
 // una o dos líneas por héroe, como mucho
 var HDESC1={reinhart:'Caballero cuerpo a cuerpo: aguanta en primera línea y frena a varios enemigos a la vez.',
  sylvana:'Arquera élfica: dispara rápido y desde lejos.',radagast:'Mago enano: golpes lentos de daño mágico a distancia.',
- yrsa:'Guerrera cuerpo a cuerpo que alterna golpes de fuego y de hielo.',korr:'Luchador cuerpo a cuerpo de daño mágico, muy duro contra la magia.',
+ yrsa:'Lanza fuego y hielo a los que se acercan y, cuando llegan, sigue a golpes.',korr:'Luchador cuerpo a cuerpo de daño mágico, muy duro contra la magia.',
  ferro:'Robot que dispara daño elemental a distancia.',kai:'Asesina muy rápida: mucho daño a un solo objetivo, poco aguante.',vega:'Tiradora de largo alcance con su dron.'};
 // la tercera tarjeta de cada héroe (lo que más lo distingue); sin dato: Rango los de distancia y Armadura los de cuerpo a cuerpo
 var HST3={reinhart:'ap',yrsa:'ap',korr:'mr',kai:'spd',sylvana:'rng',radagast:'rng',ferro:'rng',vega:'rng'};
@@ -48,7 +48,7 @@ function heroInfo(id,quiet){
  const k3k=HST3[id]||(D.ranged?'rng':'ap');
  let more=(k3k!=='ap'&&arm>0?R('cph',kst('aphys','Armadura',src),armTxt(Math.round(arm*10)/10)):'')+(k3k!=='mr'&&(amr>0||D.mr)?R('cmg',kst('umr','Resistencia mágica',src),armTxt(amr+(D.mr||0))):'')+
   (D.ranged?R('cd',kst('hmel','Daño cuerpo a cuerpo',src),f(x.dmg*HMELEE)):'')+R(dt.cls,kst('dtype','Tipo de daño',src),dt.n)+(D.area?R('ca',kst('harea','Área',src),cas(D.area)+' de radio'):'')+objRow(!D.ranged,src)+
-  (D.ranged&&k3k!=='rng'?R('cg',kst('hrng','Rango',src),cas(D.base.range)):'')+(HFX[id]?R('cf','Efectos',HFX[id](src)):'')+R('',kst('hblk','Corpulencia',src),D.w>1?'Bloquea hasta '+D.w:'1')+
+  (D.ranged&&k3k!=='rng'?R('cg',kst('hrng','Rango',src),cas(D.base.range)):'')+(D.hyb?R('cg',kst('hrng','Rango',src),cas(D.hyb)+' · de cerca, a golpes'):'')+(HFX[id]?R('cf','Efectos',HFX[id](src)):'')+R('',kst('hblk','Corpulencia',src),D.w>1?'Bloquea hasta '+D.w:'1')+
   (k3k!=='spd'?R('cs',kst('espd','Velocidad',src),cas(D.spd)+'/s'):'')+`<small style="margin:0 0 2px">En combate se mueve un ${Math.round((1-COMBM)*100)}% más lento.</small>`+
   (!H&&quiet===1?R('cf',kst('hxp','Experiencia por nivel',src),xpNeed(2)+' → '+xpNeed(10)):'')+
   `<small>Nv ${HLMAX}: ${Math.round(x10.hp)} de vida, ${f(x10.dmg)} de daño, ${f(x10.ap)} de armadura.</small>`;
