@@ -25,6 +25,7 @@ const r=await p.evaluate(()=>{const out={};INTRO.on=false;STO.intro=1;OPT.hints=
  {const R0=ROUNDS;ROUNDS=20;S.round=15;out.jefe15=storyBoss()==='kgob';ROUNDS=R0;}
  // partida 3 de la Distópica y partida 4 (sin oleadas fijas)
  E0=setup(2,3);out.key23=olfKey()==='2-3';S.round=15;out.jefe23=storyBoss()==='symb';
+ {E0=setup(1,1);S.round=10;const a=killGoldF('norm');const f=OLFORO['1-1'][10];out.oroF=f>1&&olfOro()===f;E0=setup(1,4);S.round=10;out.oroF=out.oroF&&olfOro()===1&&Math.abs(a/killGoldF('norm')-f)<1e-6;}
  E0=setup(1,4);out.sin4=olfKey()===null;S.round=8;S.ends=E0.slice();makePortals(null);out.gen4=keysOf().length>0;
  // las élites con escolta y las versiones de tamaño no salen en el generador
  {let bad=0;for(let i=0;i<30;i++)for(const k of waveSquads(12))if(SQUADS[k].fija)bad++;out.fija=bad===0;}
@@ -37,5 +38,5 @@ const r=await p.evaluate(()=>{const out={};INTRO.on=false;STO.intro=1;OPT.hints=
 const f=[];const ck=(c,m)=>{if(!c)f.push(m);};
 ck(r.key,'la partida 1 de la Fantástica no usa sus oleadas fijas');ck(r.r1,'la ronda 1 no son dos Patrullas con respiro');ck(r.otra,'el Tropel de la ronda 2 no sale por otra salida');ck(r.vacios,'hay portales abiertos sin enemigos');
 ck(r.elite,'la ronda 4 no trae la Banda del Troll (o trae élites sueltas)');ck(r.nv,'en la 12 no salen Nv 2, Nv 3 y la Patrulla grande');ck(r.salen,'la oleada no sale entera ('+r.salenTxt+')');ck(r.jefe15,'la ronda 15 de la partida larga no trae al Rey Goblin');
-ck(r.key23&&r.jefe23,'la partida 3 de la Distópica no usa sus oleadas o su jefe');ck(r.sin4&&r.gen4,'la partida 4 no usa el generador');ck(r.fija,'élites con escolta o versiones de tamaño en el generador');ck(r.hp,'la vida no crece por ronda');ck(r.oro,'el oro no sube igual que la vida');ck(r.tick,'las Garrapatas pegadas a una torre sola atascan la oleada');
+ck(r.key23&&r.jefe23,'la partida 3 de la Distópica no usa sus oleadas o su jefe');ck(r.sin4&&r.gen4,'la partida 4 no usa el generador');ck(r.fija,'élites con escolta o versiones de tamaño en el generador');ck(r.hp,'la vida no crece por ronda');ck(r.oro,'el oro no sube igual que la vida');ck(r.oroF,'el oro de las oleadas fijas no lleva su multiplicador por ronda (o se aplica en la partida 4)');ck(r.tick,'las Garrapatas pegadas a una torre sola atascan la oleada');
 console.log(f.length?'FALLOS '+JSON.stringify(f)+' '+JSON.stringify(r):'oleadas fijas ok');console.log(errs.length?'ERRS '+JSON.stringify(errs):'ERRS []');await b.close();})();

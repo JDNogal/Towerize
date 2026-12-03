@@ -8,6 +8,11 @@
 // (makePortals con su escuadrón qjefe_*), y es el de la partida, no el Grupo de élites (storyBoss en jefes.js).
 const OLFRESP=5,OLFSW=7;/* segundos de un respiro (×1 o ×2) y entre escuadrones de un enjambre */
 function olfKey(){if(typeof S==='undefined'||!S||S.tut||typeof OLF==='undefined')return null;const era=S.era===2?2:1,n=era===2?(STO.bb||0):(STO.p||0);if(n>=3)return null;const k=era+'-'+(n+1);return OLF[k]?k:null;}
+// oro: las oleadas fijas siguen una curva más floja (menos enemigos), pero el oro de cada ronda es el mismo que con el generador de la v366
+// (Nogal, 3-dic). Multiplicador del oro por enemigo en cada ronda (1-14; la 15 y desde la 16, ×1), medido matando toda la oleada
+// (media de 12 partidas de la v366 / media de 3 de la oleada fija).
+const OLFORO={"1-1":{"1":1,"2":1.25,"3":0.7,"4":1,"5":1,"6":0.95,"7":1.1,"8":1.1,"9":1.25,"10":1.3,"11":1.25,"12":1.3,"13":1.5,"14":1.45},"1-2":{"1":1.05,"2":1.45,"3":0.85,"4":1,"5":1.1,"6":1.15,"7":1.25,"8":1.1,"9":1.3,"10":1.35,"11":1.25,"12":1.2,"13":1.35,"14":1.3},"1-3":{"1":0.85,"2":1.45,"3":0.7,"4":0.95,"5":1.2,"6":1.15,"7":1.2,"8":1.1,"9":1.25,"10":1.3,"11":1.3,"12":1.2,"13":1.35,"14":1.25},"2-1":{"1":0.95,"2":1,"3":1.05,"4":1.2,"5":1.2,"6":1.15,"7":1.05,"8":1,"9":1.2,"10":1.2,"11":1.3,"12":1.3,"13":1.45,"14":1.35},"2-2":{"1":0.9,"2":1.15,"3":1.1,"4":1,"5":0.95,"6":1.25,"7":1.1,"8":1.1,"9":1.2,"10":1.3,"11":1.15,"12":1.4,"13":1.45,"14":1.45},"2-3":{"1":0.75,"2":1.05,"3":0.9,"4":1.15,"5":1.05,"6":1.35,"7":1.05,"8":1.1,"9":1.15,"10":1.2,"11":1.25,"12":1.3,"13":1.4,"14":1.3}};
+function olfOro(){const k=olfKey();return k&&OLFORO[k]&&OLFORO[k][S.round]||1;}
 function olfRonda(r){const k=olfKey();return k&&OLF[k][r]||null;}
 // los escuadrones que solo están para las oleadas fijas (élites con escolta, versiones pequeña y grande) no se sortean en las demás partidas
 for(const k in SQUADS)if(/^qelite_|_(pq|gr)$/.test(k))SQUADS[k].fija=1;
