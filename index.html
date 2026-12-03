@@ -3211,6 +3211,70 @@ body.mfs #tip.fuL{left:0!important;right:auto!important;border-radius:0 10px 10p
 .ranx .ranask input{width:18px;height:18px;accent-color:var(--acc)}
 .ranx+.svx{margin-top:10px}
 body.mfs .ranx .ransl{flex-wrap:wrap}body.mfs .ranx .ranb{width:100%;justify-content:flex-start}
+/* ==================== v369 · Momentos: presentación de jefes, carteles, barras de vida arriba, aviso de jefe y núcleo en peligro ==================== */
+.momic{width:34px;height:34px;flex:none;border-radius:50%;display:grid;place-items:center;border:2px solid #1b1712;overflow:hidden;font-size:18px}.momic svg{width:100%;height:100%}
+/* presentación del jefe: franjas de cine, viñeta, nombre arriba; tapa la pantalla para bloquear el control */
+#momov{position:fixed;inset:0;z-index:95;pointer-events:none;opacity:0;transition:opacity .3s}
+#momov.on{pointer-events:auto;opacity:1;cursor:default}
+#momov::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 55%,transparent 30%,rgba(0,0,0,.6) 85%)}
+#momov .momlb{position:absolute;left:0;right:0;height:0;background:#000;transition:height .35s ease-out}#momov .momlb.t{top:0}#momov .momlb.b{bottom:0}
+#momov.on .momlb{height:9vh}
+#momov .momcard{position:absolute;left:0;right:0;top:calc(9vh + 4vh);text-align:center;color:#ffe3a8;text-shadow:0 3px 0 #000,0 0 18px #000;opacity:0;transform:scale(1.25);transition:opacity .3s,transform .45s cubic-bezier(.2,1.4,.4,1)}
+#momov.name .momcard{opacity:1;transform:none}
+#momov .momcard small{display:block;font:700 clamp(11px,1.4vw,15px) system-ui,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#ff9a5a}
+#momov .momcard b{display:block;font:700 clamp(30px,5.2vw,62px)/1.05 Georgia,serif}
+#momov .momskip{position:absolute;right:18px;bottom:calc(9vh + 10px);font:12px system-ui,sans-serif;color:#e8dcc0;opacity:.75}
+/* carteles: jefe (si no hay presentación), élite, mini élite y «¡Derrotado!» */
+#momban{position:fixed;left:50%;top:30%;transform:translateX(-50%);z-index:90;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none}
+.mombn{display:flex;align-items:center;gap:10px;padding:6px 16px 6px 8px;border-radius:12px;color:#fff3d6;font:600 13px system-ui,sans-serif;opacity:0;transform:translateY(-14px) scale(.9);transition:transform .35s cubic-bezier(.3,1.4,.5,1),opacity .3s;
+ background:linear-gradient(180deg,#5a4426,#3a2a16);border:2px solid #c9a24a;box-shadow:0 3px 12px rgba(0,0,0,.5)}
+.mombn.on{opacity:1;transform:none}
+.mombn small{display:block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#f0c870}.mombn b{font:700 16px Georgia,serif}.mombn .momn{font-style:normal;margin-left:6px;color:#ffd27a;font-weight:700}
+.mombn.t-e{padding:8px 20px 8px 10px}.mombn.t-e b{font-size:19px}.mombn.t-e .momic{width:40px;height:40px}
+.mombn.t-m{opacity:0;padding:4px 12px 4px 6px;font-size:12px}.mombn.t-m.on{opacity:1}.mombn.t-m b{font-size:14px}.mombn.t-m .momic{width:28px;height:28px}
+.mombn.t-b{background:linear-gradient(180deg,#7a1a14,#4a0a08);border-color:#ffb43a;box-shadow:0 0 22px rgba(255,80,50,.6)}.mombn.t-b b{font-size:20px}.mombn.t-b .momic{width:44px;height:44px}
+.mombn.down{background:linear-gradient(180deg,#6a5a1a,#3a300a);border-color:#ffe07a;box-shadow:0 0 26px rgba(255,220,100,.6)}.mombn.down small{color:#fff0a0}
+/* barras de vida arriba: más cortas cuanto menos importante */
+#mombars{position:fixed;left:50%;top:56px;transform:translateX(-50%);z-index:60;display:flex;flex-direction:column;align-items:center;gap:0;pointer-events:none}
+/* pestañitas encima de la barra, como los marcapáginas del libro */
+.momtabs{display:flex;align-items:flex-end;gap:3px;pointer-events:auto;margin-bottom:-2px;position:relative;z-index:1}
+.momtab{position:relative;display:grid;place-items:center;width:38px;height:32px;padding:2px 0 5px;border:2px solid #8a6a3a;border-bottom:none;border-radius:8px 8px 0 0;background:#3a2a1a;cursor:pointer;opacity:.75;transform:translateY(3px);transition:transform .15s,opacity .15s}
+.momtab .momic{width:22px;height:22px;border-width:1.5px}.momtab:hover{opacity:1;transform:none}
+.momtab.on{opacity:1;transform:none;background:rgba(30,16,10,.95);height:36px}.momtab.t-b.on{border-color:#ffb43a}.momtab.t-e.on{border-color:#f0b429}.momtab.t-m.on{border-color:#c9b48a}
+.momth{position:absolute;left:5px;right:5px;bottom:3px;height:3px;border-radius:2px;background:#2a0c0c;overflow:hidden}.momth i{position:absolute;left:0;top:0;bottom:0;background:#e84a4a}.momtab.t-e .momth i{background:#f0a030}.momtab.t-m .momth i{background:#d8c060}
+.momtabs .mommore{align-self:center;margin-left:3px}
+.mombar{display:flex;align-items:center;gap:7px;width:min(520px,44vw);padding:3px 8px 4px 4px;border-radius:10px;background:rgba(30,16,10,.82);border:2px solid #ffb43a;box-sizing:border-box}
+.mombar.t-e{width:min(420px,36vw);border-color:#f0b429}.mombar.t-m{width:min(330px,29vw);border-color:#c9b48a}
+.mombar .momic{width:28px;height:28px}.mombar.t-m .momic{width:22px;height:22px}
+.mombx{flex:1;min-width:0}.mombnm{font:700 13px Georgia,serif;color:#ffe3a8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.15}.mombnm small{font:600 10px system-ui,sans-serif;color:#e0b070;margin-left:7px;letter-spacing:.06em;text-transform:uppercase}
+.mombar.t-m .mombnm{font-size:11.5px}
+.mombt{position:relative;height:9px;border-radius:5px;background:#2a0c0c;overflow:hidden;margin-top:2px;border:1px solid #000}.mombar.t-m .mombt{height:6px}
+.mombt i{position:absolute;left:0;top:0;bottom:0}.mombt .lag{background:#fff0c8}.mombt .hp{background:linear-gradient(180deg,#ff5a5a,#c81e2a)}
+.mombar.t-e .mombt .hp{background:linear-gradient(180deg,#ffb84a,#d0781a)}.mombar.t-m .mombt .hp{background:linear-gradient(180deg,#e8d070,#a8902a)}
+.mommore{font:600 11px system-ui,sans-serif;color:#e8dcc0;background:rgba(0,0,0,.55);border-radius:6px;padding:1px 7px}
+/* se acerca un jefe (fase de colocar y construir) */
+#momann{position:fixed;left:50%;top:56px;transform:translate(-50%,-10px);z-index:60;pointer-events:none;opacity:0;transition:opacity .4s,transform .4s;
+ background:#efe0bd;border:2px solid #6b4a26;border-radius:8px;padding:5px 16px 6px;text-align:center;color:#2b2015;box-shadow:0 4px 0 #3a2a16,0 6px 14px rgba(0,0,0,.4)}
+#momann.on{opacity:1;transform:translate(-50%,0)}
+#momann small{display:block;font:700 10.5px system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#8a2a3a}
+#momann .momannr{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:3px}#momann b{font:700 17px Georgia,serif}
+#momann .momsil .momic{background:transparent!important;border-color:transparent;width:38px;height:38px}#momann .momsil .momic svg,#momann .momsil .momic img{filter:brightness(0) opacity(.8)}
+body.momon #ffwd,body.momon #nenot,body.momon #mombars{visibility:hidden}
+/* núcleo en peligro: borde rojo que late */
+body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:55;opacity:0;box-shadow:inset 0 0 90px 20px rgba(220,20,20,.75);transition:opacity .4s}
+body.momdng::after{animation:momdng 1.05s ease-in-out infinite}body.momdng2::after{animation-duration:.75s}
+@keyframes momdng{0%,100%{opacity:.25}15%{opacity:.95}35%{opacity:.4}50%{opacity:.8}}
+:root[data-skin="holo"] .mombn.t-b{background:rgba(40,8,30,.92);border-color:#ff4fd8}
+/* móvil apaisado (y ventanas bajas): todo más compacto para no tapar el mapa */
+@media (max-height:520px){
+ .mombar{width:min(300px,36vw);padding:2px 6px 3px 3px;gap:5px;border-width:1.5px}.mombar.t-e{width:min(250px,30vw)}.mombar.t-m{width:min(200px,24vw)}
+ .mombar .momic{width:18px;height:18px;border-width:1.5px}.mombar.t-m .momic{width:15px;height:15px}
+ .mombnm{font-size:10px}.mombnm small{font-size:8px;margin-left:5px}.mombar.t-m .mombnm{font-size:9px}.mombt{height:5px;margin-top:1px}.mombar.t-m .mombt{height:4px}
+ .momtab{width:30px;height:24px;padding:1px 0 4px}.momtab.on{height:27px}.momtab .momic{width:17px;height:17px}.momth{height:2px;bottom:2px}
+ .mombn{padding:3px 10px 3px 4px;gap:6px;font-size:11px}.mombn b,.mombn.t-e b{font-size:13px}.mombn.t-b b{font-size:14px}.mombn small{font-size:8.5px}
+ .mombn .momic,.mombn.t-e .momic,.mombn.t-b .momic{width:24px;height:24px}.mombn.t-m b{font-size:11.5px}.mombn.t-m .momic{width:20px;height:20px}
+ #momann{padding:3px 12px 4px}#momann b{font-size:14px}#momann small{font-size:9px}#momann .momic{width:24px;height:24px}
+}
 </style></head><body>
 <div id="dlg"></div>
 <div id="intro" class="dark"><div class="ist" data-i="0"><div class="imade">Hecho con ayuda de</div><div class="iclaude">Claude</div></div><div class="ist" data-i="1"><div class="igd"><svg class="igdi" viewBox="0 0 120 150" aria-hidden="true"><defs><linearGradient id="gdm" x1="0" x2="1"><stop offset="0" stop-color="#5d6a72"/><stop offset=".45" stop-color="#d9e4ea"/><stop offset=".6" stop-color="#9fb0b9"/><stop offset="1" stop-color="#46525a"/></linearGradient><clipPath id="gdc"><path d="M60 4 L108 128 Q60 146 12 128 Z"/></clipPath></defs><path d="M60 4 L108 128 Q60 146 12 128 Z" fill="#1f2a30"/><g clip-path="url(#gdc)"><g class="igdb" fill="url(#gdm)" stroke="#0e1418" stroke-width="2.5" stroke-linejoin="round"><path d="M0 10 L120 -14 L120 -1 L0 23 Z"/><path d="M0 40 L120 16 L120 29 L0 53 Z"/><path d="M0 70 L120 46 L120 59 L0 83 Z"/><path d="M0 100 L120 76 L120 89 L0 113 Z"/><path d="M0 130 L120 106 L120 119 L0 143 Z"/><path d="M0 160 L120 136 L120 149 L0 173 Z"/><path d="M0 190 L120 166 L120 179 L0 203 Z"/></g><path d="M60 4 L72 140 L64 142 Z" fill="#e8f2f6" opacity=".55"/></g><path d="M60 4 L108 128 Q60 146 12 128 Z" fill="none" stroke="#0e1418" stroke-width="4" stroke-linejoin="round"/></svg><div class="igdt"><div class="igdw">GigaDrill</div><div class="igds"><span>S</span><span>T</span><span>U</span><span>D</span><span>I</span><span>O</span><span>S</span></div></div></div><div class="itag">presenta</div></div><div class="ist" data-i="2"><div class="ititle">Towerize</div><div class="ipress"></div></div><div class="iskip">Toca para saltar</div></div>
@@ -3225,7 +3289,7 @@ body.mfs .ranx .ransl{flex-wrap:wrap}body.mfs .ranx .ranb{width:100%;justify-con
 <div id="opt"></div>
 <div id="relics"></div>
 <div id="panel"><div id="msg"></div><div id="ui"></div></div>
-<div id="ver">Towerize v368</div>
+<div id="ver">Towerize v369</div>
 </main></div>
 <div id="tip" class="tipc"></div><div id="wheel"></div>
 <script>
@@ -9129,9 +9193,9 @@ function loop(t){
  if(S.phase==='wave'&&OPT.ffwd!==false&&sp>0&&sp<3&&!held&&!PREVIEWING&&S.round>=FFR0){FF.t-=raw;if(FF.t<=0){FF.t=.25;FF.on=ffIdle();}}else FF.on=false;
  const sp2=FF.on&&!slw?3:Math.min(sp,SPDMAX);
  {let fe=document.getElementById('ffwd');if(FF.on&&!fe){fe=document.createElement('div');fe.id='ffwd';fe.textContent='⏩ ×3 · ningún enemigo a tiro';document.body.appendChild(fe);}if(fe){fe.classList.toggle('on',FF.on);/* v363: debajo de la barra de rondas, sin pisarla */if(FF.on){const rb=document.getElementById('rtl'),r=rb?rb.getBoundingClientRect():null;fe.style.top=(r&&r.height?Math.round(r.bottom+6):56)+'px';}}}
- const eff=((sp===0||held)?0:sp2+(Math.min(sp2,.25)-sp2)*slw)*HQ.f;
+ let eff=((sp===0||held)?0:sp2+(Math.min(sp2,.25)-sp2)*slw)*HQ.f;/* v369: presentaciones de jefes y cámara lenta (momentos.js) */if(typeof momEff==='function')eff=momEff(eff);
  const st=forced?'F':(OPT.slow&&sp>.25&&slw>=.95?'S':'N');if(st!==SPA){SPA=st;markSpeed();}
- if(gon)GT.c+=rdt*eff;update(rdt*eff);try{camTick(rdt);camAuto();}catch(e){}prevStep(rdt);hpkPrevStep(rdt);relicTick();draw();try{tmTick();}catch(e){}try{bmTick();}catch(e){}requestAnimationFrame(loop);
+ if(gon)GT.c+=rdt*eff;update(rdt*eff);try{camTick(rdt);camAuto();}catch(e){}try{momTick(rdt,held);}catch(e){}prevStep(rdt);hpkPrevStep(rdt);relicTick();draw();try{tmTick();}catch(e){}try{bmTick();}catch(e){}requestAnimationFrame(loop);
 }
 $('game').className='pm-'+PM;
 setDsk();addEventListener('resize',setDsk);
@@ -11649,7 +11713,8 @@ H2D.push((g,lw)=>{if(!S||!S.ally||S.aim!=='ally')return;const s=S.ally.sd&&S.all
 // guardada encima de los botones; debajo, «Novedades» con el registro de cambios de cada versión (el mismo que se publica en Discord).
 // Al publicar una versión: añadir su entrada arriba del todo en NOVL.
 const NOVL=[
- {v:368,f:'3 dic 2026',t:'Espacios de guardado',s:[['Guardado',['Tres espacios de guardado: cada uno guarda aparte su progreso, sus logros, su compendio y su partida a medias. Así puedes empezar de cero sin perder lo que llevas.','Lo que ya tenías está en el Espacio 1, tal cual.','Se elige la primera vez que abres el juego y se cambia en Opciones › Guardado, donde también puedes renombrarlos, borrarlos y pedir que pregunte siempre al iniciar.']]]},
+ {v:369,f:'3 dic 2026',t:'Momentos',s:[['Jefes',['Antes de la ronda de un jefe, un aviso te dice que se acerca (en silueta si aún no lo conoces).','Cuando sale, el juego va muy lento un momento y la cámara le sigue con su nombre: nada se te escapa mientras tanto. La primera vez dura un poco más; después se puede saltar con un clic.','Al derrotarlo, cámara lenta y una buena explosión.']],['Élites y mini élites',['Al salir, un cartel con su nombre y su propio sonido; las élites, además, un instante de cámara lenta.']],['Barra de vida',['Los jefes, élites y mini élites llevan su barra de vida arriba. Si hay varios, pestañitas con su icono: pasa el ratón o toca una para ver la suya.']],['Núcleo en peligro',['Con poca vida, el borde de la pantalla late en rojo y se oye un latido.']],['Opciones',['Juego › Presentaciones de jefes: siempre, solo la primera vez o nunca.']]]},
+{v:368,f:'3 dic 2026',t:'Espacios de guardado',s:[['Guardado',['Tres espacios de guardado: cada uno guarda aparte su progreso, sus logros, su compendio y su partida a medias. Así puedes empezar de cero sin perder lo que llevas.','Lo que ya tenías está en el Espacio 1, tal cual.','Se elige la primera vez que abres el juego y se cambia en Opciones › Guardado, donde también puedes renombrarlos, borrarlos y pedir que pregunte siempre al iniciar.']]]},
  {v:367,f:'3 dic 2026',t:'Oleadas nuevas y Yrsa renovada',s:[['Oleadas',['En las tres partidas de historia de cada era, las oleadas de las rondas 1 a 15 están hechas a mano: más variadas, con grupos que llegan por turnos, algún respiro y, a veces, por otra salida. Son las mismas para todo el mundo; entre partidas solo cambia la formación.','Las élites llegan con su escolta.','En la ronda 15 de las partidas largas sale el jefe de la partida.','Los enemigos ganan un poco de vida en cada ronda y dan más oro en la misma proporción.']],['Héroes',['Yrsa lanza fuego y hielo, alternando, a los enemigos que se le acercan, y cuando llegan sigue a golpes. Tiene un poco más de vida.']],['Arreglos',['Una oleada ya no se queda atascada cuando solo quedan enemigos pegados a tus torres.']]]},
  {v:366,f:'25 nov 2026',t:'Enemigos nuevos y caminos más anchos',s:[['Mapa',['Los caminos son más anchos: los enemigos marchan en 5 carriles en vez de 3 y se les distingue mejor.','El mapa se ve más de cerca. Con la rueda o los botones de zoom puedes alejarlo para verlo entero.']],['Enemigos',['Más de 50 enemigos nuevos entre las dos eras, cada uno con su propia mecánica. Van apareciendo poco a poco según avanzas en cada era.','Los enemigos llegan en escuadrones con su propia formación, y según avanza la partida vienen versiones más duras de cada escuadrón.','Los jefes llegan con escolta.','Cada enemigo tiene su propio tamaño.','El Coloso deja de aparecer.','Los enemigos a distancia se reparten entre tus unidades (como mucho 2 contra la misma) y disparan más despacio si tienen una unidad encima.']],['Unidades',['Tus soldados y tus héroes cuerpo a cuerpo ya no se alejan tanto de su puesto para perseguir enemigos.']],['Eventos',['Varias opciones que te quitaban vida o te traían una Élite extra ahora traen enemigos propios del evento: ya no te quedas sin ver el final por ir corto de vida.','El Cofre sospechoso tiene una opción nueva.','Proyecto Omega: la primera fase es más suave.']],['Partida guardada',['Las partidas guardadas en una versión anterior no se pueden continuar: el mapa ha cambiado.']]]},
  {v:364,f:'21 nov 2026',t:'Sonido',s:[['Sonido',['Nueva barra de volumen «Interfaz» en Opciones › Sonido: los sonidos de los menús se regulan aparte de los efectos de la partida.','El sonido al pasar el ratón por los menús es más suave, mucho más bajo y se repite menos al recorrer botones.']]]},
@@ -14820,6 +14885,151 @@ const isBKey=e=>!!(e&&ET[e.t]&&ET[e.t].bkey);
  BOSSA.list=BOSSA.list.filter(a=>now-a.t0<2600&&S.enemies.includes(a.e));
  for(const a of BOSSA.list){const u=(now-a.t0)/2600;for(let k=0;k<3;k++){const v=u*1.6-k*.22;if(v<=0||v>=1)continue;g.save();g.globalAlpha=(1-v)*.85;g.strokeStyle='#ff5a3a';g.lineWidth=lw(4*(1-v)+1);g.beginPath();g.arc(X(a.e.x),X(a.e.y),CS*(.6+v*4.5),0,Math.PI*2);g.stroke();g.restore();}}
 }catch(e){}return r;};}
+// ==================== v369 · Momentos (Nogal, 3-dic-2026; maqueta maquetas/momentos_propuestas.html) ====================
+// Lo importante tiene que sentirse importante, y no todo igual de fuerte:
+// · Jefe: en la fase de colocar y construir de su ronda, un aviso arriba («Se acerca un jefe», en silueta si aún no lo conoces). Al salir,
+//   presentación: el juego va muy lento (sale del portal sin que se escape nada), control bloqueado, franjas de cine, la cámara le sigue
+//   con su nombre encima, grito y sacudida. 2,8 s la primera vez; las siguientes, 1,5 s y se puede saltar (clic, Espacio, Intro o Esc).
+// · Élite: cartel mediano, grito y un momento de cámara lenta, sin tocar el control. Mini élite: cartel pequeño y su sonido.
+// · Jefes, élites y mini élites llevan barra de vida arriba mientras vivan; más corta cuanto menos importante.
+// · Núcleo en peligro (vida ≤ 25 %): borde rojo que late y latido de corazón. Jefe derrotado: cámara lenta, explosión, la música baja.
+// · Opción «Presentaciones»: siempre / solo la primera vez / nunca (los carteles y las barras salen siempre).
+// Los gritos son provisionales (sintetizados); un jefe con sonido propio usará la clave 'scr_<tipo>' cuando exista.
+const MOM={on:null,q:[],spd:1,slow:null,seen:{},bars:[],known:new WeakSet(),waves:[],booms:[],ann:null,hb:0,duck:1,duckT:0,shk:0,ban:[]};
+try{MOM.seen=JSON.parse(localStorage.getItem('rt-momseen'))||{};}catch(e){}
+const momSave=()=>{try{localStorage.setItem('rt-momseen',JSON.stringify(MOM.seen));}catch(e){}};
+// en pruebas automáticas y con los bots no se para ni se ralentiza nada (salvo window.MOM_FORCE)
+const momAuto=()=>typeof navigator!=='undefined'&&(navigator.webdriver||/jsdom/i.test(navigator.userAgent||''))&&!window.MOM_FORCE;
+const momMode=()=>OPT.momp||'always';
+const momLive=()=>typeof S!=='undefined'&&S&&!S.tut&&!S.pvE&&!(typeof PREVIEWING!=='undefined'&&PREVIEWING)&&!(typeof PV!=='undefined'&&PV&&S===PV.S)&&!(typeof PE!=='undefined'&&PE&&S===PE.S)&&!(typeof PHV!=='undefined'&&PHV&&S===PHV.S)&&!document.body.classList.contains('inmenu');
+function momTier(e){const t=e&&e.t,E=t&&ET[t];if(!E||e.sum)return null;if(isBoss(e))return 'b';
+ if(t==='mini'||ELV[1].mini.includes(t)||ELV[2].mini.includes(t))return 'm';if(t==='elite'||ELV[1].elite.includes(t)||ELV[2].elite.includes(t)||E.el)return 'e';return null;}
+const MOMTX={b:'Jefe',e:'Élite',m:'Mini élite'};
+const momIc=t=>{const E=ET[t]||{},ic=typeof enIc==='function'&&enIc(t)?icHtml(enIc(t)):'';return `<span class="momic" style="background:${E.col||'#7a1a14'}">${ic||'☠'}</span>`;};
+const momEl=(id,cls)=>{let el=document.getElementById(id);if(!el){el=document.createElement('div');el.id=id;if(cls)el.className=cls;document.body.appendChild(el);}return el;};
+// ---- sonidos (provisionales) ----
+Object.assign(SY2,{
+ scrB:(T,N)=>{T('sawtooth',150,58,0,.06,1.1,.55);T('sawtooth',113,44,.03,.06,1.05,.45);T('square',75,38,0,.05,1.2,.25);N('bandpass',520,180,1.3,0,.05,1.1,.75);N('lowpass',900,140,.7,.08,.04,.9,.5);},
+ scrE:(T,N)=>{T('sawtooth',210,90,0,.04,.6,.45);T('sawtooth',158,70,.02,.04,.55,.35);N('bandpass',700,260,1.2,0,.04,.55,.55);},
+ scrM:(T,N)=>{T('sawtooth',300,150,0,.03,.32,.35);N('bandpass',1000,420,1.4,0,.03,.3,.35);},
+ omen:(T,N)=>{for(const at of[0,.42]){T('sine',72,38,at,.005,.55,.9);N('lowpass',400,90,.8,at,.005,.35,.55);}T('sawtooth',55,52,.84,.25,1.3,.18);},
+ heart:(T,N)=>{T('sine',62,40,0,.006,.16,.9);T('sine',58,38,.2,.006,.2,.7);},
+ bdown:(T,N)=>{T('sine',120,30,0,.004,1.2,1);N('lowpass',2400,160,.7,0,.004,1.1,.9);T('sawtooth',90,40,.02,.01,.9,.3);[392,494,587,784].forEach((f,i)=>T('triangle',f,f,.55+i*.09,.02,.8,.22));}});
+{const G=['Momentos',[['scr_b','Grito de jefe (provisional)',[{y:'scrB',v:.7,cd:1,mx:1,dk:1}]],['scr_e','Grito de élite (provisional)',[{y:'scrE',v:.55,cd:.6,mx:1}]],
+ ['scr_m','Mini élite (provisional)',[{y:'scrM',v:.45,cd:.4,mx:1}]],['omen','Se acerca un jefe',[{y:'omen',v:.6,cd:2,mx:1}]],['heart','Latido (núcleo en peligro)',[{y:'heart',v:.55,cd:.3,mx:1}]],
+ ['bdown','Jefe derrotado',[{y:'bdown',v:.7,cd:1,mx:1,dk:1}]]]];SFXG.push(G);for(const[k,n,vs]of G[1])SFXK[k]={n,vs};}
+const momSfx=(k,t)=>{try{if(t&&SFXK[k+'_'+t])k=k+'_'+t;sfx(k);}catch(e){}};
+// ---- la opción ----
+{const i=OPTS.findIndex(o=>o.key==='ffwd');OPTS.splice(i>=0?i+1:OPTS.length,0,{tab:'jg',type:'choice',key:'momp',label:'Presentaciones de jefes',
+ desc:'Cuando sale un jefe, el juego va muy lento un momento y la cámara le sigue con su nombre (las élites, un instante de cámara lenta). Siempre; solo la primera vez que ves a cada uno; o nunca. Los carteles y las barras de vida salen siempre.',
+ get:()=>OPT.momp||'always',set:v=>{OPT.momp=v;saveOpt();},choices:[['always','Siempre'],['first','Solo la primera vez'],['never','Nunca']]});}
+// ---- el aviso de siempre de los jefes (v334) lo sustituye esto: solo queda su onda ----
+bossAnnounce=function(e){BOSSA.list.push({e,t0:performance.now()});};
+// ---- carteles ----
+function momBanner(e,ti,txt){const box=momEl('momban'),now=performance.now(),k=e.t+'|'+(txt||'');
+ const old=MOM.ban.find(b=>b.k===k&&now-b.t0<1500&&b.el.isConnected);if(old){old.n++;old.el.querySelector('.momn').textContent='×'+old.n;old.t0=now;clearTimeout(old.tm);old.tm=setTimeout(()=>momBanOff(old),txt?3200:2800);return;}
+ const el=document.createElement('div');el.className='mombn t-'+ti+(txt?' down':'');
+ el.innerHTML=`${momIc(e.t)}<span><small>${txt||MOMTX[ti]}</small><b>${(ET[e.t]||{}).n||MOMTX[ti]}</b><i class="momn"></i></span>`;box.appendChild(el);
+ const b={k,el,n:1,t0:now};MOM.ban.push(b);requestAnimationFrame(()=>el.classList.add('on'));b.tm=setTimeout(()=>momBanOff(b),txt?3200:ti==='m'?2400:2800);}
+function momBanOff(b){b.el.classList.remove('on');setTimeout(()=>b.el.remove(),400);MOM.ban=MOM.ban.filter(x=>x!==b);}
+// ---- cuando aparece algo importante ----
+function momNew(e,ti){MOM.bars.push({e,ti,lag:1});const first=!MOM.seen[e.t],m=momMode(),big=!momAuto()&&m!=='never'&&(m==='always'||first);
+ if(ti!=='b'){MOM.waves.push({e,ti,t0:performance.now()});momBanner(e,ti);momSfx(ti==='e'?'scr_e':'scr_m',e.t);
+  if(ti==='e'&&big&&!MOM.on)MOM.slow={t:1.3,spd:.4};}
+ else if(big){const P={e,first,t:0,dur:first?2.8:1.5,skip:!first};if(MOM.on)MOM.q.push(P);else momStart(P);}
+ else{momBanner(e,'b');momSfx('scr_b',e.t);}
+ if(first){MOM.seen[e.t]=1;momSave();}}
+// ---- la presentación del jefe ----
+function momStart(P){MOM.on=P;const w=VIEW/sc(),h=VH/sc();P.z0=CAM.z;P.cx0=(CAM.x+w/2-CS/2)/CS;P.cy0=(CAM.y+h/2-CS/2)/CS;P.zT=Math.max(ZMIN,Math.min(ZMAX,CAM.z*1.6));
+ const ov=momEl('momov');const E=ET[P.e.t]||{};
+ ov.innerHTML=`<i class="momlb t"></i><i class="momlb b"></i><div class="momcard"><small>${MOMTX.b}</small><b>${E.n||'Jefe'}</b></div>${P.skip?'<div class="momskip">Clic para saltar</div>':''}`;
+ ov.className='on';MOM.spd=.18;try{necHide();}catch(e){}}
+function momEnd(){const P=MOM.on;if(!P)return;MOM.on=null;const ov=document.getElementById('momov');if(ov)ov.className='';
+ try{camGoT(P.z0,P.cx0,P.cy0,.7);}catch(e){}MOM.spd=1;try{ui();}catch(e){}
+ const n=MOM.q.shift();if(n&&n.e.hp>0&&S.enemies.includes(n.e))setTimeout(()=>{if(!MOM.on)momStart(n);},250);}
+function momShake(s){MOM.shk=Math.max(MOM.shk,s);}
+// el juego avanza a esta velocidad mientras dura un momento (loop.js)
+function momEff(eff){if(eff<=0)return eff;if(MOM.on)return MOM.spd*(HQ.f||1);if(MOM.slow)return Math.min(eff,MOM.slow.spd*(HQ.f||1));return eff;}
+// bloquear el control durante la presentación (salvo saltarla, si se puede)
+document.addEventListener('pointerdown',ev=>{if(!MOM.on||!ev.target.closest||!ev.target.closest('#momov'))return;ev.preventDefault();ev.stopPropagation();if(MOM.on.skip&&MOM.on.t>.3)momEnd();},true);
+for(const t of['click','mousedown','mouseup','touchstart','contextmenu','wheel'])document.addEventListener(t,ev=>{if(MOM.on&&ev.target.closest&&ev.target.closest('#momov')){ev.stopPropagation();if(t!=='wheel'&&t!=='touchstart')ev.preventDefault();}},{capture:true,passive:false});
+addEventListener('keydown',ev=>{if(!MOM.on)return;if(typeof LB!=='undefined'&&LB.open)return;ev.preventDefault();ev.stopPropagation();if(MOM.on.skip&&MOM.on.t>.3&&/^(Escape| |Enter)$/.test(ev.key))momEnd();},true);
+// ---- jefe derrotado ----
+function momBossDown(e){MOM.booms.push({x:e.x,y:e.y,t0:performance.now(),r:((ET[e.t]||{}).r||.5)});momShake(9);momBanner(e,'b','¡Derrotado!');momSfx('bdown',e.t);
+ MOM.duck=.3;MOM.duckT=2.6;if(!momAuto()&&momMode()!=='never')MOM.slow={t:1.4,spd:.15};}
+{const _k=sfxKill;sfxKill=function(e){const r=_k.apply(this,arguments);try{if(isBoss(e)&&momLive())momBossDown(e);}catch(_){}return r;};}
+// la música baja un momento al derrotar a un jefe
+{const _m=musTick;musTick=function(){const r=_m.apply(this,arguments);try{if(MUS.el&&MOM.duck<1)MUS.el.volume=musVol()*MUS.f*MOM.duck;}catch(e){}return r;};}
+// ---- barra de vida arriba (Nogal, 3-dic): una sola barra; si hay varios, pestañitas encima con su icono (como los marcapáginas del libro).
+// Pasar el ratón o tocar una pestaña cambia la barra a la suya. Por defecto, la del más importante. La barra es más corta cuanto menos importante.
+function momBars(){const box=momEl('mombars');const on=momLive()&&S.phase==='wave';
+ MOM.bars=MOM.bars.filter(b=>b.e.hp>0&&!b.e.leak&&S.enemies.includes(b.e));
+ for(const b of MOM.bars){const f=Math.max(0,Math.min(1,b.e.hp/b.e.max));b.lag=b.lag>f?Math.max(f,b.lag-.004-(b.lag-f)*.04):f;}
+ if(!on||!MOM.bars.length||MOM.on){if(box.innerHTML)box.innerHTML='';box._k='';return;}
+ const rk={b:0,e:1,m:2},L=MOM.bars.slice().sort((a,b)=>rk[a.ti]-rk[b.ti]),T=L.slice(0,6);MOM.bl=T;
+ if(!MOM.sel||!T.includes(MOM.sel))MOM.sel=T[0];const sb=MOM.sel,si=T.indexOf(sb);
+ const key=T.map(b=>b.e.t+b.ti).join()+'|'+si+'|'+(L.length-T.length);
+ if(box._k!==key){box._k=key;const E=ET[sb.e.t]||{};
+  const tabs=T.length>1?`<div class="momtabs">${T.map((b,i)=>`<button class="momtab t-${b.ti}${i===si?' on':''}" data-mt="${i}">${momIc(b.e.t)}<i class="momth"><i></i></i></button>`).join('')}${L.length>T.length?`<span class="mommore">+${L.length-T.length}</span>`:''}</div>`:'';
+  box.innerHTML=`${tabs}<div class="mombar t-${sb.ti}">${momIc(sb.e.t)}<div class="mombx"><div class="mombnm">${E.n||''}<small>${MOMTX[sb.ti]}</small></div><div class="mombt"><i class="lag"></i><i class="hp"></i></div></div></div>`;}
+ const rb=document.getElementById('rtl'),r=rb?rb.getBoundingClientRect():null;box.style.top=(r&&r.height?Math.round(r.bottom+6):56)+'px';
+ const f=Math.max(0,Math.min(1,sb.e.hp/sb.e.max)),bar=box.querySelector('.mombar');if(bar){bar.querySelector('.hp').style.width=(f*100)+'%';bar.querySelector('.lag').style.width=(sb.lag*100)+'%';}
+ box.querySelectorAll('.momtab').forEach((el,i)=>{const b=T[i];if(b)el.querySelector('.momth i').style.width=(Math.max(0,b.e.hp/b.e.max)*100)+'%';});}
+const momTabGo=ev=>{const t=ev.target.closest&&ev.target.closest('.momtab');if(!t)return null;const b=(MOM.bl||[])[+t.dataset.mt];if(b&&MOM.sel!==b){MOM.sel=b;try{momBars();}catch(e){}}return t;};
+document.addEventListener('pointerover',ev=>{if(ev.pointerType==='mouse')momTabGo(ev);},true);
+for(const ty of['pointerdown','click','mousedown','touchstart'])document.addEventListener(ty,ev=>{const t=ty==='pointerdown'?momTabGo(ev):ev.target.closest&&ev.target.closest('.momtab');if(t){ev.stopPropagation();if(ty!=='touchstart')ev.preventDefault();}},{capture:true,passive:false});
+// ---- aviso de jefe en la fase de colocar y construir ----
+function momAnn(){const el=momEl('momann');const want=momLive()&&S.hero&&(S.phase==='place'||S.phase==='build')&&S.round>=1&&typeof bossRound==='function'&&bossRound(S.round)&&!(typeof LB!=='undefined'&&LB.open);
+ if(!want){if(el.classList.contains('on'))el.classList.remove('on');return;}
+ const k=typeof storyBoss==='function'?storyBoss():'boss',known=!!(typeof SEEN!=='undefined'&&SEEN.en&&SEEN.en[k]),key=S.round+'|'+k+'|'+known;
+ if(el._k!==key){el._k=key;el.innerHTML=`<small>${S.round>=ROUNDS?'Última ronda':'Ronda '+S.round} · se acerca un jefe</small><span class="momannr"><span class="${known?'':'momsil'}">${momIc(k)}</span><b>${known?(ET[k]||{}).n:'???'}</b></span>`;
+  if(MOM.annR!==S.round){MOM.annR=S.round;momSfx('omen');}}
+ const rb=document.getElementById('rtl'),r=rb?rb.getBoundingClientRect():null;el.style.top=(r&&r.height?Math.round(r.bottom+6):56)+'px';
+ el.classList.add('on');}
+// ---- núcleo en peligro ----
+function momDanger(dt,held){const lim=Math.max(3,Math.round((S&&S.hp0||20)*.25)),on=momLive()&&S.phase==='wave'&&S.hp>0&&S.hp<=lim;
+ document.body.classList.toggle('momdng',!!on);document.body.classList.toggle('momdng2',!!(on&&S.hp<=2));
+ if(!on){MOM.hb=0;return;}if(held||!S.speed)return;MOM.hb-=dt;if(MOM.hb<=0){MOM.hb=S.hp<=2?.75:1.05;momSfx('heart');}}
+// ---- cada fotograma (desde loop.js, en tiempo real) ----
+function momTick(dt,held){if(typeof S==='undefined'||!S)return;const live=momLive();
+ if(live&&S.enemies){for(const e of S.enemies){if(MOM.known.has(e))continue;MOM.known.add(e);if(e.hp>0){const ti=momTier(e);if(ti)momNew(e,ti);}}}
+ if(MOM.on&&(!live||S.phase!=='wave'||MOM.on.e.hp<=0))momEnd();
+ const P=MOM.on;
+ if(P&&!held){P.t+=dt;const e=P.e;
+  if(e.hp<=0||!S.enemies.includes(e)||S.phase!=='wave')momEnd();
+  else{camGo(P.zT,e.x,e.y-.6*K/K3,P.t<.5?6:9);
+   const ov=document.getElementById('momov');if(P.t>=.55&&!P.named){P.named=1;if(ov)ov.classList.add('name');momShake(7);momSfx('scr_b',e.t);}
+   MOM.spd=P.t>P.dur-.3?.18+(1-.18)*Math.min(1,(P.t-(P.dur-.3))/.3):.18;
+   if(P.t>=P.dur)momEnd();}}
+ if(MOM.slow&&!held){MOM.slow.t-=dt;if(MOM.slow.t<=0)MOM.slow=null;}
+ if(MOM.duckT>0){MOM.duckT-=dt;if(MOM.duckT<=0)MOM.duck=1;}else if(MOM.duck<1)MOM.duck=Math.min(1,MOM.duck+dt*.6);
+ // sacudida de la pantalla
+ const gm=document.getElementById('game');if(gm){if(MOM.shk>.2){const s=MOM.shk;gm.style.translate=`${(Math.random()*2-1)*s}px ${(Math.random()*2-1)*s}px`;MOM.shk*=Math.pow(.02,dt);}else if(gm.style.translate){gm.style.translate='';MOM.shk=0;}}
+ momBars();momAnn();momDanger(dt,held);momStack();}
+// los carteles y el «×3» van debajo de las barras (o del aviso), sin pisarse
+function momStack(){document.body.classList.toggle('momon',!!MOM.on);const rb=document.getElementById('rtl'),r=rb?rb.getBoundingClientRect():null;let y=r&&r.height?Math.round(r.bottom+6):56;
+ for(const id of['mombars','momann']){const el=document.getElementById(id);if(el&&el.offsetHeight&&(id!=='momann'||el.classList.contains('on'))){const q=el.getBoundingClientRect();y=Math.max(y,Math.round(q.bottom+6));}}
+ const ff=document.getElementById('ffwd');if(ff&&ff.classList.contains('on')){ff.style.top=y+'px';y+=ff.offsetHeight+6;}
+ const bn=document.getElementById('momban');if(bn)bn.style.top=Math.max(y+4,Math.round(innerHeight*.2))+'px';}
+// nueva partida: nada pendiente
+{const _g=startGame;startGame=function(){MOM.on=null;MOM.q=[];MOM.slow=null;MOM.bars=[];MOM.waves=[];MOM.booms=[];MOM.spd=1;const ov=document.getElementById('momov');if(ov)ov.className='';return _g.apply(this,arguments);};}
+// ---- dibujos en el mapa: onda de entrada de élites y mini élites, explosión del jefe ----
+{const _dw=e2DrawWorld;e2DrawWorld=function(lw){const r=_dw.apply(this,arguments);try{if(!S||!S.enemies)return r;const X=v=>v*CS+CS/2,now=performance.now();
+ MOM.waves=MOM.waves.filter(a=>now-a.t0<1800&&S.enemies.includes(a.e));
+ for(const a of MOM.waves){const u=(now-a.t0)/1800,n=a.ti==='e'?2:1,R=a.ti==='e'?3:2;for(let k=0;k<n;k++){const v=u*1.4-k*.25;if(v<=0||v>=1)continue;g.save();g.globalAlpha=(1-v)*.8;g.strokeStyle=a.ti==='e'?'#f0b429':'#e8d8a8';g.lineWidth=lw(3*(1-v)+1);g.beginPath();g.arc(X(a.e.x),X(a.e.y),CS*(.5+v*R),0,Math.PI*2);g.stroke();g.restore();}}
+ MOM.booms=MOM.booms.filter(b=>now-b.t0<1600);
+ for(const b of MOM.booms){const u=(now-b.t0)/1600,x=X(b.x),y=X(b.y),R0=b.r*CS*(typeof EVS!=='undefined'?EVS:1);
+  g.save();if(u<.35){g.globalAlpha=1-u/.35;const gr=g.createRadialGradient(x,y,0,x,y,R0*6);gr.addColorStop(0,'#fff6d0');gr.addColorStop(.4,'rgba(255,170,60,.8)');gr.addColorStop(1,'rgba(255,80,30,0)');g.fillStyle=gr;g.beginPath();g.arc(x,y,R0*6,0,Math.PI*2);g.fill();}
+  for(let k=0;k<3;k++){const v=u*1.3-k*.15;if(v<=0||v>=1)continue;g.globalAlpha=(1-v)*.9;g.strokeStyle=k?'#ffb43a':'#fff3c0';g.lineWidth=lw(6*(1-v)+1);g.beginPath();g.arc(x,y,R0*(1.2+v*9),0,Math.PI*2);g.stroke();}
+  g.restore();}
+}catch(e){}return r;};}
+// ---- el «¡Nuevo enemigo!» espera a que acabe el momento (Nogal, 3-dic): si no, se podría abrir la ficha en plena presentación ----
+// Durante la presentación de un jefe no sale ninguno; el de un jefe, élite o mini élite espera además a que se vaya su cartel.
+const momBusy=k=>{if(MOM.on||MOM.q.length)return true;if(MOM.ban.some(b=>b.k.split('|')[0]===k))return true;if(MOM.slow&&MOM.bars.some(b=>b.e.t===k))return true;
+ return !!(S&&S.enemies&&S.enemies.some(e=>e.t===k&&!MOM.known.has(e)));};
+{const _n=necShow;necShow=function(k){try{if(momBusy(k)){NEC.q.unshift(k);return;}}catch(e){}return _n.apply(this,arguments);};}
+// jefe final derrotado: la pantalla de victoria espera un poco para que se vea la explosión (no en pruebas automáticas)
+{const _e=endGame;endGame=function(){if(MOM.booms.length&&!momAuto()&&!MOM.endW&&S&&S.phase==='won'){MOM.endW=1;const a=arguments,t=this;setTimeout(()=>{MOM.endW=0;_e.apply(t,a);},1800);return;}return _e.apply(this,arguments);};}
 // ==================== v342 · Moneda: +20% de todo el oro que recibes (v353: antes +50%) ====================
 // Nogal (15-nov): antes solo daba +50% del oro de los enemigos. Ahora cualquier oro que entra (enemigos, eventos, reliquias, intereses…)
 // sube un 20% (v353; era +50% y se elegía siempre: elección falsa) mientras el pasivo esté activo. No cuenta lo que recuperas al vender o deshacer una torre (si no, construir y deshacer daría oro).
