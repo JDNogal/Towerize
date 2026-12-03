@@ -3211,7 +3211,7 @@ body.mfs #tip.fuL{left:0!important;right:auto!important;border-radius:0 10px 10p
 <div id="opt"></div>
 <div id="relics"></div>
 <div id="panel"><div id="msg"></div><div id="ui"></div></div>
-<div id="ver">Towerize v366</div>
+<div id="ver">Towerize v367</div>
 </main></div>
 <div id="tip" class="tipc"></div><div id="wheel"></div>
 <script>
@@ -3783,8 +3783,10 @@ const HEROES={
  reinhart:{n:'Reinhart',ic:'⚔️',col:'#b8c4dd',ranged:false,w:2,spd:1.6,apLv:1,base:{hp:120,ap:20,dmg:9,cd:1,range:0},relic:'barricade',role:'Paladín',tags:['Cuerpo a cuerpo','Aguante','Físico'],d:'Un soldado pesado al estilo de un paladín. Aguanta en primera línea y detiene a los enemigos duros.'},
  sylvana:{n:'Sylvana',ic:'🌿',col:'#7ad06a',ranged:true,w:1,spd:2.2,apLv:.5,base:{hp:50,ap:0,dmg:7,cd:.5,range:3.5},relic:'quiver',role:'Cazadora',tags:['A distancia','Disparo rápido','Físico'],d:'Dispara desde lejos con muchos disparos rápidos. Si un enemigo la alcanza, bloquea cuerpo a cuerpo pero hace menos daño: conviene retirarla.'},
  radagast:{n:'Radagast',ic:'🧙',col:'#8a74e0',ranged:true,w:1,spd:1.7,apLv:.5,dt:'magic',area:.6,base:{hp:45,ap:0,dmg:12,cd:1,range:3},relic:'tome',role:'Mago',tags:['A distancia','Área','Mágico'],d:'Lanza orbes arcanos de daño mágico que ignoran la armadura y salpican a los enemigos cercanos. Más lento que Sylvana, pero mejor contra grupos y enemigos acorazados.'},
- yrsa:{n:'Yrsa',ic:'💠',col:'#d07a9a',ranged:false,w:2,spd:2,apLv:1,dt:'elem',late:1,base:{hp:90,ap:10,dmg:8,cd:.8,range:0},relic:'balance',role:'Elementalista',tags:['Cuerpo a cuerpo','Control','Elemental'],d:'Una elementalista que pelea en primera línea alternando golpes de fuego y de hielo. Lo que ella bloquea está parado, así que recibe todo el daño de su hipotermia.'}};
+ yrsa:{n:'Yrsa',ic:'💠',col:'#d07a9a',ranged:false,hyb:1.2/* wip (Nogal, 3-dic): híbrida; lanza fuego y hielo a 1,2 casillas (las de a distancia, 3-3,5) y de cerca sigue a golpes, igual de bien */,w:2,spd:2,apLv:1,dt:'elem',late:1,base:{hp:100,ap:10,dmg:8,cd:.8,range:0},relic:'balance',role:'Elementalista',tags:['Cuerpo a cuerpo','Alcance corto','Control','Elemental'],d:'Una elementalista que lanza fuego y hielo, alternando, a los que se le acercan y, cuando llegan, sigue a golpes en primera línea. Lo que ella bloquea está parado, así que recibe todo el daño de su hipotermia.'}};
 const HFX={yrsa:src=>'Alterna golpes: uno aplica 2 stacks de '+kw('burn','quemadura',src)+' y el siguiente 2 de '+kw('chill','hipotermia',src)};
+// clase que se enseña en fichas y menús
+const hClase=(D,cap)=>D.ranged?(cap?'A Distancia':'A distancia'):D.hyb?(cap?'Cuerpo a Cuerpo y Alcance corto':'Cuerpo a cuerpo y alcance corto'):(cap?'Cuerpo a Cuerpo':'Cuerpo a cuerpo');
 const hsAt=(id,l)=>{const D=HEROES[id],b=D.base;return{hp:b.hp*Math.pow(1.12,l-1),dmg:b.dmg*Math.pow(1.1,l-1),ap:b.ap+D.apLv*(l-1),cd:b.cd,range:b.range*K,rez:HREZ};};
 // experiencia por nivel, según la duración de la partida (la experiencia que hay en cada ronda es la misma en partidas cortas y largas):
 // Nv 2-4 rápidos; un héroe sin usar llega al Nv 8 hacia el 60 % de la partida y no llega al Nv 10; usándolo bien, la definitiva llega en las últimas rondas.
@@ -4038,7 +4040,7 @@ function renderHeroPick(){if(typeof LB!=='undefined'&&LB.open&&LB.area==='prep')
 function heroSheet(id){const D=HEROES[id],b=D.base,R=RELIC[D.relic],lk=D.lockTxt;
  const bar=(l,v,c)=>`<div class="hbar"><span>${l}</span><span class="bt"><span class="bf" style="width:${Math.round(Math.min(1,v)*100)}%;background:${c}"></span></span></div>`;
  return lk?`<div class="hnm">???</div><div class="hcl">???</div><div class="hsec">🔒 Héroe bloqueado</div><small class="hds">${HUNL[id]?achLink(HUNL[id]):D.lockTxt}</small>`:
-  `<div class="hnm">${D.n}<small>Récord: Nv ${HLV[id]||1}</small></div><div class="chips">${(D.tags||[]).filter(t=>t!=='Cuerpo a cuerpo'&&t!=='A distancia').map(t=>`<span>${t}</span>`).join('')}</div><div class="hcl">${D.role} · ${D.ranged?'A distancia':'Cuerpo a cuerpo'}</div>`+
+  `<div class="hnm">${D.n}<small>Récord: Nv ${HLV[id]||1}</small></div><div class="chips">${(D.tags||[]).filter(t=>t!=='Cuerpo a cuerpo'&&t!=='A distancia'&&t!=='Alcance corto').map(t=>`<span>${t}</span>`).join('')}</div><div class="hcl">${D.role} · ${hClase(D)}</div>`+
   `<p class="hds">${D.d}</p>`+bar('Vida',b.hp/HMX.hp,'#6fe07a')+bar('Daño',b.dmg/b.cd*(D.area?1.3:1)/HMX.dp,'#e0605a')+bar('Alcance',(b.range||.5)/HMX.rg,'#5ab4ff')+
   (HAB[id]?`<div class="hsec">Habilidades</div><div class="habs">${[['b',1],['p4',4],['p8',8],['u',10]].map(([k2,l])=>`<span data-tip="habp:${id}.${k2}">${HAB[id][k2].ic}<em>${l}</em></span>`).join('')}</div>`:'')+
   `<div class="hsec">Reliquia inicial</div><div class="hrl"><span class="ri" style="background:${R.col}">${R.ic}</span><div style="flex:1;min-width:0"><b>${R.n}</b>${rdesc(R.id)}</div></div>`+
@@ -4048,7 +4050,7 @@ function renderHeroPickC(){const el=$('relic'),ids=HIDS();if(!ids.includes(RL.hs
  const bar=(l,v,c)=>`<div class="hbar"><span>${l}</span><span class="bt"><span class="bf" style="width:${Math.round(Math.min(1,v)*100)}%;background:${c}"></span></span></div>`;
  const roster=ids.map(h=>{const L=!!HEROES[h].lockTxt;return `<button class="rt${h===id?' on':''}${L?' lk':''}" data-a="hgo" data-id="${h}" title="${L?'???':HEROES[h].n}">${portrait(h,1,L)}${L?'<span class="lc">🔒</span>':''}</button>`;}).join('');
  const info=lk?`<div class="hnm">???</div><div class="hcl">???</div><div class="hsec">🔒 Héroe bloqueado</div><small class="hds">${HUNL[id]?achLink(HUNL[id]):D.lockTxt}</small>`:
-  `<div class="hnm">${D.n}<small>Récord: Nv ${HLV[id]||1}</small></div><div class="chips">${(D.tags||[]).filter(t=>t!=='Cuerpo a cuerpo'&&t!=='A distancia').map(t=>`<span>${t}</span>`).join('')}</div><div class="hcl">${D.role} · ${D.ranged?'A distancia':'Cuerpo a cuerpo'}</div>`+
+  `<div class="hnm">${D.n}<small>Récord: Nv ${HLV[id]||1}</small></div><div class="chips">${(D.tags||[]).filter(t=>t!=='Cuerpo a cuerpo'&&t!=='A distancia'&&t!=='Alcance corto').map(t=>`<span>${t}</span>`).join('')}</div><div class="hcl">${D.role} · ${hClase(D)}</div>`+
   `<p class="hds">${D.d}</p>`+bar('Vida',b.hp/HMX.hp,'#6fe07a')+bar('Daño',b.dmg/b.cd*(D.area?1.3:1)/HMX.dp,'#e0605a')+bar('Alcance',(b.range||.5)/HMX.rg,'#5ab4ff')+
   (HAB[id]?`<div class="hsec">Habilidades</div><div class="habs">${[['b',1],['p4',4],['p8',8],['u',10]].map(([k2,l])=>`<span data-tip="habp:${id}.${k2}">${HAB[id][k2].ic}<em>${l}</em></span>`).join('')}</div>`:'')+
   `<div class="hsec">Reliquia inicial</div><div class="hrl"><span class="ri" style="background:${R.col}">${R.ic}</span><div style="flex:1;min-width:0"><b>${R.n}</b>${rdesc(R.id)}</div></div>`+
@@ -4063,7 +4065,7 @@ function renderHeroPickOld(){
  el.innerHTML=`<div class="hpk" style="--hc:${D.col}"><div class="hpt"><button class="hback" data-a="menu">← Menú principal</button><b>Elige a tu héroe</b> <small>· te acompaña toda la partida; recibes su reliquia inicial y empiezas con su mazo.</small></div>`+
   `<div class="hlay"><button class="harr" data-a="hnav" data-v="-1" aria-label="Héroe anterior">‹</button>`+
   `<div class="hcols${anim}${lk?' hlock':''}">`+
-   `<div class="hleft"><div class="hport">${portrait(id,0,1)}</div><div class="hname">${lk?'???':D.n}</div><div class="hcls">${lk?'???':D.role+' · '+(D.ranged?'A Distancia':'Cuerpo a Cuerpo')}</div>`+
+   `<div class="hleft"><div class="hport">${portrait(id,0,1)}</div><div class="hname">${lk?'???':D.n}</div><div class="hcls">${lk?'???':D.role+' · '+hClase(D,1)}</div>`+
     (lk?'':`<div class="hbars">${bar('Vida',b.hp/HMX.hp,'#6fe07a')+bar('Daño',b.dmg/b.cd*(D.area?1.3:1)/HMX.dp,'#e0605a')+bar('Alcance',(b.range||.5)/HMX.rg,'#5ab4ff')}</div>`)+
     (HAB[id]&&!lk?`<div class="hpabs">${[['b',1],['p4',4],['p8',8],['u',10]].map(([k2,l])=>`<div class="hpab" data-tip="habp:${id}.${k2}"><span class="habi">${HAB[id][k2].ic}</span><span class="hpn">${HAB[id][k2].n}</span><span class="hpl">Nv ${l}</span></div>`).join('')}</div>`:'')+
     `<div class="hdots" title="Héroe ${ids.indexOf(id)+1} de ${ids.length}">${ids.map(h=>`<button class="hdot${h===id?' on':''}" data-a="hgo" data-id="${h}" title="${HEROES[h].lockTxt?'???':HEROES[h].n}"></button>`).join('')}</div>`+
@@ -4105,7 +4107,7 @@ function drawFlame(c,t,tx,ty,cs){const f0=t.fl;if(!f0)return;const px=tx(t.x),py
  if(f0.one){c.beginPath();c.moveTo(px,py);c.lineTo(px+Math.cos(f0.a)*len,py+Math.sin(f0.a)*len);c.stroke();}else c.stroke();}
 // oro por baja normalizado: el oro total de las bajas de una oleada sigue una curva fija (la de WGREF), aunque haya más enemigos
 let GOLDK=1,WGREF=1.3;const goldNorm=r=>S&&!S.tut?Math.min(1,Math.pow(WGREF,Math.min(r,15)-1)/wGrow(r)):1;const GOLDE2=1.25;/* v307: los enemigos de la era 2 tienen +15 % de vida y dan el mismo oro que su familia de la era 1; con el oro real de partida la era 2 daba un 23 % menos hasta la ronda 9 */
-const killGoldF=t=>ET[t].gold*GOLDK*goldNorm(S.round)*hpG(S.round)/* wip: el oro sube igual que la vida */*((ET[t].era||1)===2?GOLDE2:1),rndG=v=>Math.floor(v)+(Math.random()<v%1?1:0),killGold=t=>rndG(killGoldF(t));;
+const killGoldF=t=>ET[t].gold*GOLDK*goldNorm(S.round)*hpG(S.round)/* wip: el oro sube igual que la vida */*(typeof olfOro==='function'?olfOro():1)/* wip: oleadas fijas, mismo oro por ronda que antes */*((ET[t].era||1)===2?GOLDE2:1),rndG=v=>Math.floor(v)+(Math.random()<v%1?1:0),killGold=t=>rndG(killGoldF(t));;
 const espeed=e=>ET[e.t].sp*(e.fx.slow?e.fx.slow.m:1);
 const TGT={
  core:{n:'Más cercano al núcleo',d:'El enemigo más adelantado en el camino.',score:(e,pr)=>-pr(e)},
@@ -4644,7 +4646,7 @@ function enemyInfo(k){
 // una o dos líneas por héroe, como mucho
 var HDESC1={reinhart:'Caballero cuerpo a cuerpo: aguanta en primera línea y frena a varios enemigos a la vez.',
  sylvana:'Arquera élfica: dispara rápido y desde lejos.',radagast:'Mago enano: golpes lentos de daño mágico a distancia.',
- yrsa:'Guerrera cuerpo a cuerpo que alterna golpes de fuego y de hielo.',korr:'Luchador cuerpo a cuerpo de daño mágico, muy duro contra la magia.',
+ yrsa:'Lanza fuego y hielo a los que se acercan y, cuando llegan, sigue a golpes.',korr:'Luchador cuerpo a cuerpo de daño mágico, muy duro contra la magia.',
  ferro:'Robot que dispara daño elemental a distancia.',kai:'Asesina muy rápida: mucho daño a un solo objetivo, poco aguante.',vega:'Tiradora de largo alcance con su dron.'};
 // la tercera tarjeta de cada héroe (lo que más lo distingue); sin dato: Rango los de distancia y Armadura los de cuerpo a cuerpo
 var HST3={reinhart:'ap',yrsa:'ap',korr:'mr',kai:'spd',sylvana:'rng',radagast:'rng',ferro:'rng',vega:'rng'};
@@ -4686,7 +4688,7 @@ function heroInfo(id,quiet){
  const k3k=HST3[id]||(D.ranged?'rng':'ap');
  let more=(k3k!=='ap'&&arm>0?R('cph',kst('aphys','Armadura',src),armTxt(Math.round(arm*10)/10)):'')+(k3k!=='mr'&&(amr>0||D.mr)?R('cmg',kst('umr','Resistencia mágica',src),armTxt(amr+(D.mr||0))):'')+
   (D.ranged?R('cd',kst('hmel','Daño cuerpo a cuerpo',src),f(x.dmg*HMELEE)):'')+R(dt.cls,kst('dtype','Tipo de daño',src),dt.n)+(D.area?R('ca',kst('harea','Área',src),cas(D.area)+' de radio'):'')+objRow(!D.ranged,src)+
-  (D.ranged&&k3k!=='rng'?R('cg',kst('hrng','Rango',src),cas(D.base.range)):'')+(HFX[id]?R('cf','Efectos',HFX[id](src)):'')+R('',kst('hblk','Corpulencia',src),D.w>1?'Bloquea hasta '+D.w:'1')+
+  (D.ranged&&k3k!=='rng'?R('cg',kst('hrng','Rango',src),cas(D.base.range)):'')+(D.hyb?R('cg',kst('hrng','Rango',src),cas(D.hyb)+' · de cerca, a golpes'):'')+(HFX[id]?R('cf','Efectos',HFX[id](src)):'')+R('',kst('hblk','Corpulencia',src),D.w>1?'Bloquea hasta '+D.w:'1')+
   (k3k!=='spd'?R('cs',kst('espd','Velocidad',src),cas(D.spd)+'/s'):'')+`<small style="margin:0 0 2px">En combate se mueve un ${Math.round((1-COMBM)*100)}% más lento.</small>`+
   (!H&&quiet===1?R('cf',kst('hxp','Experiencia por nivel',src),xpNeed(2)+' → '+xpNeed(10)):'')+
   `<small>Nv ${HLMAX}: ${Math.round(x10.hp)} de vida, ${f(x10.dmg)} de daño, ${f(x10.ap)} de armadura.</small>`;
@@ -4745,7 +4747,7 @@ function uniqGlance(k,cur){const T=TW[k],src='shop:'+k,full=uniqInfo(null,k,cur)
 function heroGlance(id){const D=HEROES[id],x=hsAt(id,1),src='hero:'+id,R2=RELIC[D.relic],hs=Object.keys(HEROES).map(h=>hsAt(h,1)),mx=k=>Math.max(...hs.map(o=>o[k]));
  const mr=Math.max(...Object.keys(HEROES).map(h=>HEROES[h].ranged?HEROES[h].base.range:0)),mrate=Math.max(...hs.map(o=>1/o.cd));
  return `<div class="cport">${portrait(id)}</div><div class="ttl"><b>${D.n}</b></div><div class="gbody">`+gRow(kst('hhp','Vida',src),'chp',x.hp,mx('hp'),Math.round(x.hp))+gArm(Math.round(x.ap),0,src)+gRow(kst('hdmg','Daño',src),'cd',x.dmg,mx('dmg'),f(x.dmg))+
-  gRow(kst('hcd','Enfriamiento',src),'ccl',1/x.cd,mrate,f(x.cd)+' s')+gTxt('Ataque','',D.ranged?'A distancia':'Cuerpo a cuerpo')+
+  gRow(kst('hcd','Enfriamiento',src),'ccl',1/x.cd,mrate,f(x.cd)+' s')+gTxt('Ataque','',hClase(D))+
   gTxt(kst('hrel','Reliquia inicial',src),'cf',kw('rl_'+D.relic,R2.ic+' '+R2.n,src,'st'))+'</div>';}
 const EFAM=[['Guerreros',['norm','vet','champ']],['Rápidos',['fast','runner','raider']],['Tanques',['tank','armored']],['Voladores',['bat','harpy','griffin']],['A distancia',['sling','javelin']],['Místicos',['acolyte','warlock']],['Apoyo',['custodian','shaman']],['Élites',['mini','elite']],['Jefes',['bob','boss']],['Lobos',['cub','greyw','bigw']],['Dragones',['momdrg']]];
 const ehp1=k=>{const E=ET[k];return Math.round(E.hf?E.hf*hpR(1):HP0*HPOLD(1)*E.hp);},ecore=k=>['boss','bob'].includes(k)?20:ET[k].dmg;
@@ -6777,6 +6779,7 @@ function unitCombat(dt){
  for(const s of SL){
   if(s.H&&s.H.def.ranged){heroShoot(s,dt);continue;}
   if(s.rng){unitShoot(s,dt);continue;}
+  if(s.H&&s.H.def.hyb&&!s.fight&&heroHyb(s,dt))continue;/* wip: Yrsa, híbrida */
   if(!s.en){uRegen(s,dt);continue;}
   if(!s.fight){s.cd=0;continue;}
   const t=s.tw,st=stats(t);s.cd-=dt;let n=0;
@@ -6798,6 +6801,14 @@ function unitCombat(dt){
  for(const b of S.barr)for(const e of S.enemies)if(e.hp>0&&!isFly(e)&&segD(e.x+.5,e.y+.5,b.seg)<=1.1){e.stopped=true;if(!e.bq){e.bq=1;RS('barricade').n++;}}
 }
 // Sylvana: dispara desde su posición al enemigo más cercano dentro de su alcance; si uno la alcanza, lo bloquea y le pega cuerpo a cuerpo con la mitad de daño.
+// wip (Nogal, 3-dic) · héroe híbrido (Yrsa): mientras no pelea cuerpo a cuerpo, lanza su ataque a quien tenga a hyb casillas (también voladores),
+// con el daño entero y alternando fuego y hielo como sus golpes; al llegar el enemigo, sigue a golpes (sin el castigo de los de a distancia)
+function heroHyb(s,dt){const H=s.H,t=s.tw,st=stats(t),R=H.def.hyb*K;let tg=s.en&&s.en.hp>0&&Math.hypot(s.en.x-s.x,s.en.y-s.y)<=R?s.en:null;
+ if(!tg){let bd=R;for(const e of S.enemies)if(e.hp>0&&!(ET[e.t].dodge&&!(e.gpin>0))&&!(e.hk>0)&&!(typeof camoHid==='function'&&camoHid(e))){const d=Math.hypot(e.x-s.x,e.y-s.y);if(d<=bd){bd=d;tg=e;}}}
+ if(!tg)return false;s.cd-=dt;let n=0;
+ while(s.cd<=0&&n++<4){s.cd+=1/st.rate;const crit=Math.random()<st.crit+mkB(tg),dm=st.dmg*(crit?st.critm:1);s.alt=!s.alt;const fire=s.alt;
+  S.proj.push({x:s.x,y:s.y,e:tg,tx:tg.x,ty:tg.y,vx:0,vy:0,dm,dt:H.def.dt||'elem',src:t,sp:14,area:0,slow:0,pen:st.pen,col:fire?'#ff7a3c':'#9fe4ff',crit,yfx:e=>{if(fire)addBurn(e,t,2);else addChill(e,t,2);S.fx.push({x:e.x,y:e.y,t:.15,m:.15,r:.35*K,col:fire?'#ff7a3c':'#9fe4ff'});}});}
+ return true;}
 function heroShoot(s,dt){const H=s.H,t=s.tw,st=stats(t);s.cd-=dt;let tg=s.fight?s.en:null;
  if(!tg){let bd=st.range;for(const e of S.enemies)if(e.hp>0&&!(ET[e.t].dodge&&!(e.gpin>0))&&!(e.hk>0)){const d=Math.hypot(e.x-s.x,e.y-s.y);if(d<=bd){bd=d;tg=e;}}}
  if(!tg){s.cd=Math.max(s.cd,0);if(!s.en)uRegen(s,dt);return;}
@@ -7361,7 +7372,7 @@ function update(dt){
   const dx=p.tx-p.x,dy=p.ty-p.y,dd=Math.hypot(dx,dy),st=p.sp*dt;if(dd<=st&&p.crit&&alive(p.e))critMark(p.e);
   if(dd>st){p.vx=dx/dd;p.vy=dy/dd;p.x+=p.vx*st;p.y+=p.vy*st;return true;}
   p.x=p.tx;p.y=p.ty;if(p.inc&&p.e){p.e.inc=Math.max(0,(p.e.inc||0)-p.inc);p.inc=0;}const hit=alive(p.e),sh=abRank(p.src,'shock'),kd=sh?sh.k*K:0;
-  if(hit){sfxHit(p.src,p.dt);strike(p.e,p.dm,p.src,p.dt,p.pen,p.pz);onHit(p.e,p.src);if(p.orb&&p.src&&p.src.ab)orbHit(p.src,p.e,stats(p.src),p.dm);if(p.slow)slowE(p.e,p.slow,p.slowt||SLOWT);if(kd&&p.e.hp>0&&p.area)knock(p.e,kd);if(typeof rebShot==='function')rebShot(p);}
+  if(hit){sfxHit(p.src,p.dt);strike(p.e,p.dm,p.src,p.dt,p.pen,p.pz);onHit(p.e,p.src);if(p.orb&&p.src&&p.src.ab)orbHit(p.src,p.e,stats(p.src),p.dm);if(p.slow)slowE(p.e,p.slow,p.slowt||SLOWT);if(kd&&p.e.hp>0&&p.area)knock(p.e,kd);if(typeof rebShot==='function')rebShot(p);if(p.yfx&&p.e.hp>0)p.yfx(p.e);}
   if(p.area){for(const e of S.enemies)if(e!==p.e&&e.hp>0&&!(p.cata&&isFly(e))&&Math.hypot(e.x-p.x,e.y-p.y)<=p.area){hurt(e,p.dm*SPLASH,p.src,p.dt,p.pen);if(p.slowA&&p.slow&&e.hp>0)slowE(e,p.slow,p.slowt||SLOWT);if(kd&&e.hp>0)knock(e,kd);}
    {const cr=p.src&&p.src.ab&&abRank(p.src,'cluster');if(cr)cluster(p,cr);}
    S.fx.push({x:p.x,y:p.y,t:.25,m:.25,r:p.area,col:p.col});}
@@ -8809,7 +8820,7 @@ function prepParts(){const st=LB.step||'era',nm=STO.name||'Piloto';
  // héroe
  const ids=HIDS();if(!ids.includes(RL.hsel))RL.hsel=ids[0];const id=RL.hsel,D=HEROES[id],lk=!!D.lockTxt;
  const marksHTML=`<div class="bkmarks hmarks">${kcOn()&&ids.length>1?'<span class="kcap bkq">Q</span>':''}${ids.map(h=>{const L=!!HEROES[h].lockTxt;return `<button class="bkmk hmk${h===id?' on':''}${L?' lk':''}" data-a="hgo" data-id="${h}" title="${L?'???':HEROES[h].n}"><span class="hmp">${portrait(h,1,L)}</span></button>`;}).join('')}${kcOn()&&ids.length>1?'<span class="kcap bkq">E</span>':''}</div>`;
- const left=`<div class="lbhero${lk?' lk':''}" style="--hc:${D.col}"><span class="lbhart fr${hTier(id)}">${portrait(id,0,lk)}</span><div class="lbhn">${lk?'???':D.n}</div><div class="lbhc">${lk?'Héroe por desbloquear':D.role+' · '+(D.ranged?'A distancia':'Cuerpo a cuerpo')}</div></div>`;
+ const left=`<div class="lbhero${lk?' lk':''}" style="--hc:${D.col}"><span class="lbhart fr${hTier(id)}">${portrait(id,0,lk)}</span><div class="lbhn">${lk?'???':D.n}</div><div class="lbhc">${lk?'Héroe por desbloquear':D.role+' · '+(hClase(D))}</div></div>`;
  const right=`<div class="lbhpc" style="--hc:${D.col}">${heroSheet(id)}</div>`;
  return {marksHTML,left,right,key:'hero'+id,flip:LB.lastK!=='prep|hero'+id,hero:1,after:ids.length>1?heroArrows:null,
   footL:S.tut?'':`<button class="lbbk" data-a="herobk">‹ Duración</button>`,footR:`<button class="gbtn hok2" data-a="pickhero" data-id="${lk?'':id}"${lk?' disabled':''}>${lk?'Bloqueado':'Elegir a '+D.n+' ✓'}</button>`};
@@ -11527,6 +11538,7 @@ H2D.push((g,lw)=>{if(!S||!S.ally||S.aim!=='ally')return;const s=S.ally.sd&&S.all
 // guardada encima de los botones; debajo, «Novedades» con el registro de cambios de cada versión (el mismo que se publica en Discord).
 // Al publicar una versión: añadir su entrada arriba del todo en NOVL.
 const NOVL=[
+ {v:367,f:'3 dic 2026',t:'Oleadas nuevas y Yrsa renovada',s:[['Oleadas',['En las tres partidas de historia de cada era, las oleadas de las rondas 1 a 15 están hechas a mano: más variadas, con grupos que llegan por turnos, algún respiro y, a veces, por otra salida. Son las mismas para todo el mundo; entre partidas solo cambia la formación.','Las élites llegan con su escolta.','En la ronda 15 de las partidas largas sale el jefe de la partida.','Los enemigos ganan un poco de vida en cada ronda y dan más oro en la misma proporción.']],['Héroes',['Yrsa lanza fuego y hielo, alternando, a los enemigos que se le acercan, y cuando llegan sigue a golpes. Tiene un poco más de vida.']],['Arreglos',['Una oleada ya no se queda atascada cuando solo quedan enemigos pegados a tus torres.']]]},
  {v:366,f:'25 nov 2026',t:'Enemigos nuevos y caminos más anchos',s:[['Mapa',['Los caminos son más anchos: los enemigos marchan en 5 carriles en vez de 3 y se les distingue mejor.','El mapa se ve más de cerca. Con la rueda o los botones de zoom puedes alejarlo para verlo entero.']],['Enemigos',['Más de 50 enemigos nuevos entre las dos eras, cada uno con su propia mecánica. Van apareciendo poco a poco según avanzas en cada era.','Los enemigos llegan en escuadrones con su propia formación, y según avanza la partida vienen versiones más duras de cada escuadrón.','Los jefes llegan con escolta.','Cada enemigo tiene su propio tamaño.','El Coloso deja de aparecer.','Los enemigos a distancia se reparten entre tus unidades (como mucho 2 contra la misma) y disparan más despacio si tienen una unidad encima.']],['Unidades',['Tus soldados y tus héroes cuerpo a cuerpo ya no se alejan tanto de su puesto para perseguir enemigos.']],['Eventos',['Varias opciones que te quitaban vida o te traían una Élite extra ahora traen enemigos propios del evento: ya no te quedas sin ver el final por ir corto de vida.','El Cofre sospechoso tiene una opción nueva.','Proyecto Omega: la primera fase es más suave.']],['Partida guardada',['Las partidas guardadas en una versión anterior no se pueden continuar: el mapa ha cambiado.']]]},
  {v:364,f:'21 nov 2026',t:'Sonido',s:[['Sonido',['Nueva barra de volumen «Interfaz» en Opciones › Sonido: los sonidos de los menús se regulan aparte de los efectos de la partida.','El sonido al pasar el ratón por los menús es más suave, mucho más bajo y se repite menos al recorrer botones.']]]},
  {v:363,f:'21 nov 2026',t:'Tutorial renovado y velocidad',s:[['Tutorial',['Oleadas rehechas: cada ronda presenta a un enemigo nuevo, con menos enemigos a la vez para que lo veas bien.','El jefe del tutorial estrena aspecto.','Al acabar cualquiera de los dos tutoriales, una página te enseña las opciones más útiles para jugar a tu manera. Puedes volver a verla en Ayuda › Tutoriales.']],['Velocidad',['A mano, como mucho ×2: así se ven bien las mecánicas de los enemigos.','El avance rápido automático sigue poniendo ×3 cuando ningún enemigo está a tiro, y su aviso ya no tapa la barra de rondas.']],['Enemigos',['Todos los enemigos siguen la misma regla de vida, también los de los eventos. Algunos eventos traen más enemigos cuanto más avanzada está la partida.']],['Interfaz',['El medidor de daño tiene «Ver más»: pausa y abre las Estadísticas de daño con todo detalle.','La flecha para plegar los paneles queda centrada.']]]},
@@ -13440,7 +13452,7 @@ function azResParts(){const id=RL.hsel,D=HEROES[id],E=ERADEF[ERA]||{},done=azEra
  const left=`<h3>Resumen</h3><div class="bksub">Nueva partida · revisa antes de empezar</div><div class="amzres">
   <div class="it"><span class="ai">${eraIc(ERA)}</span><span><small>Era</small><b>${ERA===2?'Distópica · Ruinas de Neón':'Fantástica · Reinos de Leyenda'}</b></span><button class="lbbk ch" data-a="azch" data-v="era">Cambiar</button></div>
   <div class="it"><span class="ai">${typeof icU==='function'?icU('m_hourglass','⏳'):'⏳'}</span><span><small>Duración</small><b>${ROUNDS} rondas</b></span><button class="lbbk ch" data-a="azch" data-v="rounds">Cambiar</button></div>
-  <div class="it" style="--hc:${D.col}"><span class="hp">${portrait(id)}</span><span><small>Héroe</small><b>${D.n}</b><small>${D.role} · ${D.ranged?'A distancia':'Cuerpo a cuerpo'}</small></span><button class="lbbk ch" data-a="azch" data-v="hero">Cambiar</button></div></div>`;
+  <div class="it" style="--hc:${D.col}"><span class="hp">${portrait(id)}</span><span><small>Héroe</small><b>${D.n}</b><small>${D.role} · ${hClase(D)}</small></span><button class="lbbk ch" data-a="azch" data-v="hero">Cambiar</button></div></div>`;
  const right=done?`<h3>Amenazas</h3><div class="bksub">${on.length?p+' puntos de amenaza · puntuación '+azMult(p):'Sin amenazas · partida normal'}</div><div class="amzl" style="margin-top:10px">${on.length?on.map(t=>azRow(t,sel,1)).join(''):'<p style="opacity:.75">Puedes añadir amenazas para que la partida sea más difícil y puntúe más.</p>'}</div><div style="margin-top:12px"><button class="amzsealb" data-a="azopen" data-v="res"><span class="ai">${AZIC.sup}</span>${on.length?'Cambiar amenazas':'Añadir amenazas'}</button></div>`
   :`<div class="lbdet"><span class="lbdic">${eraIc(ERA)}</span><h4>Todo listo</h4><p>Cuando estés preparado, empieza la partida.</p></div>`;
  return {marks:null,key:'res'+JSON.stringify(sel)+ERA+id,left,right,footL:`<button class="lbbk" data-a="azch" data-v="hero">‹ Héroe</button>`,footR:`<button class="gbtn" data-a="azgo">Empezar partida ›</button>`,after:azFit};}
@@ -17306,6 +17318,11 @@ const OLF={
 // (makePortals con su escuadrón qjefe_*), y es el de la partida, no el Grupo de élites (storyBoss en jefes.js).
 const OLFRESP=5,OLFSW=7;/* segundos de un respiro (×1 o ×2) y entre escuadrones de un enjambre */
 function olfKey(){if(typeof S==='undefined'||!S||S.tut||typeof OLF==='undefined')return null;const era=S.era===2?2:1,n=era===2?(STO.bb||0):(STO.p||0);if(n>=3)return null;const k=era+'-'+(n+1);return OLF[k]?k:null;}
+// oro: las oleadas fijas siguen una curva más floja (menos enemigos), pero el oro de cada ronda es el mismo que con el generador de la v366
+// (Nogal, 3-dic). Multiplicador del oro por enemigo en cada ronda (1-14; la 15 y desde la 16, ×1), medido matando toda la oleada
+// (media de 12 partidas de la v366 / media de 3 de la oleada fija).
+const OLFORO={"1-1":{"1":1,"2":1.25,"3":0.7,"4":1,"5":1,"6":0.95,"7":1.1,"8":1.1,"9":1.25,"10":1.3,"11":1.25,"12":1.3,"13":1.5,"14":1.45},"1-2":{"1":1.05,"2":1.45,"3":0.85,"4":1,"5":1.1,"6":1.15,"7":1.25,"8":1.1,"9":1.3,"10":1.35,"11":1.25,"12":1.2,"13":1.35,"14":1.3},"1-3":{"1":0.85,"2":1.45,"3":0.7,"4":0.95,"5":1.2,"6":1.15,"7":1.2,"8":1.1,"9":1.25,"10":1.3,"11":1.3,"12":1.2,"13":1.35,"14":1.25},"2-1":{"1":0.95,"2":1,"3":1.05,"4":1.2,"5":1.2,"6":1.15,"7":1.05,"8":1,"9":1.2,"10":1.2,"11":1.3,"12":1.3,"13":1.45,"14":1.35},"2-2":{"1":0.9,"2":1.15,"3":1.1,"4":1,"5":0.95,"6":1.25,"7":1.1,"8":1.1,"9":1.2,"10":1.3,"11":1.15,"12":1.4,"13":1.45,"14":1.45},"2-3":{"1":0.75,"2":1.05,"3":0.9,"4":1.15,"5":1.05,"6":1.35,"7":1.05,"8":1.1,"9":1.15,"10":1.2,"11":1.25,"12":1.3,"13":1.4,"14":1.3}};
+function olfOro(){const k=olfKey();return k&&OLFORO[k]&&OLFORO[k][S.round]||1;}
 function olfRonda(r){const k=olfKey();return k&&OLF[k][r]||null;}
 // los escuadrones que solo están para las oleadas fijas (élites con escolta, versiones pequeña y grande) no se sortean en las demás partidas
 for(const k in SQUADS)if(/^qelite_|_(pq|gr)$/.test(k))SQUADS[k].fija=1;
