@@ -124,6 +124,7 @@ const T=[
  ['enemigos_pz.js','Enemigos que entran poco a poco en cada era'],
  ['escuadrones_versiones_v366.js','v366: versiones Nv 1/2/3 diseñadas, formaciones del Taller en 5 carriles, reparto por ronda, jefe con escolta, valor por unidad y Coloso fuera'],
  ['ranuras_v368.js','v368: espacios de guardado (la primera vez se elige, cada uno aparte, Opciones › Guardado: usar, renombrar, borrar, preguntar siempre)'],
+ ['momentos_v369.js','v369: momentos (aviso y presentación del jefe, carteles y barras de élites, opción, núcleo en peligro, jefe derrotado, el nuevo enemigo espera)'],
  ['oleadas_fijas.js','wip: oleadas fijas en las partidas 1-3 (élites con escolta, jefe de la partida en la 15, otra salida, sin portales vacíos), vida y oro por ronda'],
  ['mecanicas_taller_t1_v366.js','v366: enemigos nuevos del Taller, tanda 1 (Limo, Cornetero orco, Jabalí de guerra, Jinete de buitre goblin)'],
  ['mecanicas_taller_t2_v366.js','v366: enemigos nuevos del Taller, tanda 2 (Bruja goblin, Globo trasgo, Ogro retador, Murciélago de fuego, Portatótem y Portalero)'],

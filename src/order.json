@@ -46,7 +46,8 @@
   "44_barras_v360.css",
   "45_ficha_unica.css",
   "46_guia_opciones.css",
-  "47_ranuras.css"
+  "47_ranuras.css",
+  "48_momentos.css"
  ],
  "js": [
   "000_ranuras.js",
@@ -193,6 +194,7 @@
   "paneles_centrados.js",
   "pergamino_nuevo.js",
   "jefe_aviso.js",
+  "momentos.js",
   "moneda_oro.js",
   "fabricador.js",
   "ojo_pergamino.js",

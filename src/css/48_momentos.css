@@ -1,0 +1,64 @@
+/* ==================== v369 · Momentos: presentación de jefes, carteles, barras de vida arriba, aviso de jefe y núcleo en peligro ==================== */
+.momic{width:34px;height:34px;flex:none;border-radius:50%;display:grid;place-items:center;border:2px solid #1b1712;overflow:hidden;font-size:18px}.momic svg{width:100%;height:100%}
+/* presentación del jefe: franjas de cine, viñeta, nombre arriba; tapa la pantalla para bloquear el control */
+#momov{position:fixed;inset:0;z-index:95;pointer-events:none;opacity:0;transition:opacity .3s}
+#momov.on{pointer-events:auto;opacity:1;cursor:default}
+#momov::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 55%,transparent 30%,rgba(0,0,0,.6) 85%)}
+#momov .momlb{position:absolute;left:0;right:0;height:0;background:#000;transition:height .35s ease-out}#momov .momlb.t{top:0}#momov .momlb.b{bottom:0}
+#momov.on .momlb{height:9vh}
+#momov .momcard{position:absolute;left:0;right:0;top:calc(9vh + 4vh);text-align:center;color:#ffe3a8;text-shadow:0 3px 0 #000,0 0 18px #000;opacity:0;transform:scale(1.25);transition:opacity .3s,transform .45s cubic-bezier(.2,1.4,.4,1)}
+#momov.name .momcard{opacity:1;transform:none}
+#momov .momcard small{display:block;font:700 clamp(11px,1.4vw,15px) system-ui,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#ff9a5a}
+#momov .momcard b{display:block;font:700 clamp(30px,5.2vw,62px)/1.05 Georgia,serif}
+#momov .momskip{position:absolute;right:18px;bottom:calc(9vh + 10px);font:12px system-ui,sans-serif;color:#e8dcc0;opacity:.75}
+/* carteles: jefe (si no hay presentación), élite, mini élite y «¡Derrotado!» */
+#momban{position:fixed;left:50%;top:30%;transform:translateX(-50%);z-index:90;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none}
+.mombn{display:flex;align-items:center;gap:10px;padding:6px 16px 6px 8px;border-radius:12px;color:#fff3d6;font:600 13px system-ui,sans-serif;opacity:0;transform:translateY(-14px) scale(.9);transition:transform .35s cubic-bezier(.3,1.4,.5,1),opacity .3s;
+ background:linear-gradient(180deg,#5a4426,#3a2a16);border:2px solid #c9a24a;box-shadow:0 3px 12px rgba(0,0,0,.5)}
+.mombn.on{opacity:1;transform:none}
+.mombn small{display:block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#f0c870}.mombn b{font:700 16px Georgia,serif}.mombn .momn{font-style:normal;margin-left:6px;color:#ffd27a;font-weight:700}
+.mombn.t-e{padding:8px 20px 8px 10px}.mombn.t-e b{font-size:19px}.mombn.t-e .momic{width:40px;height:40px}
+.mombn.t-m{opacity:0;padding:4px 12px 4px 6px;font-size:12px}.mombn.t-m.on{opacity:1}.mombn.t-m b{font-size:14px}.mombn.t-m .momic{width:28px;height:28px}
+.mombn.t-b{background:linear-gradient(180deg,#7a1a14,#4a0a08);border-color:#ffb43a;box-shadow:0 0 22px rgba(255,80,50,.6)}.mombn.t-b b{font-size:20px}.mombn.t-b .momic{width:44px;height:44px}
+.mombn.down{background:linear-gradient(180deg,#6a5a1a,#3a300a);border-color:#ffe07a;box-shadow:0 0 26px rgba(255,220,100,.6)}.mombn.down small{color:#fff0a0}
+/* barras de vida arriba: más cortas cuanto menos importante */
+#mombars{position:fixed;left:50%;top:56px;transform:translateX(-50%);z-index:60;display:flex;flex-direction:column;align-items:center;gap:0;pointer-events:none}
+/* pestañitas encima de la barra, como los marcapáginas del libro */
+.momtabs{display:flex;align-items:flex-end;gap:3px;pointer-events:auto;margin-bottom:-2px;position:relative;z-index:1}
+.momtab{position:relative;display:grid;place-items:center;width:38px;height:32px;padding:2px 0 5px;border:2px solid #8a6a3a;border-bottom:none;border-radius:8px 8px 0 0;background:#3a2a1a;cursor:pointer;opacity:.75;transform:translateY(3px);transition:transform .15s,opacity .15s}
+.momtab .momic{width:22px;height:22px;border-width:1.5px}.momtab:hover{opacity:1;transform:none}
+.momtab.on{opacity:1;transform:none;background:rgba(30,16,10,.95);height:36px}.momtab.t-b.on{border-color:#ffb43a}.momtab.t-e.on{border-color:#f0b429}.momtab.t-m.on{border-color:#c9b48a}
+.momth{position:absolute;left:5px;right:5px;bottom:3px;height:3px;border-radius:2px;background:#2a0c0c;overflow:hidden}.momth i{position:absolute;left:0;top:0;bottom:0;background:#e84a4a}.momtab.t-e .momth i{background:#f0a030}.momtab.t-m .momth i{background:#d8c060}
+.momtabs .mommore{align-self:center;margin-left:3px}
+.mombar{display:flex;align-items:center;gap:7px;width:min(520px,44vw);padding:3px 8px 4px 4px;border-radius:10px;background:rgba(30,16,10,.82);border:2px solid #ffb43a;box-sizing:border-box}
+.mombar.t-e{width:min(420px,36vw);border-color:#f0b429}.mombar.t-m{width:min(330px,29vw);border-color:#c9b48a}
+.mombar .momic{width:28px;height:28px}.mombar.t-m .momic{width:22px;height:22px}
+.mombx{flex:1;min-width:0}.mombnm{font:700 13px Georgia,serif;color:#ffe3a8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.15}.mombnm small{font:600 10px system-ui,sans-serif;color:#e0b070;margin-left:7px;letter-spacing:.06em;text-transform:uppercase}
+.mombar.t-m .mombnm{font-size:11.5px}
+.mombt{position:relative;height:9px;border-radius:5px;background:#2a0c0c;overflow:hidden;margin-top:2px;border:1px solid #000}.mombar.t-m .mombt{height:6px}
+.mombt i{position:absolute;left:0;top:0;bottom:0}.mombt .lag{background:#fff0c8}.mombt .hp{background:linear-gradient(180deg,#ff5a5a,#c81e2a)}
+.mombar.t-e .mombt .hp{background:linear-gradient(180deg,#ffb84a,#d0781a)}.mombar.t-m .mombt .hp{background:linear-gradient(180deg,#e8d070,#a8902a)}
+.mommore{font:600 11px system-ui,sans-serif;color:#e8dcc0;background:rgba(0,0,0,.55);border-radius:6px;padding:1px 7px}
+/* se acerca un jefe (fase de colocar y construir) */
+#momann{position:fixed;left:50%;top:56px;transform:translate(-50%,-10px);z-index:60;pointer-events:none;opacity:0;transition:opacity .4s,transform .4s;
+ background:#efe0bd;border:2px solid #6b4a26;border-radius:8px;padding:5px 16px 6px;text-align:center;color:#2b2015;box-shadow:0 4px 0 #3a2a16,0 6px 14px rgba(0,0,0,.4)}
+#momann.on{opacity:1;transform:translate(-50%,0)}
+#momann small{display:block;font:700 10.5px system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#8a2a3a}
+#momann .momannr{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:3px}#momann b{font:700 17px Georgia,serif}
+#momann .momsil .momic{background:transparent!important;border-color:transparent;width:38px;height:38px}#momann .momsil .momic svg,#momann .momsil .momic img{filter:brightness(0) opacity(.8)}
+body.momon #ffwd,body.momon #nenot,body.momon #mombars{visibility:hidden}
+/* núcleo en peligro: borde rojo que late */
+body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:55;opacity:0;box-shadow:inset 0 0 90px 20px rgba(220,20,20,.75);transition:opacity .4s}
+body.momdng::after{animation:momdng 1.05s ease-in-out infinite}body.momdng2::after{animation-duration:.75s}
+@keyframes momdng{0%,100%{opacity:.25}15%{opacity:.95}35%{opacity:.4}50%{opacity:.8}}
+:root[data-skin="holo"] .mombn.t-b{background:rgba(40,8,30,.92);border-color:#ff4fd8}
+/* móvil apaisado (y ventanas bajas): todo más compacto para no tapar el mapa */
+@media (max-height:520px){
+ .mombar{width:min(300px,36vw);padding:2px 6px 3px 3px;gap:5px;border-width:1.5px}.mombar.t-e{width:min(250px,30vw)}.mombar.t-m{width:min(200px,24vw)}
+ .mombar .momic{width:18px;height:18px;border-width:1.5px}.mombar.t-m .momic{width:15px;height:15px}
+ .mombnm{font-size:10px}.mombnm small{font-size:8px;margin-left:5px}.mombar.t-m .mombnm{font-size:9px}.mombt{height:5px;margin-top:1px}.mombar.t-m .mombt{height:4px}
+ .momtab{width:30px;height:24px;padding:1px 0 4px}.momtab.on{height:27px}.momtab .momic{width:17px;height:17px}.momth{height:2px;bottom:2px}
+ .mombn{padding:3px 10px 3px 4px;gap:6px;font-size:11px}.mombn b,.mombn.t-e b{font-size:13px}.mombn.t-b b{font-size:14px}.mombn small{font-size:8.5px}
+ .mombn .momic,.mombn.t-e .momic,.mombn.t-b .momic{width:24px;height:24px}.mombn.t-m b{font-size:11.5px}.mombn.t-m .momic{width:20px;height:20px}
+ #momann{padding:3px 12px 4px}#momann b{font-size:14px}#momann small{font-size:9px}#momann .momic{width:24px;height:24px}
+}
