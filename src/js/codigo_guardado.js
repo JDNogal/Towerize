@@ -41,7 +41,7 @@ async function svxUnpack(code){code=String(code||'').replace(/\s+/g,'');let txt;
 // crear el código: progreso + partida en curso (si estás jugando, primero se guarda tal como está)
 async function svxMake(){SVX.busy=1;SVX.msg='Creando el código…';renderOpts();
  try{try{if(typeof svLive==='function'&&svLive())await saveRun('build');}catch(e){}
-  const ls={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('rt-'))ls[k]=localStorage.getItem(k);}
+  const ls={};/* v368: solo el espacio de guardado en uso (RAN.keys da las claves con su nombre de siempre) */for(const k of RAN.keys())if(!/^rt-slot/.test(k))ls[k]=localStorage.getItem(k);
   let run=null;try{if(svOk())run=await svGet();}catch(e){}
   const ver=(($('ver')&&$('ver').textContent)||'').trim();
   SVX.code=await svxPack({f:'towerize',v:1,ver,t:Date.now(),ls,run:run?svxEnc(run):null});
@@ -51,7 +51,7 @@ async function svxMake(){SVX.busy=1;SVX.msg='Creando el código…';renderOpts()
 // cargar un código: sustituye el progreso y la partida guardada de este navegador y recarga
 async function svxLoad(code){SVX.busy=1;renderOpts();
  try{const o=await svxUnpack(code);
-  const old=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('rt-'))old.push(k);}for(const k of old)localStorage.removeItem(k);
+  const old=RAN.keys().filter(k=>!/^rt-slot/.test(k));for(const k of old)localStorage.removeItem(k);
   for(const k in o.ls)localStorage.setItem(k,o.ls[k]);
   if(svOk()){if(o.run)await svPut(svxDec(o.run));else await svDel().catch(()=>{});}
   try{SAV.meta=null;}catch(e){}SVX.msg='✓ Cargado. Recargando…';renderOpts();  SVX.reloading=1;setTimeout(()=>location.reload(),400);}

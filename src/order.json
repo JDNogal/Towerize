@@ -45,9 +45,11 @@
   "43_pieza_movil.css",
   "44_barras_v360.css",
   "45_ficha_unica.css",
-  "46_guia_opciones.css"
+  "46_guia_opciones.css",
+  "47_ranuras.css"
  ],
  "js": [
+  "000_ranuras.js",
   "00_config.js",
   "emojifix.js",
   "data/map.js",
@@ -134,6 +136,7 @@
   "recompensa_evento.js",
   "teclas_bloqueo.js",
   "codigo_guardado.js",
+  "ranuras.js",
   "logro_enlace.js",
   "novedades.js",
   "novedades_fichas.js",

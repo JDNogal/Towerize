@@ -1,0 +1,17 @@
+/* v368 · espacios de guardado: página de la primera vez y Opciones › Guardado */
+.ranp{font-size:14px;line-height:1.45;margin:10px 0 0}
+.ranl{margin-top:4px}.ranr{grid-template-columns:28px 1fr auto;padding:9px 12px;font-size:14px}.ranr b.v{font-size:18px;text-align:center}
+.ranr:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.ranv{font:700 11px system-ui,sans-serif;white-space:nowrap;padding:2px 8px;border-radius:8px;border:1px solid var(--pline3,#c9b48a)}
+.ranv.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.ranh{display:block;margin-top:8px;opacity:.65;font-size:12px}
+.ranx .ransl{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:9px;border:1.5px solid var(--pline3,#c9b48a);background:rgba(255,255,255,.22)}
+.ranx .ransl.on{box-shadow:0 0 0 2px var(--acc)}
+.ranx .ranst{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1}
+.ranx .ranst .ranv{align-self:flex-start;margin:1px 0}.ranx .ranst b{font-size:14px}.ranx .ranst small{font-size:12px;opacity:.75}
+.ranx .ranb{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.ranx .ranb button{padding:5px 10px;white-space:nowrap}
+.ranx .ranin{font:inherit;font-size:14px;padding:3px 6px;border-radius:6px;border:1px solid rgba(90,60,30,.45);background:color-mix(in srgb,var(--paper,#f4ead8) 80%,#fff 20%);color:#3a2a1a;max-width:220px}
+.ranx .ranask{display:flex;align-items:center;gap:8px;font-size:13px;margin:4px 0 2px;cursor:pointer}
+.ranx .ranask input{width:18px;height:18px;accent-color:var(--acc)}
+.ranx+.svx{margin-top:10px}
+body.mfs .ranx .ransl{flex-wrap:wrap}body.mfs .ranx .ranb{width:100%;justify-content:flex-start}
