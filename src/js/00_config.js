@@ -6,7 +6,8 @@ let ERA=1; // era elegida para la próxima partida (1 Fantástica, 2 Distópica 
 let BN=5,NC=P*BN,N=NC*K,ROUNDS=15,CHESTS=3;
 const chestsFor=n=>3+(n>=19)+(n>=24)+(n>=29),mapFor=n=>n<=20?5:7,bossRound=r=>r===ROUNDS||(r===15&&ROUNDS>15);
 // Vida: +25% acumulado hasta la ronda 15; desde la 16, cada ronda suma un 20% de la vida de la ronda 15. El jefe final gana un extra según las rondas elegidas.
-const hpR=r=>r<=15?1:1+.12*(r-15),bossB=()=>ROUNDS<=15?1:ROUNDS<=20?1.35:ROUNDS<=25?1.45:1.5;
+const hpR=r=>r<=15?1:1+.12*(r-15),/* wip oleadas fijas (Nogal, 2-dic): la vida de los enemigos crece cada ronda ⌊ronda ÷ 2⌋ × 2 % (mínimo 2 %): ×2,97 en la 15. Después de la 15 sigue el +12 % por ronda de antes encima. El tutorial, con vida fija. hpR sigue siendo el de antes (lo usan también invocaciones y daños de tus cosas) */
+ hpG=r=>{if(typeof S!=='undefined'&&S&&S.tut)return 1;let m=1;for(let i=1;i<=Math.min(r,15);i++)m*=1+Math.max(1,i>>1)*.02;return m;},hpE=r=>hpG(r)*hpR(r),bossB=()=>ROUNDS<=15?1:ROUNDS<=20?1.35:ROUNDS<=25?1.45:1.5;
 const cv=document.getElementById('c'),g=cv.getContext('2d');cv.width=cv.height=VIEW;
 // Cámara: z=1 muestra todo el mapa; CAM.x/y = esquina superior izquierda en píxeles de mundo
 // tamaño de dibujo de enemigos y unidades respecto a su tamaño real en el juego (solo visual)

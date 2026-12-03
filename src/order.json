@@ -224,6 +224,8 @@
   "mecanicas_taller_t7.js",
   "mecanicas_taller_t8.js",
   "data/taller_datos.js",
-  "taller_aplicar.js"
+  "taller_aplicar.js",
+  "data/oleadas_fijas_datos.js",
+  "oleadas_fijas.js"
  ]
 }

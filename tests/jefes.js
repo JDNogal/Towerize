@@ -23,7 +23,7 @@ const r=await p.evaluate(()=>{const out={};INTRO.on=false;STO.intro=1;OPT.hints=
  A.shT=0;for(let i=0;i<1300;i++)bossTick(.05);out.call=S.enemies.filter(e=>e.t==='gen'&&e.hp>0).length===0&&!A.sh;
  // orden según la historia
  S.era=1;S.round=ROUNDS;STO.p=0;const o1=storyBoss();STO.p=1;const o2=storyBoss();S.round=ROUNDS-1;const o2m=storyBoss();S.round=ROUNDS;S.era=2;STO.bb=0;const o3=storyBoss();STO.bb=1;const o4=storyBoss();
- out.order=o1==='kgob'&&o2==='atroll'&&o2m==='kgob'&&o3==='argos'&&o4==='forge';STO.p=3;S.era=1;S.sbP=null;out.rand=SBOSS[1].includes(storyBoss());STO.p=0;STO.bb=0;
+ out.order=o1==='kgob'&&o2==='atroll'&&o2m==='atroll'/* wip: con oleadas fijas (partidas 1-3), la ronda 15 trae el jefe de la partida, el mismo que al final */&&o3==='argos'&&o4==='forge';STO.p=3;S.era=1;S.sbP=null;out.rand=SBOSS[1].includes(storyBoss());STO.p=0;STO.bb=0;
  // Troll del Abismo y la Forja
  setup(1,'reinhart');const sl2=[];for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(S.cells[y][x]===1&&!S.occ[x+','+y]){const q=sqOf(x,y);if(q.x===x&&q.y===y)sl2.push([x,y]);}
  S.phase='build';S.tsel='bastion';build(sl2[0][0],sl2[0][1]);const b2=S.list[S.list.length-1];S.phase='wave';
@@ -41,7 +41,7 @@ const r=await p.evaluate(()=>{const out={};INTRO.on=false;STO.intro=1;OPT.hints=
  SY.hp=480;boss3Tick(.05);out.core=SY.ph2===1&&armorOf(SY,'magic')>=70&&armorOf(SY,'phys')<=10&&SY.spx>1;
  const food={t:'drone',x:P0.x+.5,y:P0.y,tx:P0.x,ty:P0.y,hp:50,max:50,fx:{}};S.enemies.push(food);SY.etc=0;const hh=SY.hp;boss3Tick(.05);out.eat=!S.enemies.includes(food)&&SY.hp>hh;
  SY.hp=200;boss3Tick(.05);out.fury=SY.fury===1&&SY.spx===2;S.enemies=[];S.list=L1;
- S.era=1;STO.p=0;const R0=ROUNDS;ROUNDS=20;S.round=15;out.eg=storyBoss()==='egroup';S.round=20;out.eg=out.eg&&storyBoss()==='kgob';ROUNDS=R0;S.round=15;S.enemies=[];spawnEnemy('egroup',S.portals[0],null);out.eg=out.eg&&S.enemies.length===4&&S.enemies.every(e=>ET[e.t].el);S.enemies=[];
+ S.era=1;STO.p=0;const R0=ROUNDS;ROUNDS=20;S.round=15;out.eg=storyBoss()==='kgob'/* wip: ya no sale el Grupo de élites en la 15 de la 1.ª partida larga (Nogal, 30-nov) */;S.round=20;out.eg=out.eg&&storyBoss()==='kgob';ROUNDS=R0;S.round=15;S.enemies=[];spawnEnemy('egroup',S.portals[0],null);out.eg=out.eg&&S.enemies.length===4&&S.enemies.every(e=>ET[e.t].el);S.enemies=[];
  out.vis=['kgob','atroll','alord','argos','forge','symb'].every(k=>!ET[k].gen);out.kw=['throne','riches','scepter','gens','anchor','abregen','stomp','line','rift','penta','wings','shell','pulse','core2'].every(k=>kwHtml0(k,'').includes('<b>'));
  return out;});
 const f=[];const ck=(c,m)=>{if(!c)f.push(m);};

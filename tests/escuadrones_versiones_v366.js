@@ -15,7 +15,7 @@ const r=await p.evaluate(async()=>{const out={};{const i=document.getElementById
  SQF.conclave_n3=[[['demon',2,-2],['demon',2,2],['dchamp',1.1,0],['acolyte',0,-1],['acolyte',0,1]],[['demon',0,-2],['demon',0,2],['dchamp',0,0],['acolyte',1.5,-1],['acolyte',1.5,1]]];
  SQUADS.qjefe_t={n:'Corte de prueba',min:15,era:1,boss:'kgob',t5:1,m:{kgob:1,runner:4,custodian:1,sling:4}};
  SQF.qjefe_t=[[['runner',0,-2],['runner',0,2],['runner',1,-1],['runner',1,1],['kgob',2.5,0],['custodian',2.5,2],['sling',4.5,-2],['sling',4.5,-1],['sling',4.5,1],['sling',4.5,2]]];
- startGame(15);chooseHero('reinhart');if(DLG.on)dlgEnd();S.chests={};S.evts={};RL.open=false;HQ.q=[];
+ startGame(15);chooseHero('reinhart');if(DLG.on)dlgEnd();if(typeof olfKey==='function')olfKey=()=>null;/* wip: esta prueba es del generador de oleadas; las oleadas fijas de las partidas 1-3 se apagan aquí */S.chests={};S.evts={};RL.open=false;HQ.q=[];
  for(let pi=0;pi<3;pi++){S.pi=pi;const o=S.offers[pi];let ok=0;for(let r=0;r<4&&!ok;r++){for(let by=0;by<BN&&!ok;by++)for(let bx=0;bx<BN&&!ok;bx++)if(check(bx,by,o.p)===0){placePiece(bx,by);ok=1;}if(!ok)rotO(o);}if(ok)break;}
  RL.open=false;S.phase='build';
  // ---- qué versión toca ----

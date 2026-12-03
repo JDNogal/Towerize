@@ -67,14 +67,14 @@ let WB=315,WG=1.47,WG2=1.65,WG3=1.38;
 // crecimiento acumulado de la vida total de las oleadas hasta la ronda r (tres tramos)
 let WGR=null;/* v307: crecimiento propio por ronda (para suavizar solo una franja); si no hay, el de siempre */
 const wGrow=r=>{let g=1;for(let i=2;i<=Math.min(r,15);i++)g*=WGR&&WGR[i]?WGR[i]:i<=7?WG:i<=12?WG2:WG3;return g;};
-function waveBudget(r){if(!S.tut)return WB*wGrow(r)*(r>15?Math.pow(1.08,r-15)*hpR(r):1);let b=0;for(let i=0;i<8+5*r;i++)b+=ET[i%5===4?'tank':i%3===2?'fast':'norm'].hp;const nc=r>=5?1+Math.floor((r-5)/4):0;return b+nc*ET.custodian.hp;}
+function waveBudget(r){if(!S.tut)return WB*wGrow(r)*(r>15?Math.pow(1.08,r-15)*hpR(r):1)/hpG(r);/* wip: con la vida que crece por ronda, la misma vida total en menos enemigos */let b=0;for(let i=0;i<8+5*r;i++)b+=ET[i%5===4?'tank':i%3===2?'fast':'norm'].hp;const nc=r>=5?1+Math.floor((r-5)/4):0;return b+nc*ET.custodian.hp;}
 
 // familias: a partir de ciertas rondas, parte de los básicos llegan como su versión más dura
 const PROMO={norm:[[6,'vet',.3],[9,'vet',.55],[11,'champ',.3],[13,'champ',.55]],fast:[[7,'runner',.4],[10,'runner',.7]],tank:[[9,'armored',.35],[13,'armored',.6]],bat:[[8,'harpy',.15]]};
 function promote(t,r){const P=PROMO[t];if(!P||S.tut)return t;let out=t;for(const[r0,u,p]of P)if(r>=r0&&Math.random()<p)out=u;return out;}
 function promoF(t,r){const P=PROMO[t];if(!P)return 1;let v=1;for(const[r0,u,p]of P)if(r>=r0)v+=p*((ET[u].hf||0)/ET[t].hf-1)*.5;return v;}
 function waveSquads(r){
- const av0=Object.keys(SQUADS).filter(k=>SQUADS[k].min<=r&&!SQUADS[k].tut&&!SQUADS[k].de&&!SQUADS[k].boss&&(SQUADS[k].era||1)===((S&&S.era)||1)&&(typeof pzOk!=='function'||pzOk(SQUADS[k].pz))),av=av0.filter(k=>!SQUADS[k].once),nt=Math.min(av.length,r<4?1:r<11?2:3),last=S.lastTh||[];
+ const av0=Object.keys(SQUADS).filter(k=>SQUADS[k].min<=r&&!SQUADS[k].tut&&!SQUADS[k].de&&!SQUADS[k].boss&&!SQUADS[k].fija&&(SQUADS[k].era||1)===((S&&S.era)||1)&&(typeof pzOk!=='function'||pzOk(SQUADS[k].pz))),av=av0.filter(k=>!SQUADS[k].once),nt=Math.min(av.length,r<4?1:r<11?2:3),last=S.lastTh||[];
  // las escuadras de una sola aparición van aparte: salen siempre en su ronda de estreno y luego a veces, sin ocupar hueco de escuadra
  const ext=av0.filter(k=>SQUADS[k].once&&(SQUADS[k].min===r||Math.random()<.3));
  const fresh=av.filter(k=>SQUADS[k].min===r&&r>1);let th=fresh.slice(0,nt);

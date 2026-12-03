@@ -87,7 +87,7 @@ const ABREG=.015,ABST=[1,.4,.25,.15],ABBLK=.75,STOMPCD=7,STOMPR=1.6*K,STOMPST=1.
 // orden: en la historia sale el jefe que toca (1.º, 2.º…); en partidas largas, el de la ronda 15 es el anterior. Con la historia de la era completa: uno al azar (15 rondas) o dos en orden.
 storyBoss=function(){const era=S&&S.era===2?2:1,L=SBOSS[era],pr=era===2?(STO.bb||0):(STO.p||0),fin=S.round>=ROUNDS;
  if(pr>=3){if(!S.sbP){const ix=shuf(L.map((_,i)=>i));S.sbP={one:ix[0],two:ix.slice(0,2).sort((a,b)=>a-b)};}return L[ROUNDS<=15?S.sbP.one:fin?S.sbP.two[S.sbP.two.length-1]:S.sbP.two[0]];}
- const i=Math.min(pr,L.length-1);if(!fin&&pr===0)return 'egroup';return L[fin?i:Math.max(0,i-1)];};
+ const i=Math.min(pr,L.length-1);if(!fin&&typeof olfKey==='function'&&olfKey())return L[i];/* wip (Nogal, 30-nov): con oleadas fijas, la ronda 15 trae el jefe de la partida (el mismo que al final), no el Grupo de élites */if(!fin&&pr===0)return 'egroup';return L[fin?i:Math.max(0,i-1)];};
 {const i=EFAM.findIndex(x=>x[0]==='Jefes');if(i>=0)EFAM[i][1]=['kgob','porter','atroll','argos','gen','forge','bob'];}
 for(const k of['atroll','forge']){DNIMP.add(k);DNBOSS.add(k);if(!PSPEC.includes(k))PSPEC.push(k);}
 function boss2Tick(dt){const SL=liveUnits().filter(s=>!s.charm);

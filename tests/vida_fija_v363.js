@@ -14,10 +14,11 @@ const r=await p.evaluate(()=>{const i=document.getElementById('intro');if(i)i.st
  S.tut={};o.tutNorm=v('norm',10);o.tutBob=v('bob',10);o.tw=[5,6,7,8,9,10].map(rd=>{let t=0;for(const k of TUTW[rd])for(const u in SQUADS[k].m)t+=SQUADS[k].m[u]*v(u,rd);return Math.round(t);}).join('/');o.tn=[5,6,7,8,9,10].map(rd=>TUTW[rd].reduce((a,k)=>a+Object.values(SQUADS[k].m).reduce((x,y)=>x+y,0),0)).join('/');o.tnew=[['vet',5],['runner',6],['armored',7],['custodian',8],['champ',9]].every(([u,rd])=>TUTW[rd].some(k=>SQUADS[k].m[u]));S.tut=null;
  return o;});
 console.log(JSON.stringify(r));
-ck(r.fix==='cub:15/15/15/17 greyw:300/300/300/336 bigw:1300/1300/1300/1456 momdrg:1300/1300/1300/1456 bob:6000/6000/6000/6720','vida fija de los de evento y Bob ('+r.fix+')');
-ck(r.norm==='25/25','el Orco no cambia');
+/* wip oleadas fijas (Nogal, 2-dic): la vida ya no es fija hasta la 15; crece ⌊ronda ÷ 2⌋ × 2 % por ronda (hpG) para todos, también los de evento y Bob */
+ck(r.fix==='cub:15/25/45/50 greyw:306/496/890/997 bigw:1326/2151/3857/4320 momdrg:1326/2151/3857/4320 bob:6120/9928/17804/19940','vida por ronda de los de evento y Bob ('+r.fix+')');
+ck(r.norm==='26/74','el Orco no sube con la ronda ('+r.norm+')');
 ck(r.c3===8&&r.c12===13&&r.c15===16&&r.one===1,'Lobatos según la ronda: 8 / 13 / 16; los que van solos no cambian');
-ck(!/ronda 1[)5]/.test(r.info)&&/Vida300/.test(r.info),'la ficha del Lobo gris enseña una sola vida ('+r.info.slice(0,60)+')');
+ck(!/ronda 1[)5]/.test(r.info)&&/Vida306/.test(r.info),'la ficha del Lobo gris enseña una sola vida ('+r.info.slice(0,60)+')');
 ck(r.bobIc,'Bob tiene su icono propio (no el emoji del cerdo)');
 ck(r.ehp1===1300,'compendio: Mamá dragona 1300');
 ck(r.tutBob===6000&&r.tutNorm===25,'tutorial: vida fija también');

@@ -118,7 +118,7 @@ const slotOf=(t,i)=>{const b=t.flag||{x:t.x,y:t.y};if(t.pigU&&PIGOFF[t.pigU]){co
   if(h&&!v)return{x:b.x,y:b.y+s*d};if(v&&!h)return{x:b.x+s*d,y:b.y};
   if(h&&v&&!(L&&R)&&!(U&&D)){const sx=R?1:-1,sy=D?1:-1;return{x:b.x+s*sx*d*.7,y:b.y+s*sy*d*.7};}
   return{x:b.x+s*d,y:b.y};}
- const o=t.sd&&t.sd.length===4?SOFF4[i]:SOFF[i]||[0,0];return{x:b.x+o[0],y:b.y+o[1]};};
+ const o=(t.sd&&t.sd.length===4?SOFF4[i]:SOFF[i])||SOFF[i]||[0,0];/* wip: con 4 unidades, una con índice 4 o más (p. ej. tras recuperar una) no tenía hueco y rompía la partida */return{x:b.x+o[0],y:b.y+o[1]};};
 const sdHp=t=>TW[t.type].unit.hp*lvMods(t.type,t.lvl,t.spec).hp*(typeof tileV==='function'?tileV(t,'uhp',1):1),uapOf=t=>(t.uov?t.uov.ap:t.hero?hsAt(t.hero.id,t.hero.lvl).ap:TW[t.type].unit.ap+(tinfo(t).uap||0)+(t.xap||0))+RELARM();
 function mkSoldiers(t){const U=TW[t.type].unit;t.sd=[];for(let i=0;i<U.n;i++)t.sd.push({i,x:t.x,y:t.y,hp:sdHp(t),max:sdHp(t),en:null,cd:0,rt:0,tw:t,lock:true,fight:false});}
 function autoFlag(t){const R2=stats(t).range,r=Math.ceil(R2);let b=null,bd=1e9;
