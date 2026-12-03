@@ -16809,6 +16809,10 @@ function t5Draw(g,lw){if(!S||!S.enemies)return;const X=v=>v*CS+CS/2,now=performa
 {const KW5={burrow:['eburrow','Excavar','🪱'],amal:['eamal','Fusión','🫧'],vtick:['evtick','Parásito','🕷️'],harp2:['eharp2','Arpón','🪝'],inhib:['einhib','Inhibición','📡'],nexus:['enexus','Vínculo de colmena','🕸️'],fshield:['efshield','Escudo de energía','🛡️'],qjump:['eqjump','Salto cuántico','✨']};   // iconos provisionales: falta dibujarlos (prioritario)
  Object.assign(TMECKW,KW5);if(typeof MECG2!=='undefined')for(const k in KW5)MECG2.push(KW5[k]);
  if(typeof MECUSE2!=='undefined')for(const k in KW5)MECUSE2[KW5[k][0]]=Object.keys(TMEC).filter(id=>TMEC[id][k]).map(id=>'en:'+id);}
+// wip (Nogal, 3-dic): si ya no queda nadie por salir ni ningún enemigo libre y solo quedan Garrapatas pegadas a torres, a los 2 s se mueren
+// (antes la oleada no acababa nunca si su torre estaba sola: ella no les puede dar). Mientras haya más enemigos, siguen como siempre.
+{const _u=update;update=function(dt){if(S&&S.phase==='wave'&&S.enemies.length&&S.portals.every(p=>!p.q.length)&&!(S.espw&&S.espw.length)&&S.enemies.every(e=>e.hp<=0||e.tkT)){
+  S.tkSolo=(S.tkSolo||0)+dt;if(S.tkSolo>=2){for(const e of S.enemies)if(e.tkT&&e.hp>0){e.hp=0;S.fx.push({x:e.x,y:e.y,t:.4,m:.4,r:.5*K,col:'#9a7aff'});}S.tkSolo=0;}}else if(S)S.tkSolo=0;return _u.apply(this,arguments);};}
 // ==================== v366 · Mecánicas de los enemigos nuevos del Taller, tanda 6 ====================
 // Era Distópica, partida 3 (acordado con Nogal el 25-nov). Medidas en celdas pequeñas (K = 5 = el ancho del camino).
 //  · Proyector holográfico (holo2): los primeros 5 s no hace nada; después, cada 10 s copia al enemigo más fuerte (más vida máxima) a 7,5 celdas: 2 copias con el 50 % de
