@@ -3197,6 +3197,23 @@ body.mfs #tip.fuL{left:0!important;right:auto!important;border-radius:0 10px 10p
 .gqA .c small{font-size:11.5px;color:var(--ink2);line-height:1.3}
 /* en el móvil, imágenes algo más bajas para que quepa más sin desplazarse */
 @media (max-height:500px){.gqA .c .im{height:80px}.gq p.gqi{font-size:12.5px}}
+/* v368 · espacios de guardado: página de la primera vez y Opciones › Guardado */
+.ranp{font-size:14px;line-height:1.45;margin:10px 0 0}
+.ranl{margin-top:4px}.ranr{grid-template-columns:28px 1fr auto;padding:9px 12px;font-size:14px}.ranr b.v{font-size:18px;text-align:center}
+.ranr:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.ranv{font:700 11px system-ui,sans-serif;white-space:nowrap;padding:2px 8px;border-radius:8px;border:1px solid var(--pline3,#c9b48a)}
+.ranv.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.ranh{display:block;margin-top:8px;opacity:.65;font-size:12px}
+.ranx .ransl{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:9px;border:1.5px solid var(--pline3,#c9b48a);background:rgba(255,255,255,.22)}
+.ranx .ransl.on{box-shadow:0 0 0 2px var(--acc)}
+.ranx .ranst{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1}
+.ranx .ranst .ranv{align-self:flex-start;margin:1px 0}.ranx .ranst b{font-size:14px}.ranx .ranst small{font-size:12px;opacity:.75}
+.ranx .ranb{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.ranx .ranb button{padding:5px 10px;white-space:nowrap}
+.ranx .ranin{font:inherit;font-size:14px;padding:3px 6px;border-radius:6px;border:1px solid rgba(90,60,30,.45);background:color-mix(in srgb,var(--paper,#f4ead8) 80%,#fff 20%);color:#3a2a1a;max-width:220px}
+.ranx .ranask{display:flex;align-items:center;gap:8px;font-size:13px;margin:4px 0 2px;cursor:pointer}
+.ranx .ranask input{width:18px;height:18px;accent-color:var(--acc)}
+.ranx+.svx{margin-top:10px}
+body.mfs .ranx .ransl{flex-wrap:wrap}body.mfs .ranx .ranb{width:100%;justify-content:flex-start}
 </style></head><body>
 <div id="dlg"></div>
 <div id="intro" class="dark"><div class="ist" data-i="0"><div class="imade">Hecho con ayuda de</div><div class="iclaude">Claude</div></div><div class="ist" data-i="1"><div class="igd"><svg class="igdi" viewBox="0 0 120 150" aria-hidden="true"><defs><linearGradient id="gdm" x1="0" x2="1"><stop offset="0" stop-color="#5d6a72"/><stop offset=".45" stop-color="#d9e4ea"/><stop offset=".6" stop-color="#9fb0b9"/><stop offset="1" stop-color="#46525a"/></linearGradient><clipPath id="gdc"><path d="M60 4 L108 128 Q60 146 12 128 Z"/></clipPath></defs><path d="M60 4 L108 128 Q60 146 12 128 Z" fill="#1f2a30"/><g clip-path="url(#gdc)"><g class="igdb" fill="url(#gdm)" stroke="#0e1418" stroke-width="2.5" stroke-linejoin="round"><path d="M0 10 L120 -14 L120 -1 L0 23 Z"/><path d="M0 40 L120 16 L120 29 L0 53 Z"/><path d="M0 70 L120 46 L120 59 L0 83 Z"/><path d="M0 100 L120 76 L120 89 L0 113 Z"/><path d="M0 130 L120 106 L120 119 L0 143 Z"/><path d="M0 160 L120 136 L120 149 L0 173 Z"/><path d="M0 190 L120 166 L120 179 L0 203 Z"/></g><path d="M60 4 L72 140 L64 142 Z" fill="#e8f2f6" opacity=".55"/></g><path d="M60 4 L108 128 Q60 146 12 128 Z" fill="none" stroke="#0e1418" stroke-width="4" stroke-linejoin="round"/></svg><div class="igdt"><div class="igdw">GigaDrill</div><div class="igds"><span>S</span><span>T</span><span>U</span><span>D</span><span>I</span><span>O</span><span>S</span></div></div></div><div class="itag">presenta</div></div><div class="ist" data-i="2"><div class="ititle">Towerize</div><div class="ipress"></div></div><div class="iskip">Toca para saltar</div></div>
@@ -3211,10 +3228,36 @@ body.mfs #tip.fuL{left:0!important;right:auto!important;border-radius:0 10px 10p
 <div id="opt"></div>
 <div id="relics"></div>
 <div id="panel"><div id="msg"></div><div id="ui"></div></div>
-<div id="ver">Towerize v367</div>
+<div id="ver">Towerize v368</div>
 </main></div>
 <div id="tip" class="tipc"></div><div id="wheel"></div>
 <script>
+// ==================== v368 · Espacios de guardado (Nogal, 3-dic-2026) ====================
+// Tres espacios, cada uno con su progreso, logros, compendio, eras, historial y partida a medias. Va lo primero de todo: antes de que
+// nada lea lo guardado, decide qué espacio se usa y hace que cada «rt-…» del navegador apunte al suyo.
+// · Espacio 1 = lo que ya había (las claves de siempre, sin tocar): nadie pierde nada al actualizar.
+// · Espacios 2 y 3 = las mismas claves con prefijo (rt-s2-…, rt-s3-…) y sus bases de datos aparte (towerize-s2, towerize-hist-s2…).
+// · Compartido entre espacios: el propio espacio elegido y las opciones del jugador (pantalla, sonido, teclas).
+// · Cambiar de espacio = guardar cuál y recargar la página (ranuras.js, en Opciones › Guardado y la primera vez que se juega).
+const RAN={max:3,n:1,shared:['rt-slot','rt-slotnames','rt-slotask','rt-opts','rt-keys','rt-keys2','rt-sv','rt-iosfs']};
+{const P=Storage.prototype,g=P.getItem,s=P.setItem,r=P.removeItem;let LS=null;try{LS=localStorage;}catch(e){}
+ RAN.raw={get:k=>{try{return LS?g.call(LS,k):null;}catch(e){return null;}},set:(k,v)=>{try{if(LS)s.call(LS,k,v);}catch(e){}},del:k=>{try{if(LS)r.call(LS,k);}catch(e){}}};
+ {const v=+RAN.raw.get('rt-slot');if(v>=1&&v<=RAN.max)RAN.n=v;}
+ // la clave de verdad de «rt-x» en el espacio n
+ RAN.key=(k,n)=>{n=n||RAN.n;return n>1&&typeof k==='string'&&k.startsWith('rt-')&&!RAN.shared.includes(k)?'rt-s'+n+'-'+k.slice(3):k;};
+ // las claves (con su nombre de siempre) que tiene guardadas el espacio n
+ RAN.keys=n=>{n=n||RAN.n;const out=[];if(!LS)return out;try{for(let i=0;i<LS.length;i++){const k=LS.key(i);if(!k||!k.startsWith('rt-')||k==='rt-slot')continue;
+  const m=/^rt-s(\d)-(.*)$/.exec(k);if(m){if(+m[1]===n)out.push('rt-'+m[2]);}else if(n===1||RAN.shared.includes(k))out.push(k);}}catch(e){}return out;};
+ const db=typeof indexedDB!=='undefined'&&indexedDB?indexedDB:null;
+ RAN.dbName=(nm,n)=>{n=n||RAN.n;return n>1&&/^towerize/.test(nm)?nm+'-s'+n:nm;};
+ RAN.dbDel=db?(nm=>{try{indexedDB.deleteDatabase.call(db,nm);}catch(e){}}):(()=>{});
+ if(RAN.n>1&&LS){
+  P.getItem=function(k){return g.call(this,this===LS?RAN.key(k):k);};
+  P.setItem=function(k,v){return s.call(this,this===LS?RAN.key(k):k,v);};
+  P.removeItem=function(k){return r.call(this,this===LS?RAN.key(k):k);};
+  if(db){const o=db.open,d=db.deleteDatabase;RAN.dbDel=nm=>{try{d.call(db,nm);}catch(e){}};
+   db.open=function(nm,...a){return o.call(db,RAN.dbName(nm),...a);};db.deleteDatabase=function(nm){return d.call(db,RAN.dbName(nm));};}}
+}
 let VIEW=1000,VH=1000,PXR=1;
 const RGV=n=>`<span class="kw rgv" data-kw="rng" data-src="">${n}</span>`;/* v352: distancia con el icono de rango (sin «casillas») */
 const DECF=.5,P=7,K=5,KC=K>>1,K3=3,CS=20,CT=CS*K/3/* tercio de casilla: para dibujos que van a escala de la casilla y estaban medidos con los 3 carriles */,ENR=.6,POISD=3,GOLDR=.05,PTICK=1,FRZT=3,FRZCD=6,FRZR=3.5*K,MINP=10,BUFFS_FROM=2,SLOWT=1.5,SPLASH=.6,LINGER=.5,HP0=18,HPG=1.25,D=[[1,0],[-1,0],[0,1],[0,-1]];
@@ -11432,7 +11475,7 @@ async function svxUnpack(code){code=String(code||'').replace(/\s+/g,'');let txt;
 // crear el código: progreso + partida en curso (si estás jugando, primero se guarda tal como está)
 async function svxMake(){SVX.busy=1;SVX.msg='Creando el código…';renderOpts();
  try{try{if(typeof svLive==='function'&&svLive())await saveRun('build');}catch(e){}
-  const ls={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('rt-'))ls[k]=localStorage.getItem(k);}
+  const ls={};/* v368: solo el espacio de guardado en uso (RAN.keys da las claves con su nombre de siempre) */for(const k of RAN.keys())if(!/^rt-slot/.test(k))ls[k]=localStorage.getItem(k);
   let run=null;try{if(svOk())run=await svGet();}catch(e){}
   const ver=(($('ver')&&$('ver').textContent)||'').trim();
   SVX.code=await svxPack({f:'towerize',v:1,ver,t:Date.now(),ls,run:run?svxEnc(run):null});
@@ -11442,7 +11485,7 @@ async function svxMake(){SVX.busy=1;SVX.msg='Creando el código…';renderOpts()
 // cargar un código: sustituye el progreso y la partida guardada de este navegador y recarga
 async function svxLoad(code){SVX.busy=1;renderOpts();
  try{const o=await svxUnpack(code);
-  const old=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('rt-'))old.push(k);}for(const k of old)localStorage.removeItem(k);
+  const old=RAN.keys().filter(k=>!/^rt-slot/.test(k));for(const k of old)localStorage.removeItem(k);
   for(const k in o.ls)localStorage.setItem(k,o.ls[k]);
   if(svOk()){if(o.run)await svPut(svxDec(o.run));else await svDel().catch(()=>{});}
   try{SAV.meta=null;}catch(e){}SVX.msg='✓ Cargado. Recargando…';renderOpts();  SVX.reloading=1;setTimeout(()=>location.reload(),400);}
@@ -11481,6 +11524,77 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
   const rg=(a,b)=>Math.abs(b-a)<.005?F(a):F(a)+'–'+F(b),l0=Math.min(...cds),h0=Math.max(...cds);
   return v>=100?`Como mucho 1 cada ${rg(l0,h0)} s (de base).`:`Como mucho 1 cada ${rg(lo,hi)} s (de base, ${rg(l0,h0)} s).`;};
  for(const o of OPTS)if(o.key==='fq_coin'||o.key==='fq_kill'||o.key==='fq_hit')o.real=v=>fq(o.key,v);}
+// ==================== v368 · Espacios de guardado: lo que se ve (Nogal, 3-dic-2026) ====================
+// La primera vez que se abre el juego (o siempre, con «Preguntar al iniciar»), una página del libro pide elegir espacio. Después se
+// cambia en Opciones › Guardado: usar, renombrar, borrar (nunca el que está en uso) y «Nueva partida» en los vacíos. Lo de guardar
+// cada espacio aparte está en 000_ranuras.js. Los nombres y «Preguntar al iniciar» se comparten entre espacios (rt-slotnames, rt-slotask).
+RAN.ui={ren:0,del:0,msg:''};
+const ranJ=k=>{try{return JSON.parse(RAN.raw.get(k))||null;}catch(e){return null;}};
+const ranEsc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+function ranName(n){const N=ranJ('rt-slotnames')||{};return N[n]||('Espacio '+n);}
+// vacío = nunca se ha jugado en él (lo que el juego apunta solo al arrancar, como las novedades vistas, no cuenta)
+function ranEmpty(n){const K=RAN.keys(n);return !['rt-story','rt-ach','rt-save','rt-seen','rt-tutchoice','rt-tutdone'].some(k=>K.includes(k));}
+// lo que se ve de cada espacio: era, logros y si hay partida a medias
+function ranInfo(n){if(ranEmpty(n))return 'Vacío';const get=k=>{try{return JSON.parse(RAN.raw.get(RAN.key(k,n)));}catch(e){return null;}};
+ const sto=get('rt-story')||{},ach=Object.keys(get('rt-ach')||{}).filter(k=>ACH[k]).length,tot=Object.keys(ACH).length,sv=get('rt-save');
+ return `Era ${(sto.p||0)>=3?2:1} · ${ach}/${tot} 🏆${sv?' · partida a medias':''}`;}
+function ranUse(n){if(n===RAN.n){RAN.raw.set('rt-slot',String(n));return false;}
+ RAN.raw.set('rt-slot',String(n));try{RAN.reloading=1;}catch(e){}location.reload();return true;}
+function ranDelete(n){if(n===RAN.n)return;for(const k of RAN.keys(n))if(!RAN.shared.includes(k))RAN.raw.del(RAN.key(k,n));
+ RAN.dbDel(RAN.dbName('towerize',n));RAN.dbDel(RAN.dbName('towerize-hist',n));
+ const N=ranJ('rt-slotnames')||{};if(N[n]){delete N[n];RAN.raw.set('rt-slotnames',JSON.stringify(N));}}
+// al cambiar de espacio no se guarda nada más del que se deja (la página se recarga)
+{const _s=saveRun;saveRun=function(){if(RAN.reloading)return Promise.resolve(false);return _s.apply(this,arguments);};}
+// ---- la página del libro para elegir espacio ----
+function ranPickParts(){
+ const left=`<h3>Espacios de guardado</h3><div class="bksub">Elige dónde se guarda tu progreso</div>
+  <p class="ranp">Cada espacio guarda aparte su progreso, sus logros, su compendio y su partida a medias. Así puedes empezar de cero cuando quieras sin perder lo que llevas.</p>
+  <p class="ranp">Puedes cambiar de espacio cuando quieras en <b>Opciones › Guardado</b>.</p>`;
+ const right=`<div class="novl ranl">${[1,2,3].map(n=>`<div class="novr ranr${n===RAN.n?' sel':''}" data-a="ranpick" data-n="${n}" tabindex="0"><b class="v">${n}</b><span>${ranEsc(ranName(n))}<br><small>${ranEsc(ranInfo(n))}</small></span>${ranEmpty(n)?'<span class="ranv">Nueva partida</span>':n===RAN.n?'<span class="ranv on">Último usado</span>':''}</div>`).join('')}</div>
+  <small class="ranh">Pulsa uno, o las teclas 1, 2 y 3.</small>`;
+ return {left,right};}
+function ranPick(){LB.msg={key:'ran',onBack:()=>{ranUse(RAN.n);lbOpen(null,true);},left:()=>ranPickParts().left,right:()=>ranPickParts().right,footL:'',footR:''};lbOpen('msg');}
+const ranPickOn=()=>typeof LB!=='undefined'&&LB.open&&LB.area==='msg'&&LB.msg&&LB.msg.key==='ran';
+function ranPickGo(n){if(!(n>=1&&n<=RAN.max))return;try{sfx('page');}catch(e){}if(!ranUse(n))lbOpen(null,true);}
+// la primera vez (sin espacio elegido) o siempre con «Preguntar al iniciar»: en cuanto se ve la portada, una vez por sesión
+RAN.ask=RAN.raw.get('rt-slot')==null||RAN.raw.get('rt-slotask')==='1';
+{const auto=typeof navigator!=='undefined'&&(navigator.webdriver||/jsdom/i.test(navigator.userAgent||''));
+ if(RAN.ask&&!(auto&&!window.RAN_FORCE)){const iv=setInterval(()=>{try{
+  if(typeof INTRO!=='undefined'&&INTRO.on)return;if(typeof DLG!=='undefined'&&DLG.on)return;
+  if(!document.body.classList.contains('inmenu')||!LB.open||!LB.cover)return;
+  clearInterval(iv);ranPick();}catch(e){}},300);}}
+document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closest('[data-a="ranpick"]');if(!b)return;ev.stopPropagation();ev.preventDefault();ranPickGo(+b.dataset.n);},true);
+document.addEventListener('keydown',ev=>{if(!ranPickOn())return;
+ if(/^[1-3]$/.test(ev.key)){ev.preventDefault();ev.stopPropagation();ranPickGo(+ev.key);}
+ else if(ev.key==='Enter'||ev.key===' '){const f=document.activeElement;if(f&&f.dataset&&f.dataset.a==='ranpick'){ev.preventDefault();ev.stopPropagation();ranPickGo(+f.dataset.n);}}
+ else if(/^(ArrowUp|ArrowDown|w|s|W|S)$/.test(ev.key)){const L=[...document.querySelectorAll('[data-a="ranpick"]')];if(!L.length)return;ev.preventDefault();ev.stopPropagation();
+  let i=L.indexOf(document.activeElement);if(i<0)i=L.findIndex(x=>x.classList.contains('sel'));i=(i+(/Up|w|W/.test(ev.key)?-1:1)+L.length)%L.length;L[i].focus();}},true);
+// ---- Opciones › Guardado: los espacios, encima del código de guardado ----
+function ranHTML(){const inG=typeof lbInGame==='function'&&lbInGame(),U=RAN.ui;
+ const row=n=>{const on=n===RAN.n,em=ranEmpty(n);
+  const nm=U.ren===n?`<input class="ranin" data-ran="name" maxlength="24" value="${ranEsc(ranName(n))}">`:`<b>${ranEsc(ranName(n))}</b>${on?' <span class="ranv on">En uso</span>':''}`;
+  const bt=U.ren===n?`<button class="go" data-ran="okname" data-n="${n}">Vale</button>`:
+   `<button data-ran="ren" data-n="${n}">Renombrar</button>${on?'':`<button class="go" data-ran="use" data-n="${n}"${inG?' disabled':''}>${em?'Nueva partida':'Usar'}</button>`}${on||em?'':`<button class="${U.del===n?'warn':''}" data-ran="del" data-n="${n}">${U.del===n?'¿Seguro? Otra vez':'Borrar'}</button>`}`;
+  return `<div class="ransl${on?' on':''}"><div class="ranst">${nm}<small>${ranEsc(ranInfo(n))}</small></div><div class="ranb">${bt}</div></div>`;};
+ return `<div class="svx ranx"><h3 class="osec">Espacios de guardado</h3>
+ <p class="svxp">Cada espacio guarda aparte su progreso, logros y partida a medias. Las opciones son las mismas en todos.${inG?' Para cambiar de espacio, sal antes al menú.':''}</p>
+ ${[1,2,3].map(row).join('')}
+ <label class="ranask"><input type="checkbox" data-ran="ask"${RAN.raw.get('rt-slotask')==='1'?' checked':''}> Preguntar siempre al iniciar el juego</label>
+ ${U.msg?`<div class="svxm">${ranEsc(U.msg)}</div>`:''}</div>`;}
+{const _h=svxHTML;svxHTML=function(){return ranHTML()+_h.apply(this,arguments);};}
+LBOPTXT.sv='Elige en qué espacio de guardado juegas (cada uno con su progreso, logros y partida) y crea un código con todo tu progreso para llevarlo a otro ordenador.';
+const ranSetName=v=>{const n=RAN.ui.ren;if(!n)return;const N=ranJ('rt-slotnames')||{};v=String(v||'').trim().slice(0,24);if(v&&v!=='Espacio '+n)N[n]=v;else delete N[n];RAN.raw.set('rt-slotnames',JSON.stringify(N));RAN.ui.ren=0;};
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-ran]');if(!b||b.dataset.ran==='name')return;const a=b.dataset.ran,n=+b.dataset.n,U=RAN.ui;
+ if(a==='ask'){RAN.raw.set('rt-slotask',b.checked?'1':'0');try{sfx('ui');}catch(er){}return;}
+ e.preventDefault();e.stopPropagation();try{sfx('ui');}catch(er){}U.msg='';
+ if(a!=='del')U.del=0;
+ if(a==='ren'){U.ren=n;renderOpts();setTimeout(()=>{const i=document.querySelector('.ranin');if(i){i.focus();i.select();}},0);return;}
+ if(a==='okname'){const i=document.querySelector('.ranin');ranSetName(i&&i.value);}
+ else if(a==='use'){if(typeof lbInGame==='function'&&lbInGame()){U.msg='Sal al menú para cambiar de espacio.';}else{ranUse(n);return;}}
+ else if(a==='del'){if(U.del!==n){U.del=n;}else{ranDelete(n);U.del=0;U.msg='Borrado: '+ranName(n)+' está vacío.';}}
+ renderOpts();},true);
+document.addEventListener('keydown',e=>{const t=e.target;if(!t||!t.classList||!t.classList.contains('ranin'))return;e.stopPropagation();
+ if(e.key==='Enter'){e.preventDefault();ranSetName(t.value);renderOpts();}else if(e.key==='Escape'){e.preventDefault();RAN.ui.ren=0;renderOpts();}},true);
 // ==================== v305 · Logros que se piden en otros sitios: clic al compendio y fijar ====================
 // Donde se pide un logro (héroe bloqueado, torre por desbloquear, cosméticos…), el texto lleva a ese logro en 🏆 Logros.
 // Si el logro está oculto, lleva igual (allí sigue saliendo como «???», no se desvela nada). Si ya se ve y no lo tienes, 📌 lo fija.
@@ -11538,6 +11652,7 @@ H2D.push((g,lw)=>{if(!S||!S.ally||S.aim!=='ally')return;const s=S.ally.sd&&S.all
 // guardada encima de los botones; debajo, «Novedades» con el registro de cambios de cada versión (el mismo que se publica en Discord).
 // Al publicar una versión: añadir su entrada arriba del todo en NOVL.
 const NOVL=[
+ {v:368,f:'3 dic 2026',t:'Espacios de guardado',s:[['Guardado',['Tres espacios de guardado: cada uno guarda aparte su progreso, sus logros, su compendio y su partida a medias. Así puedes empezar de cero sin perder lo que llevas.','Lo que ya tenías está en el Espacio 1, tal cual.','Se elige la primera vez que abres el juego y se cambia en Opciones › Guardado, donde también puedes renombrarlos, borrarlos y pedir que pregunte siempre al iniciar.']]]},
  {v:367,f:'3 dic 2026',t:'Oleadas nuevas y Yrsa renovada',s:[['Oleadas',['En las tres partidas de historia de cada era, las oleadas de las rondas 1 a 15 están hechas a mano: más variadas, con grupos que llegan por turnos, algún respiro y, a veces, por otra salida. Son las mismas para todo el mundo; entre partidas solo cambia la formación.','Las élites llegan con su escolta.','En la ronda 15 de las partidas largas sale el jefe de la partida.','Los enemigos ganan un poco de vida en cada ronda y dan más oro en la misma proporción.']],['Héroes',['Yrsa lanza fuego y hielo, alternando, a los enemigos que se le acercan, y cuando llegan sigue a golpes. Tiene un poco más de vida.']],['Arreglos',['Una oleada ya no se queda atascada cuando solo quedan enemigos pegados a tus torres.']]]},
  {v:366,f:'25 nov 2026',t:'Enemigos nuevos y caminos más anchos',s:[['Mapa',['Los caminos son más anchos: los enemigos marchan en 5 carriles en vez de 3 y se les distingue mejor.','El mapa se ve más de cerca. Con la rueda o los botones de zoom puedes alejarlo para verlo entero.']],['Enemigos',['Más de 50 enemigos nuevos entre las dos eras, cada uno con su propia mecánica. Van apareciendo poco a poco según avanzas en cada era.','Los enemigos llegan en escuadrones con su propia formación, y según avanza la partida vienen versiones más duras de cada escuadrón.','Los jefes llegan con escolta.','Cada enemigo tiene su propio tamaño.','El Coloso deja de aparecer.','Los enemigos a distancia se reparten entre tus unidades (como mucho 2 contra la misma) y disparan más despacio si tienen una unidad encima.']],['Unidades',['Tus soldados y tus héroes cuerpo a cuerpo ya no se alejan tanto de su puesto para perseguir enemigos.']],['Eventos',['Varias opciones que te quitaban vida o te traían una Élite extra ahora traen enemigos propios del evento: ya no te quedas sin ver el final por ir corto de vida.','El Cofre sospechoso tiene una opción nueva.','Proyecto Omega: la primera fase es más suave.']],['Partida guardada',['Las partidas guardadas en una versión anterior no se pueden continuar: el mapa ha cambiado.']]]},
  {v:364,f:'21 nov 2026',t:'Sonido',s:[['Sonido',['Nueva barra de volumen «Interfaz» en Opciones › Sonido: los sonidos de los menús se regulan aparte de los efectos de la partida.','El sonido al pasar el ratón por los menús es más suave, mucho más bajo y se repite menos al recorrer botones.']]]},
