@@ -164,10 +164,7 @@ body.dsk #comp.bkm,body.mfs #comp.bkm,body.inmenu #comp.bkm{position:fixed!impor
 #bmcard .tmc span:first-child{color:var(--fg1)}
 #bmcard .tmc b{font-weight:600;white-space:nowrap}
 #bmcard .hn{margin-top:4px;color:var(--fg2);font-size:11px}
-#bmenu [data-tm="up"],#bmenu [data-tm="spec"],#bmenu [data-tm="abuy"]')){
- const on=L.some(w=>w.a===(b.dataset.a||b.dataset.tm)&&w.id===+b.dataset.id&&w.v===(b.dataset.v||''));if(b.classList.contains('wish')!==on)b.classList.toggle('wish',on);
- const tt=on?(TOUCH?'Marcada: se comprará sola cuando tengas oro. Mantén pulsado para desmarcar.':'Marcada: se comprará sola cuando tengas oro. Clic derecho para desmarcar.'):(TOUCH?'Mantén pulsado para marcarla y comprarla sola cuando tengas oro.':'Clic derecho: marcar para comprarla sola cuando tengas oro.');if(b.dataset.a&&b.title!==tt)b.title=tt;}
-#bmcard{width:220px}#bmcard .grow{grid-template-columns:86px 1fr 50px;gap:6px;margin:3px 0;font-size:11.5px}#bmcard .gtr{background:var(--line);height:6px}
+#bmcard .grow{grid-template-columns:86px 1fr 50px;gap:6px;margin:3px 0;font-size:11.5px}#bmcard .gtr{background:var(--line);height:6px}
 #bmcard .bmh{display:flex;align-items:center;gap:6px}#bmcard .bmh .bp{margin-left:auto;color:var(--gold);font-weight:700}
 #bmcard .bmt{display:flex;gap:4px;margin:4px 0 4px;flex-wrap:wrap}#bmcard .bmt em{font-style:normal;font-size:10px;border:1px solid var(--line2);border-radius:9px;padding:0 6px;color:var(--fg1)}
 #bmenu{--bs:46px}#bmenu .tmb{width:var(--bs);height:var(--bs);margin:calc(var(--bs)/-2) 0 0 calc(var(--bs)/-2);border-radius:calc(var(--bs)*.24)}#bmenu .tmb .p{top:calc(var(--bs) - 9px);font-size:calc(var(--bs)*.22);padding:1px 6px;z-index:1}#bmenu .tmb.arm{font-size:calc(var(--bs)*.5)}#bmenu .tmb{z-index:0}#bmenu .tmb:hover,#bmenu .tmb.sel,#bmenu .tmb.arm{z-index:2}
