@@ -27,7 +27,7 @@ const r=await p.evaluate(async()=>{const out={};const i=document.getElementById(
  out.cover=true;/* v335: el botón de fallo ya no va dentro de la portada, sino fuera del libro (#bugfab) */
  // informe: se envía lo que toca
  let sent=null;const f0=window.fetch;window.fetch=async(u,o)=>{sent={u,b:JSON.parse(o.body)};return {json:async()=>({ok:true})};};
- openPause();bugOpen();const ta=document.querySelector('#bugw textarea');ta.value='Prueba de informe';document.querySelector('#bugw [data-bg="cat"][data-v="ui"]').click();document.querySelector('#bugw textarea').value='Prueba de informe';
+ openPause();await bugOpen();const ta=document.querySelector('#bugw textarea');ta.value='Prueba de informe';document.querySelector('#bugw [data-bg="cat"][data-v="ui"]').click();document.querySelector('#bugw textarea').value='Prueba de informe';
  document.querySelector('#bugw [data-bg="send"]').click();await new Promise(r=>setTimeout(r,200));window.fetch=f0;
  out.bug=!!sent&&/\/bug$/.test(sent.u)&&sent.b.cat==='ui'&&sent.b.txt==='Prueba de informe'&&/^\d+$/.test(sent.b.ver)&&(!sent.b.img||sent.b.img.startsWith('data:image/jpeg'))&&!document.getElementById('bugw').classList.contains('open');
  // carrera
