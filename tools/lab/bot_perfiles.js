@@ -160,16 +160,33 @@ function handleModals(cfg){let n=0;
   break;}}
 // ---- piezas ----
 function placeScore(snap,cfg,base){const f=field(),ends=collectEnds();let mx=0;for(const e of ends){const v=f[e.y]&&f[e.y][e.x];if(v<1e9)mx=Math.max(mx,v);}
- const early=S.round<=8,extra=Math.max(0,ends.length-1)-base.ends;
- let sc=mx*.6-Math.max(0,extra)*(early?(cfg.wp1!=null?cfg.wp1:15):(cfg.wp2!=null?cfg.wp2:15));
- // hacia los cofres y eventos que quedan: distancia del extremo más cercano
- const NB=N/BN,tg=[...Object.keys(S.chests).filter(k=>S.chests[k]),...Object.keys(S.evts).filter(k=>S.evts[k])].map(k=>k.split(',').map(Number));
- if(tg.length){let d=99;for(const e of ends){const bx=Math.floor(e.x/NB),by=Math.floor(e.y/NB);for(const[x,y]of tg)d=Math.min(d,Math.abs(x-bx)+Math.abs(y-by));}sc-=d*(S.botSabe?14:6);}
+ const early=S.round<=8,extra=Math.max(0,ends.length-1)-base.ends,wp=early?(cfg.wp1!=null?cfg.wp1:15):(cfg.wp2!=null?cfg.wp2:15);
+ let sc=mx*.6;
+ if(S.botSabe){
+  // 9-dic (Nogal): planificar hacia TODOS los cofres y eventos a la vez (suma de distancias), dividir pronto si hay objetivos a varios lados.
+  // Ramas: en la 1.ª ronda nunca («ahí te pierden muy fácil»); después solo cuentan en contra las que no van a por nada; desde la 10, yendo fuerte, ni esas.
+  const p=planObj(ends);sc-=p.sum*10;
+  if(S.round===1&&ends.length>1)sc-=1000;
+  else if(!(S.round>=10&&fuerte()))sc-=Math.max(0,p.useless-base.useless)*wp;
+ }else{
+  sc-=Math.max(0,extra)*wp;
+  // hacia los cofres y eventos que quedan: distancia del extremo más cercano
+  const NB=N/BN,tg=objetivos();
+  if(tg.length){let d=99;for(const e of ends){const bx=Math.floor(e.x/NB),by=Math.floor(e.y/NB);for(const[x,y]of tg)d=Math.min(d,Math.abs(x-bx)+Math.abs(y-by));}sc-=d*6;}
+ }
  // que el camino nuevo quede al alcance de las torres que ya tengo
  let cv=0;for(const t of own()){if(isSup(t.type))continue;cv+=pcells(t.x,t.y,rgOf(t)).length;}sc+=(cv-base.cv)*.25;
  return sc;}
+const objetivos=()=>[...Object.keys(S.chests).filter(k=>S.chests[k]),...Object.keys(S.evts||{}).filter(k=>S.evts[k])].map(k=>k.split(',').map(Number));
+// Planificación (9-dic): para cada cofre/evento, la distancia (en piezas) desde la casilla a la que da el extremo más cercano.
+// sum = suma de esas distancias; useless = extremos que no son el más cercano a ningún objetivo (uno siempre está permitido).
+function planObj(ends){const tg=objetivos(),nbs=ends.map(e=>[e.bx+Math.sign(e.dir[0]),e.by+Math.sign(e.dir[1])]);let sum=0;const useful=new Set();
+ for(const[x,y]of tg){let d=99,bi=-1;nbs.forEach(([a,b],i)=>{const dd=Math.abs(a-x)+Math.abs(b-y);if(dd<d){d=dd;bi=i;}});sum+=Math.min(d,8);if(bi>=0)useful.add(bi);}
+ return{sum,useless:Math.max(0,ends.length-Math.max(1,useful.size))};}
+// «Ir fuerte» (Nogal, 9-dic): en las 2 últimas oleadas no ha perdido vida y ningún enemigo ha llegado a 2 casillas o menos del núcleo.
+function fuerte(){const z=S.botFz||[];if(z.length<2)return false;return z.slice(-2).every(o=>o.lost===0&&o.minD>2);}
 function blockBuffs(bx,by){const NB=N/BN;let n=0;for(let y=by*NB;y<(by+1)*NB;y++)for(let x=bx*NB;x<(bx+1)*NB;x++){const b=S.buff[y]&&S.buff[y][x];if(b&&BF[b]&&b!=='cur')n++;}return n/(K*K);}
-function place(cfg){let best=null;const ends0=collectEnds().length-1;let cv0=0;for(const t of own()){if(isSup(t.type))continue;cv0+=pcells(t.x,t.y,rgOf(t)).length;}const base={ends:Math.max(0,ends0),cv:cv0};
+function place(cfg){let best=null;const ends0=collectEnds().length-1;let cv0=0;for(const t of own()){if(isSup(t.type))continue;cv0+=pcells(t.x,t.y,rgOf(t)).length;}const base={ends:Math.max(0,ends0),cv:cv0,useless:S.botSabe?planObj(collectEnds()).useless:0};
  for(let pi=0;pi<S.offers.length;pi++){let p=S.offers[pi].p;for(let r=0;r<4;r++){for(let by=0;by<BN;by++)for(let bx=0;bx<BN;bx++){if(check(bx,by,p)!==0)continue;
    const pc=typeof pcost==='function'?pcost(S.offers[pi]):0;if(pc>S.gold)continue;const snap=structuredClone(S);for(let i=0;i<r;i++)rotO(S.offers[pi]);S.pi=pi;placePiece(bx,by);
    let sc=placeScore(snap,cfg,base)+R()*4;const k=bx+','+by;if(snap.chests[k])sc+=S.botSabe?140:80;if(snap.evts[k])sc+=S.botSabe?120:60;const bb=blockBuffs(bx,by);sc+=bb*25;
@@ -230,10 +247,10 @@ window.BOTP={play(cfg){
  while(S.phase!=='won'&&S.phase!=='lost'&&steps++<(cfg.maxSteps||400)){
   handleModals(cfg);
   if(S.phase==='place'){if(!place(cfg)){out.err='noplace r'+S.round;break;}handleModals(cfg);continue;}
-  if(S.phase==='build'){spend(cfg);if(cfg.flags!==false)flags(true);handleModals(cfg);const hp0=S.hp,r=S.round,log=S.botLog;startWave();let k=0;const mf=maxF();
+  if(S.phase==='build'){spend(cfg);if(cfg.flags!==false)flags(true);handleModals(cfg);const hp0=S.hp,r=S.round,log=S.botLog;startWave();let k=0;const mf=maxF();const cfW=cfield();let minD=1e9;
    const lk={},alt=S.botAlt&&S.botAlt.r===r;let retried=false;
    while(S.phase==='wave'&&k++<24000){const pe=S.enemies.slice();update(.05);for(const e of pe)if(e.hp>0&&!S.enemies.includes(e))lk[e.t]=(lk[e.t]||0)+1;
-    if(k%20===0){if(cfg.hab!==false)heroCast(mf);if(cfg.midSpend!==false)spend(cfg);if(cfg.relAct!==false)relics(mf);}
+    if(k%20===0){for(const e of S.enemies)if(e.hp>0){const row=cfW[Math.floor(e.y/K)],v=row&&row[Math.floor(e.x/K)];if(v!=null&&v<minD)minD=v;}if(cfg.hab!==false)heroCast(mf);if(cfg.midSpend!==false)spend(cfg);if(cfg.relAct!==false)relics(mf);}
     if(k%40===0&&cfg.hmove!==false)heroMove(mf);
     if(k%60===0&&cfg.flags!==false)flags(false);
     // reintentos (Nogal: «gasta todos»): si la oleada se tuerce, se repite cambiando lo de esta oleada
@@ -243,7 +260,7 @@ window.BOTP={play(cfg){
    if(retried)continue;
    if(S.phase==='lost'&&cfg.retry!==false&&S.rc>0){retryWave();S.botLog=log;S.botLog.retry.push(r+':lost');S.botAlt={r,at:null};continue;}
    if(S.phase==='wave'){out.stall={r:S.round,n:S.enemies.length};break;}
-   handleModals(cfg);const o=own();out.rounds.push({r,lk,lost:hp0-S.hp,hp:S.hp,gold:Math.floor(S.gold),tw:o.length,lv:o.map(t=>t.lvl+(t.spec?t.spec[0]:'')).join(''),zones:o.map(t=>t.zone||'-').join(''),hl:S.hero?S.hero.lvl:0,l4:o.filter(t=>t.lvl>=4).length,ab:(S.botM||[]).filter(Boolean).map(t=>t.type+':'+Object.values(t.ab||{}).reduce((a,b)=>a+b,0)).join('/'),rc:S.rc});continue;}
+   handleModals(cfg);S.botFz=(S.botFz||[]).concat([{lost:hp0-S.hp,minD}]);const o=own();out.rounds.push({r,lk,minD:minD>=1e9?null:minD,fz:fuerte()?1:0,lost:hp0-S.hp,hp:S.hp,gold:Math.floor(S.gold),tw:o.length,lv:o.map(t=>t.lvl+(t.spec?t.spec[0]:'')).join(''),zones:o.map(t=>t.zone||'-').join(''),hl:S.hero?S.hero.lvl:0,l4:o.filter(t=>t.lvl>=4).length,ab:(S.botM||[]).filter(Boolean).map(t=>t.type+':'+Object.values(t.ab||{}).reduce((a,b)=>a+b,0)).join('/'),rc:S.rc});continue;}
   handleModals(cfg);if(RL.open)RL.open=false;
   if(S.phase==='reward'){let g=0;while(S.phase==='reward'&&g++<12){if(S.uq&&S.uq.length){const q=uSpots(S.uq[0].bk)[0];if(q){uPlaceAt({x:q.x,y:q.y});if(S.uq.length&&S.phase==='reward')uPlaceAt({x:q.x,y:q.y});}else S.uq.shift();}else uqFinish();}continue;}
   if(S.phase!=='place'&&S.phase!=='build'&&S.phase!=='won'&&S.phase!=='lost'){out.err='phase '+S.phase;break;}}
