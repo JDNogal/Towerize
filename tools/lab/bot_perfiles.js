@@ -29,14 +29,16 @@ const uMain=()=>own().some(t=>isU(t.type)&&!t.merc&&!t.summ);
 function nMains(cfg){const m0=mainOf(0);cfg=cfg||{};
  if(cfg.mono)return S.round>=3?(S.botM||[]).length:0; // monotorre: todas las copias de su torre, a Nv 4 en cuanto pueda
  if(cfg.novato)return 0; // novato: nunca especializa
- if(S.botSabe&&!cfg.experto){if(S.round<6)return 0;const cap=S.round>=14?5:S.round>=12?4:S.round>=9?3:2;let n=1;while(n<cap&&full4(mainOf(n-1)))n++;return n;} // 9-dic, Nogal: Nv 4 + 1 habilidad y a la siguiente
+ if(S.botSabe&&!cfg.experto){if(S.round<3)return 0;const cap=S.round>=12?6:S.round>=10?5:S.round>=8?4:S.round>=6?3:S.round>=5?2:1; // 9-dic, Nogal: 1.er Nv 4 en la 6-7 como mucho y luego casi uno por ronda → la principal se elige en la 3
+let n=1;while(n<cap&&full4(mainOf(n-1)))n++;return n;} // 9-dic, Nogal: Nv 4 + 1 habilidad y a la siguiente
  if(cfg.experto)return S.round>=12?4:S.round>=9?3:S.round>=5?(uMain()&&full4(m0)?2:1):0; // experto: primer Nv 4 desde la 5, soldados enseguida, 3.º en la 9 y 4.º en la 12
  return S.round>=14?3:S.round>=10?2:S.round>=6?(uMain()&&full4(m0)?2:1):0;} // Nogal: primer Nv 4 en las rondas 6-9; luego, ya, el de soldados; los demás según sobre
 function chooseMain(i){S.botM=S.botM||[];if(mainOf(i))return mainOf(i);const taken=new Set(S.botM.filter(Boolean));
  if(i===1){const u=own().filter(t=>isU(t.type)&&!t.merc&&!t.summ&&!taken.has(t)).sort((a,b)=>(a.zone==='A'?0:1)-(b.zone==='A'?0:1)||b.lvl-a.lvl);if(u.length){S.botM[1]=u[0];return u[0];}}
  const c=own().filter(t=>isDmg(t.type)&&!taken.has(t)&&!(S.botSabe&&t.zone==='N'));if(!c.length)return null;
  // la que más daño lleva hecho; la 2.ª, a ser posible de la zona de cerca del núcleo
- c.sort((a,b)=>((b.dmgT||0)+(i===1&&b.zone==='B'?1e5:0))-((a.dmgT||0)+(i===1&&a.zone==='B'?1e5:0)));S.botM[i]=c[0];return c[0];}
+ const eco=t=>{if(!S.botSabe)return 1;const b=S.buff&&S.buff[t.y]&&S.buff[t.y][t.x];if(!b||!BF[b])return 1;const k=bkey(b);return k==='tal'?(BF[b].sup?1.8:1.5):k==='gold'?(BF[b].sup?1.6:1.35):1;};
+ c.sort((a,b)=>((b.dmgT||1)*eco(b)+(i===1&&b.zone==='B'?1e5:0))-((a.dmgT||1)*eco(a)+(i===1&&a.zone==='B'?1e5:0)));S.botM[i]=c[0];return c[0];}
 // Nogal (3-dic): «subir a Nv 4» es Nv 4 y al menos el primer nivel de cada habilidad (si no, no se nota)
 // Con el cuestionario «Orden de habilidades» (window.BOTAB = {torre_espec: {ord:[ids], n}}): solo las n primeras de su orden cuentan
 // para «Nv 4» y se compran en ese orden; las demás, cuando sobre oro. Sin respuesta: el primer nivel de todas.
@@ -54,7 +56,7 @@ function stepOf(t,cfg){const T=TW[t.type];if(t.lvl<3)return{c:upCost(T,t.lvl+1),
 // Nogal: «molaría que el bot pruebe todas» → rota la especialización según la semilla y la torre
 function specFor(t,cfg){if(S.botSabe&&!cfg.mono)return specV2(t);const ks=Object.keys(SPECS[t.type]);if(cfg.spec&&cfg.spec[t.type])return cfg.spec[t.type];return ks[(hsh(t.type)+(cfg.seed|0)+(cfg.mono?0:(S.botM||[]).indexOf(t)+1))%ks.length];} // monotorre: la misma especialización en todas sus copias
 // ---- cuántas torres: 4 / 7 / 11 en las rondas 5 / 10 / 15 (novato 6 / 11 / 16) ----
-function tgtN(cfg){const pts=cfg.ntor||(S.botSabe&&!cfg.mono?[[2,3],[5,6],[10,8],[15,11]]:[[1,2],[5,4],[10,7],[15,11]]),r=S.round;if(r<=pts[0][0])return pts[0][1];
+function tgtN(cfg){const pts=cfg.ntor||(S.botSabe&&!cfg.mono?[[2,3],[5,5],[10,7],[15,10]]:[[1,2],[5,4],[10,7],[15,11]]),r=S.round;if(r<=pts[0][0])return pts[0][1];
  for(let i=1;i<pts.length;i++)if(r<=pts[i][0]){const[a,va]=pts[i-1],[b,vb]=pts[i];return Math.round(va+(vb-va)*(r-a)/(b-a));}
  const[a,va]=pts[pts.length-2],[b,vb]=pts[pts.length-1];return Math.round(vb+(vb-va)/(b-a)*(r-b));}
 // ---- qué construir (de su mazo) ----
@@ -93,7 +95,11 @@ function spotScore(q,k,zone,mf,air){const T=TW[k],rg=T.range;let s=0;
  const pc=pcells(q.x,q.y,rg);if(!pc.length)return 0;for(const[x,y]of pc)s+=S.botSabe?zw(zone,x,y,mf):band(zone,fOf(x,y),mf);
  if(S.botSabe&&isCtrl(k)){let c=0;for(const[x,y]of pc)c+=Math.min(3,dCover(x,y));s+=c*.8;} // el control, en medio de donde disparan las demás
  if(!hitsAir(k)&&air>.25)s*=.8;
- const b=S.buff&&S.buff[q.y]&&S.buff[q.y][q.x];if(b&&BF[b]&&b!=='cur'&&!(BADB[k]||[]).includes(b))s*=1.3;
+ const b=S.buff&&S.buff[q.y]&&S.buff[q.y][q.x];if(b&&BF[b]&&b!=='cur'&&!(BADB[k]||[]).includes(b)){
+  if(S.botSabe&&bkey(b)==='gold'){ // 9-dic, Nogal: la economía es prioritaria → Codicia solo para torres buenas matando (si no, no tiene sentido)
+   const mata=isDmg(k)&&!isCtrl(k)&&(rolT(k,'rapida')||rolT(k,'area')||(mainOf(0)&&mainOf(0).type===k));s*=mata?(BF[b].sup?2.2:1.8):.7;}
+  else if(S.botSabe&&bkey(b)==='tal'&&isDmg(k)&&own().filter(t=>isDmg(t.type)).length<=4)s*=BF[b].sup?2:1.7; // Taller: la que va a ser principal (Nv 4 más barato)
+  else s*=1.3;}
  for(const t of own()){const d=Math.hypot(t.x-q.x,t.y-q.y);if(t.zone===zone&&d<=3*K)s+=6;if(isSup(t.type)&&d<=rgOf(t))s+=15;}
  if(isU(k))s+=Math.min(30,dCoverArea(pc)*.5);
  return s;}
@@ -110,13 +116,20 @@ function spendNovato(cfg){if(window.BOTDECK)S.deck=window.BOTDECK.slice();let gu
  while(guard++<20){const o=own();if(o.length>=tgtN(cfg))break;if(!tryBuild(cfg,whatBuild(cfg)))break;}
  if(S.botUpR!==S.round){const o=own().filter(t=>t.lvl<2).map(t=>({t,c:upCost(TW[t.type],t.lvl+1)})).sort((a,b)=>a.c-b.c)[0];
   if(o&&own().length>=tgtN(cfg)&&S.gold>=o.c*2){const g0=S.gold;upgrade(o.t);if(S.gold<g0)S.botUpR=S.round;}}}
-function spend(cfg){let guard=0;if(window.BOTDECK)S.deck=window.BOTDECK.slice();
+// 9-dic, Nogal: «si tienes la Balanza, nunca bajo del oro que me da el interés» → con Balanza, no gasta por debajo de un suelo (100 por ronda, hasta 1000, que es el interés máximo)
+// Activo de la Balanza (interés de 3 rondas ya; el pasivo se apaga 3 rondas): cuando el oro hace falta ahora (le entran) o al final, cuando el interés futuro ya no sirve
+function spend(cfg){const fin=S.round>=ROUNDS-2;
+ if(S.botSabe&&S.relics&&S.relics.includes('scale')&&relUsable('scale')&&interest()>=30&&(apurado()||fin)){useRelic('scale');S.botLog.act.push('scale@'+S.round);}
+ const fl=S.botSabe&&S.relics&&S.relics.includes('scale')&&!fin&&!apurado()&&S.rs.scale&&S.rs.scale.cd===0?Math.min(1000,S.round<=3?50:60*S.round):0; // Nogal: solo si va bien; al principio poco y luego el excedente (si por guardar se le cuelan, no tiene sentido)if(!fl||S.gold<=fl){if(fl)return;return spend0(cfg);}
+ GNOX++;S.gold-=fl;GNOX--;try{return spend0(cfg);}finally{GNOX++;S.gold+=fl;GNOX--;}}
+function spend0(cfg){let guard=0;if(window.BOTDECK)S.deck=window.BOTDECK.slice();
  if(cfg.novato)return spendNovato(cfg);
  while(guard++<60){const o=own(),target=tgtN(cfg);let did=false;
   if(cfg.mono)S.botM=o.filter(t=>t.type===S.botMono).sort((a,b)=>a.id-b.id);
   const need=nMains(cfg);let pend=null;for(let i=0;i<need;i++){const m=chooseMain(i);if(!m)break;if(!full4(m)){pend=m;break;}}
   const minC=Math.min(...((S.deck||[]).filter(k=>TW[k]&&!TW[k].uniq).map(k=>TW[k].cost)),999);
   if(o.length<2){did=tryBuild(cfg,whatBuild(cfg));}
+  else if(S.botSabe&&S.round<=5&&o.length<target)did=tryBuild(cfg,whatBuild(cfg)); // 9-dic: al principio, primero las torres que tocan; luego ya se ahorra para la principal
   else if(pend&&S.botSabe&&apurado()){ // 9-dic: le entran enemigos → nada de ahorrar; torres y niveles en la zona por donde entran
    // Nogal: «poner más torres a Nv 1 no resuelve que se cuelen, solo lo acelera; al jefe no lo matas con Nv 1 y 2» → primero subir (la principal hacia el Nv 4 y las de la zona por donde entran); torres nuevas solo si va por debajo de su número
    const z=zonaDebil(),st=stepOf(pend,cfg);if(st&&S.gold>=st.c){const g0=S.gold;st.f();did=S.gold<g0;}
@@ -283,7 +296,7 @@ function planObj(ends){const tg=objetivos(),nbs=ends.map(e=>[e.bx+Math.sign(e.di
  return{sum,useless:Math.max(0,ends.length-Math.max(1,useful.size))};}
 // «Ir fuerte» (Nogal, 9-dic): en las 2 últimas oleadas no ha perdido vida y ningún enemigo ha llegado a 2 casillas o menos del núcleo.
 function fuerte(){const z=S.botFz||[];if(z.length<2)return false;return z.slice(-2).every(o=>o.lost===0&&o.minD>2);}
-function blockBuffs(bx,by){const NB=N/BN;let n=0;for(let y=by*NB;y<(by+1)*NB;y++)for(let x=bx*NB;x<(bx+1)*NB;x++){const b=S.buff[y]&&S.buff[y][x];if(b&&BF[b]&&b!=='cur')n++;}return n/(K*K);}
+function blockBuffs(bx,by){const NB=N/BN;let n=0;for(let y=by*NB;y<(by+1)*NB;y++)for(let x=bx*NB;x<(bx+1)*NB;x++){const b=S.buff[y]&&S.buff[y][x];if(b&&BF[b]&&b!=='cur')n+=S.botSabe&&['gold','tal'].includes(bkey(b))?2:1;}return n/(K*K);}
 function place(cfg){let best=null;const ends0=collectEnds().length-1;let cv0=0;for(const t of own()){if(isSup(t.type))continue;cv0+=pcells(t.x,t.y,rgOf(t)).length;}const base={ends:Math.max(0,ends0),cv:cv0,useless:S.botSabe?planObj(collectEnds()).useless:0};
  if(S.botSabe){const lf=ladoFuerte();if(lf){const T=topo();base.lf=lf;base.nf=0;base.nd=0;for(const e of collectEnds()){const cx=Math.floor((e.x-e.dir[0]*KC)/K),cy=Math.floor((e.y-e.dir[1]*KC)/K),sd=T.side[cx+','+cy];if(sd===lf.fuerte)base.nf++;else if(sd===lf.debil)base.nd++;}S.botLog.lf=(S.botLog.lf||0)+1;}}
  for(let pi=0;pi<S.offers.length;pi++){let p=S.offers[pi].p;for(let r=0;r<4;r++){for(let by=0;by<BN;by++)for(let bx=0;bx<BN;bx++){if(check(bx,by,p)!==0)continue;
@@ -316,6 +329,8 @@ function aimAt(c){BOTC={x:c.x,y:c.y,fx:c.x+.5,fy:c.y+.5};try{document.getElement
 function relics(mf){if(!S.relics.length)return;const h=hard(mf);
  for(const id of S.relics){if(!relUsable(id))continue;
   if(id==='crystal'){if(S.hp<=17){useRelic(id);S.botLog.act.push(id+'@'+S.round);}continue;}
+  // Moneda (Nogal): su activo da 200 de golpe; úsalo en las primeras rondas o al final de una oleada, cuando quedan pocos enemigos (se pierde poco del +20 %)
+  if(id==='coin'&&S.botSabe){const vivos=S.enemies.filter(e=>e.hp>0).length,cola=S.portals.some(p=>p.q&&p.q.length);if(S.round<=3||(!cola&&vivos<=5)){useRelic(id);S.botLog.act.push(id+'@'+S.round);}continue;}
   if(id==='hammer'||id==='coin'||id==='scale'||id==='map'||id==='square'||id==='mimic'||id==='idol')continue; // económicas y raras: se dejan con su pasivo
   if(!h)continue;
   let c=null;if(id==='barricade'){const e=escapes(mf)[0];if(!e)continue;c=pathNear(Math.round(e.x),Math.round(e.y));}

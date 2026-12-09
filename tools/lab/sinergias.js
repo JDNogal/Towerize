@@ -33,10 +33,10 @@ function etiquetasTorre(k){const T=TW[k];if(!T)return[];const t=new Set();
 
 // Reliquias. quiere: {etiqueta: peso}. Pesos 1 = algo, 2 = bastante, 3 = mucho. eco: reliquia de oro (pronto vale más).
 const RELIQ={
- coin:{base:12,eco:1,nota:'Oro: mejor cuanto antes'},
- scale:{base:8,eco:1,nota:'Interés: mejor pronto y si guardas oro'},
- hammer:{base:14,eco:1,nota:'Mejorar más barato: vale con cualquier build'},
- board:{base:10,eco:1,nota:'Oro extra por matar al «Se busca»'},
+ coin:{base:35,eco:1,nota:'Oro: mejor cuanto antes'},
+ scale:{base:20,eco:1,nota:'Interés: mejor pronto y si guardas oro'},
+ hammer:{base:30,eco:1,nota:'Mejorar más barato: vale con cualquier build'},
+ board:{base:15,eco:1,nota:'Oro extra por matar al «Se busca»'},
  lens:{base:16,quiere:{rapida:2,fisica:1},nota:'Críticos: más impactos, más críticos'},
  quiver:{base:22,quiere:{rapida:1,lenta:1},nota:'−15% de enfriamiento a todas: siempre buena'},
  horn:{base:20,quiere:{ralentiza:1},nota:'+20% de daño a partir de 30 s: mejor si ralentizas (rondas largas)'},
