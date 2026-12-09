@@ -109,21 +109,23 @@ function vVida(){return 15+(20-S.hp)*4;} // cuánto «vale» 1 vida: poco con la
 function vRel(id){if(id&&S.relics.includes(id))return 100;return id?60+3*Math.max(0,puntuaReliquia(id)):150;}
 function vEnem(x){ // coste de enemigos de más (x: «élite», n enemigos normales, %)
  const tarde=S.round>=10?1.3:1;return x*tarde;}
+// El oro vale más al principio y si vas corto de torres (9-dic: con 2 torres en la ronda 3, pagaba 150 por una reliquia y se quedaba sin defensa)
+function vOro(g){const n=S.list.filter(t=>TW[t.type]&&!TW[t.type].uniq).length;let m=S.round<=5?1.8:S.round<=9?1.3:1;if(n<3)m*=2;else if(n<5&&S.round<=6)m*=1.4;return g*m;}
 const lv1=()=>S.list.filter(t=>t.lvl===1&&TW[t.type]&&!TW[t.type].uniq).length;
 const EVAL={
- 'merchant:0':()=>vRel()-150,'merchant:1':()=>vRel()-vEnem(110),'merchant:2':()=>vRel('scale')-(Object.values(S.chests||{}).some(Boolean)?100:30),
- 'shrine:0':()=>140-Math.floor(S.hp/2)*vVida(),'shrine:1':()=>90-100,'shrine:2':()=>vRel('idol')-vEnem(40),'shrine:3':()=>Math.min(8,20-S.hp)*vVida(),
- 'smith:0':()=>lv1()*55-100,'smith:1':()=>110-100+(S.round>=6?40:0),'smith:2':()=>vRel('hammer')-80,
- 'chest:0':()=>.5*150-.5*vEnem(120),'chest:1':()=>vRel('mimic')-50,'chest:2':()=>130-2*vVida(),'chest:3':()=>-vEnem(50),
- 'lighthouse:0':()=>170-Math.min(2,lv1())*70-(2-Math.min(2,lv1()))*50,'lighthouse:1':()=>90+(S.round>=8?60:0),'lighthouse:2':()=>130,
- 'nest:0':()=>260,'nest:1':()=>250-vEnem(190),'nest:2':()=>vRel('ember')-3*vVida(),
- 'guild:0':()=>230-150,'guild:1':()=>30-vEnem(70),'guild:2':()=>vRel('badge')-80,
+ 'merchant:0':()=>vRel()-vOro(150),'merchant:1':()=>vRel()-vEnem(110),'merchant:2':()=>vRel('scale')-(Object.values(S.chests||{}).some(Boolean)?100:30),
+ 'shrine:0':()=>140-Math.floor(S.hp/2)*vVida(),'shrine:1':()=>90-vOro(100),'shrine:2':()=>vRel('idol')-vEnem(40),'shrine:3':()=>Math.min(8,20-S.hp)*vVida(),
+ 'smith:0':()=>lv1()*55-vOro(100),'smith:1':()=>110+(S.round>=6?40:0)-vOro(100),'smith:2':()=>vRel('hammer')-80,
+ 'chest:0':()=>.5*150-.5*vEnem(120),'chest:1':()=>vRel('mimic')-vOro(50),'chest:2':()=>130-2*vVida(),'chest:3':()=>-vEnem(50),
+ 'lighthouse:0':()=>170-Math.min(2,lv1())*70-vOro((2-Math.min(2,lv1()))*50),'lighthouse:1':()=>90+(S.round>=8?60:0),'lighthouse:2':()=>130,
+ 'nest:0':()=>260,'nest:1':()=>vOro(250)-vEnem(190),'nest:2':()=>vRel('ember')-3*vVida(),
+ 'guild:0':()=>230-vOro(150),'guild:1':()=>30-vEnem(70),'guild:2':()=>vRel('badge')-vOro(80),
  'pigs:0':()=>160-vEnem(40),'pigs:1':()=>170-vEnem(70),'pigs:2':()=>190-vEnem(120),'pigs:3':()=>430-vEnem(230),
- 'capsule:0':()=>220,'capsule:1':()=>150,'capsule:2':()=>vRel('sample')-vEnem(110),
- 'lab:0':()=>vRel('repro')-vEnem(110),'lab:1':()=>110,'lab:2':()=>.5*200-.5*vEnem(150),
- 'sos:0':()=>200-100,'sos:1':()=>vRel('jammer')-vEnem(110),'sos:2':()=>140,
- 'cryocam:0':()=>140-120,'cryocam:1':()=>vRel('cryo')-vEnem(100),'cryocam:2':()=>Math.min(150,S.gold)*(S.round<=12?.6:0)-(S.gold>150?0:20),
- 'omega:0':()=>190-100,'omega:1':()=>120,'omega:2':()=>70-vEnem(40),
+ 'capsule:0':()=>220,'capsule:1':()=>vOro(150),'capsule:2':()=>vRel('sample')-vEnem(110),
+ 'lab:0':()=>vRel('repro')-vEnem(110),'lab:1':()=>110,'lab:2':()=>.5*vOro(200)-.5*vEnem(150),
+ 'sos:0':()=>200-vOro(100),'sos:1':()=>vRel('jammer')-vEnem(110),'sos:2':()=>140,
+ 'cryocam:0':()=>140-vOro(120),'cryocam:1':()=>vRel('cryo')-vEnem(100),'cryocam:2':()=>Math.min(150,S.gold)*(S.round<=12?.6:0)-(S.gold>150?0:20)-(vOro(100)-100),
+ 'omega:0':()=>190-vOro(100),'omega:1':()=>vOro(120),'omega:2':()=>70-vEnem(40),
  'omega2:0':()=>260-vEnem(110),'omega2:1':()=>vRel('core2')-vEnem(100),'omega2:2':()=>110-vEnem(80),
  'fabric:0':()=>-999,'fabric:1':()=>-999,'fabric:2':()=>60}; // el bot no sabe usar el Fabricador: desguaza
 function eligeEvento(id,ok){let best=ok[0],bv=-1e9;const v={};for(const i of ok){const f=EVAL[id+':'+i];const x=f?f():0;v[i]=Math.round(x);if(x>bv){bv=x;best=i;}}return{i:best,v};}
