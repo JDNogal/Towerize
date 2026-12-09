@@ -352,7 +352,7 @@ const PF={nogal:{sabe:true},
  monotorre:{sabe:true,mono:true,ntor:[[1,2],[5,4],[10,6],[15,9]]},
  novato:{novato:true,ntor:[[1,1],[5,3],[10,5],[15,7]],hab:false,hmove:false,flags:false,relAct:false,retry:false,midSpend:false,wp1:0,wp2:0},
  experto:{sabe:true,experto:true,ntor:[[1,2],[5,5],[10,8],[15,12]]}};
-window.BOTDBG={place:c=>place(c),spend:c=>spend(c),topo:()=>topo(),zoneV2:()=>zoneV2(),whatBuildV2:c=>whatBuildV2(c||{}),spots:()=>spots(),spotScore:(q,k,z)=>spotScore(q,k,z,maxF(),0),zw:(z,x,y)=>zw(z,x,y,maxF())};
+window.BOTDBG={rgOf:t=>rgOf(t),pcells:(x,y,r)=>pcells(x,y,r),place:c=>place(c),spend:c=>spend(c),topo:()=>topo(),zoneV2:()=>zoneV2(),whatBuildV2:c=>whatBuildV2(c||{}),spots:()=>spots(),spotScore:(q,k,z)=>spotScore(q,k,z,maxF(),0),zw:(z,x,y)=>zw(z,x,y,maxF())};
 window.BOTP={play(cfg){
  cfg=Object.assign({},PF[(cfg||{}).perfil]||{},cfg||{});const out={rounds:[],res:null};startGame(cfg.rounds||15);chooseHero(cfg.hero||'reinhart');if(window.BOTDECK)S.deck=window.BOTDECK.slice();
  S.botMono=cfg.mono?((S.deck||[]).find(k=>TW[k]&&isDmg(k))||null):null;out.perfil=cfg.perfil||'nogal';out.mono=S.botMono;
@@ -362,7 +362,8 @@ window.BOTP={play(cfg){
  while(S.phase!=='won'&&S.phase!=='lost'&&steps++<(cfg.maxSteps||400)){
   handleModals(cfg);
   if(S.phase==='place'){if(!place(cfg)){out.err='noplace r'+S.round;break;}handleModals(cfg);continue;}
-  if(S.phase==='build'){spend(cfg);if(cfg.flags!==false)flags(true);handleModals(cfg);const hp0=S.hp,r=S.round,log=S.botLog;for(const t of S.list)t.botD0=t.dmgT||0;favAltar();const gW0=S.gold;startWave();let k=0;const mf=maxF();const cfW=cfield();let minD=1e9;
+  if(S.phase==='build'){spend(cfg);if(cfg.flags!==false)flags(true);handleModals(cfg);const hp0=S.hp,r=S.round,log=S.botLog;for(const t of S.list)t.botD0=t.dmgT||0;favAltar();const sigW=S.list.map(t=>t.type+t.lvl+(t.spec||'')+'@'+t.x+','+t.y).join(';'); // 9-dic: repetir la oleada sin haber cambiado nada es gastar el reintento
+const gW0=S.gold;startWave();let k=0;const mf=maxF();const cfW=cfield();let minD=1e9;
    const lk={},alt=S.botAlt&&S.botAlt.r===r;let retried=false;const TW0=S.botSabe?topo():null,lado={};
    while(S.phase==='wave'&&k++<24000){const pe=S.enemies.slice();update(.05);for(const e of pe)if(e.hp>0&&!S.enemies.includes(e))lk[e.t]=(lk[e.t]||0)+1;
     if(k%20===0){for(const e of S.enemies)if(e.hp>0){const row=cfW[Math.floor(e.y/K)],v=row&&row[Math.floor(e.x/K)];if(v!=null&&v<minD)minD=v;
@@ -371,7 +372,7 @@ window.BOTP={play(cfg){
     if(k%60===0&&cfg.flags!==false)flags(false);
     // reintentos (Nogal: «gasta todos»): si la oleada se tuerce, se repite cambiando lo de esta oleada
     const thr=Math.max(2,Math.ceil(hp0*.15));
-    if(cfg.retry!==false&&S.rc>0&&(S.phase==='lost'||hp0-S.hp>=thr)){const es=escapes(mf);const at=es.length?pathNear(Math.round(es[0].x),Math.round(es[0].y)):null;
+    if(cfg.retry!==false&&S.rc>0&&(S.phase==='lost'||(hp0-S.hp>=thr&&!(S.botSabe&&S.botRS&&S.botRS.r===r&&S.botRS.sig===sigW)))){if(S.botSabe)S.botRS={r,sig:sigW};const es=escapes(mf);const at=es.length?pathNear(Math.round(es[0].x),Math.round(es[0].y)):null;
      retryWave();S.botLog=log;S.botLog.retry.push(r);S.botAlt={r,at};retried=true;break;}}
    if(retried)continue;
    if(S.phase==='lost'&&cfg.retry!==false&&S.rc>0){retryWave();S.botLog=log;S.botLog.retry.push(r+':lost');S.botAlt={r,at:null};continue;}
