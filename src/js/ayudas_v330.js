@@ -243,6 +243,6 @@ function bugFab(){try{let f=$('bugfab');if(!f){f=document.createElement('button'
  const bk=typeof LB!=='undefined'&&LB.open,menu=document.body.classList.contains('inmenu'),bw=$('bugw'),busy=bw&&bw.classList.contains('open'),intro=typeof INTRO!=='undefined'&&INTRO.on;
  const m=$('mtl');if(m&&S&&!S.tut&&!m.querySelector('[data-a="bugrep"]'))m.insertAdjacentHTML('beforeend',`<button data-a="bugrep" class="bugm" aria-label="Informar de un fallo">${BUGSVG}</button>`);
  // si el de la partida no se ve o algo lo tapa (ventanas, elegir héroe, libro…), sale el de arriba a la izquierda
- let mOk=false;const mb=m&&m.querySelector('.bugm');if(mb&&!bk&&!menu){const r=mb.getBoundingClientRect();if(r.width>0){const t=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);mOk=!!(t&&mb.contains(t));}}
+ let mOk=false;const mb=m&&m.querySelector('.bugm');if(mb&&!bk&&!menu){const r=mb.getBoundingClientRect();if(r.width>0){const t=document.elementsFromPoint(r.x+r.width/2,r.y+r.height/2).find(x=>x!==f&&!f.contains(x));mOk=!!(t&&mb.contains(t));/* 9-dic: sin contar el propio botón de arriba (si no, al taparlo él mismo, no se quitaba nunca) */}}
  f.classList.toggle('on',!mOk&&!busy&&!intro);f.classList.toggle('ingame',!bk&&!menu);}catch(e){}}
 setInterval(bugFab,250);

@@ -786,6 +786,7 @@ body.inmenu #comp.bkm{background:transparent!important;backdrop-filter:none;-web
 .bkarr{position:absolute;bottom:10px;z-index:3;width:34px;height:34px;margin:0!important;padding:0!important;border:0!important;background:transparent!important;color:var(--ink2)!important;font:300 34px/30px Georgia,serif;opacity:.55;cursor:pointer;box-shadow:none!important}
 .bkarr.l{left:10px}.bkarr.r{right:10px}.bkarr:hover{opacity:1;color:var(--acc)!important;transform:translateX(0) scale(1.15)}.bkarr.l:hover{transform:translateX(-2px) scale(1.15)}.bkarr.r:hover{transform:translateX(2px) scale(1.15)}
 #comp.narrow .bkarr{bottom:6px;width:30px;height:30px;font-size:30px}
+#comp.narrow .bk.hasft .bkarr{bottom:48px} /* 9-dic: en móvil, la regla de arriba pisaba la de «hasft» y las flechas quedaban encima de los botones de abajo */
 /* puntito de novedad en cintas y botones de la portada */
 .bkrib.new::before,.lbtiles button.new::before{content:"";position:absolute;top:6px;right:7px;width:9px;height:9px;border-radius:50%;background:var(--gbtn);box-shadow:0 0 0 2px var(--lea2),0 0 8px var(--gbtn);animation:lbpulse 1.6s ease-in-out infinite}
 .lbtiles button{position:relative}.bkrib{position:relative}
@@ -14670,7 +14671,7 @@ function bugFab(){try{let f=$('bugfab');if(!f){f=document.createElement('button'
  const bk=typeof LB!=='undefined'&&LB.open,menu=document.body.classList.contains('inmenu'),bw=$('bugw'),busy=bw&&bw.classList.contains('open'),intro=typeof INTRO!=='undefined'&&INTRO.on;
  const m=$('mtl');if(m&&S&&!S.tut&&!m.querySelector('[data-a="bugrep"]'))m.insertAdjacentHTML('beforeend',`<button data-a="bugrep" class="bugm" aria-label="Informar de un fallo">${BUGSVG}</button>`);
  // si el de la partida no se ve o algo lo tapa (ventanas, elegir héroe, libro…), sale el de arriba a la izquierda
- let mOk=false;const mb=m&&m.querySelector('.bugm');if(mb&&!bk&&!menu){const r=mb.getBoundingClientRect();if(r.width>0){const t=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);mOk=!!(t&&mb.contains(t));}}
+ let mOk=false;const mb=m&&m.querySelector('.bugm');if(mb&&!bk&&!menu){const r=mb.getBoundingClientRect();if(r.width>0){const t=document.elementsFromPoint(r.x+r.width/2,r.y+r.height/2).find(x=>x!==f&&!f.contains(x));mOk=!!(t&&mb.contains(t));/* 9-dic: sin contar el propio botón de arriba (si no, al taparlo él mismo, no se quitaba nunca) */}}
  f.classList.toggle('on',!mOk&&!busy&&!intro);f.classList.toggle('ingame',!bk&&!menu);}catch(e){}}
 setInterval(bugFab,250);
 /* html2canvas 1.4.1 · MIT License · Copyright (c) 2012 Niklas von Hertzen · https://html2canvas.hertzen.com — v348: captura de pantalla del informe de fallos */

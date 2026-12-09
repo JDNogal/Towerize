@@ -74,6 +74,7 @@ const T=[
   ['mimico_activo.js','Activo del Mímico: copiar el activo de otra reliquia'],
   ['moneda_oro.js','Moneda: +20% de todo el oro que recibes'],
   ['boton_fallo.js','Informar de un fallo: se puede pulsar en todas las pantallas (PC y móvil)'],
+  ['flechas_libro.js','Las flechas del libro no se montan encima de los botones de abajo (PC y móvil)'],
   ['novedades_fichas.js','Novedades del compendio por ficha y marcar todos como vistos'],
  ['construir_anillo.js','Construir con el anillo y el ratón (dos clics en la torre)'],
  ['area_casillas.js','La casilla Expansión agranda el cono de la Salamandra y los radios de las habilidades'],
