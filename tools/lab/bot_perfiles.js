@@ -118,7 +118,10 @@ function spend(cfg){let guard=0;if(window.BOTDECK)S.deck=window.BOTDECK.slice();
   const minC=Math.min(...((S.deck||[]).filter(k=>TW[k]&&!TW[k].uniq).map(k=>TW[k].cost)),999);
   if(o.length<2){did=tryBuild(cfg,whatBuild(cfg));}
   else if(pend&&S.botSabe&&apurado()){ // 9-dic: le entran enemigos → nada de ahorrar; torres y niveles en la zona por donde entran
-   const z=zonaDebil();did=upOther(0,z);if(!did&&o.length<target+2){const w=whatBuild(cfg);if(w&&w.k)did=tryBuild(cfg,z?Object.assign(w,{zone:z,alt:1}):w);}if(!did){const st=stepOf(pend,cfg);if(st&&S.gold>=st.c){const g0=S.gold;st.f();did=S.gold<g0;}}}
+   // Nogal: «poner más torres a Nv 1 no resuelve que se cuelen, solo lo acelera; al jefe no lo matas con Nv 1 y 2» → primero subir (la principal hacia el Nv 4 y las de la zona por donde entran); torres nuevas solo si va por debajo de su número
+   const z=zonaDebil(),st=stepOf(pend,cfg);if(st&&S.gold>=st.c){const g0=S.gold;st.f();did=S.gold<g0;}
+   if(!did&&(!st||S.gold-st.c<0))did=upOther(st?Math.max(0,st.c-(S.botInc||80)):0,z);
+   if(!did&&o.length<target-1){const w=whatBuild(cfg);if(w&&w.k)did=tryBuild(cfg,z?Object.assign(w,{zone:z,alt:1}):w);}}
   else if(pend){ // guarda oro para el Nv 4 de la principal; solo construye si va muy por detrás
    const st=stepOf(pend,cfg);if(st&&S.gold>=st.c){const g0=S.gold;st.f();did=S.gold<g0;}
    else if(o.length<target-1)did=tryBuild(cfg,whatBuild(cfg));
