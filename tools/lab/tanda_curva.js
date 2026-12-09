@@ -12,7 +12,7 @@ all.sort((a,b)=>(PRI.includes(a.n)?PRI.indexOf(a.n):99)-(PRI.includes(b.n)?PRI.i
 const jobs=all.filter(j=>{try{const l=JSON.parse(fs.readFileSync(path.join(dir,j.n+'.jsonl'),'utf8').trim().split('\n').pop());return !(l.res&&!l.err);}catch(e){return true;}});
 let i=0,run=0;const t0=Date.now();
 function next(){while(run<P&&i<jobs.length){const j=jobs[i++];run++;const jf=path.join(dir,j.n+'.job.json');const o=path.join(dir,j.n+'.jsonl');if(fs.existsSync(o))fs.unlinkSync(o);
- const {n,...job}=j;fs.writeFileSync(jf,JSON.stringify([job]));const patch=(j.era===1?`STO.p=${j.pz-1};STO.bb=0;`:`STO.p=3;STO.bb=${j.pz-1};`)+(process.env.EXTRA||""); // EXTRA: código de prueba (p. ej. otro oro por ronda)
+ const {n,...job}=j;if(process.env.SNAPR)job.snapR=+process.env.SNAPR;fs.writeFileSync(jf,JSON.stringify([job]));const patch=(j.era===1?`STO.p=${j.pz-1};STO.bb=0;`:`STO.p=3;STO.bb=${j.pz-1};`)+(process.env.EXTRA||""); // EXTRA: código de prueba (p. ej. otro oro por ronda)
  const c=spawn(process.execPath,[RB,html,jf,o],{env:{...process.env,PATCH:patch},stdio:'ignore'});
  c.on('exit',()=>{run--;console.log(new Date().toISOString().slice(11,19),'hecho',j.n,Math.round((Date.now()-t0)/60000)+' min');next();});}
  if(run===0&&i>=jobs.length)console.log('TODO HECHO');}

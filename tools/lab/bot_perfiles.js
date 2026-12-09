@@ -369,18 +369,26 @@ const PF={nogal:{sabe:true},
  experto:{sabe:true,experto:true,ntor:[[1,2],[5,5],[10,8],[15,12]]}};
 window.BOTDBG={rgOf:t=>rgOf(t),pcells:(x,y,r)=>pcells(x,y,r),place:c=>place(c),spend:c=>spend(c),topo:()=>topo(),zoneV2:()=>zoneV2(),whatBuildV2:c=>whatBuildV2(c||{}),spots:()=>spots(),spotScore:(q,k,z)=>spotScore(q,k,z,maxF(),0),zw:(z,x,y)=>zw(z,x,y,maxF())};
 window.BOTP={play(cfg){
- cfg=Object.assign({},PF[(cfg||{}).perfil]||{},cfg||{});const out={rounds:[],res:null};startGame(cfg.rounds||15);chooseHero(cfg.hero||'reinhart');if(window.BOTDECK)S.deck=window.BOTDECK.slice();
+ cfg=Object.assign({},PF[(cfg||{}).perfil]||{},cfg||{});const out={rounds:[],res:null};
+ // 9-dic (Nogal): guardar la partida al empezar una ronda (cfg.snapR) y poder seguir desde ese guardado (cfg.resume) para probar cambios del jefe sin jugar la partida entera
+ if(cfg.resume){loadRun(cfg.resume);if(cfg.reseed!=null){let a=cfg.reseed>>>0;Math.random=function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+  out.perfil=cfg.perfil||'nogal';S.botLog=S.botLog||{bf:[],pick:[],skip:0,rel:[],ev:[],act:[],flag:0,hmv:0,hab:0,retry:[]};S.botSabe=!!cfg.sabe&&!cfg.novato;}
+ else{startGame(cfg.rounds||15);chooseHero(cfg.hero||'reinhart');if(window.BOTDECK)S.deck=window.BOTDECK.slice();
  S.botMono=cfg.mono?((S.deck||[]).find(k=>TW[k]&&isDmg(k))||null):null;out.perfil=cfg.perfil||'nogal';out.mono=S.botMono;
- S.botLog={bf:[],pick:[],skip:0,rel:[],ev:[],act:[],flag:0,hmv:0,hab:0,retry:[]};S.botSabe=!!cfg.sabe&&!cfg.novato;
+ S.botLog={bf:[],pick:[],skip:0,rel:[],ev:[],act:[],flag:0,hmv:0,hab:0,retry:[]};S.botSabe=!!cfg.sabe&&!cfg.novato;}window.SNAP=null;
  {const _c=window.cell;if(typeof _c==='function'&&!window._cellBot){window._cellBot=1;window.cell=function(e){return BOTC||_c(e);};}}
  let steps=0;
  while(S.phase!=='won'&&S.phase!=='lost'&&steps++<(cfg.maxSteps||400)){
   handleModals(cfg);
   if(S.phase==='place'){if(!place(cfg)){out.err='noplace r'+S.round;break;}handleModals(cfg);continue;}
-  if(S.phase==='build'){spend(cfg);if(cfg.flags!==false)flags(true);handleModals(cfg);const hp0=S.hp,r=S.round,log=S.botLog;for(const t of S.list)t.botD0=t.dmgT||0;favAltar();const sigW=S.list.map(t=>t.type+t.lvl+(t.spec||'')+'@'+t.x+','+t.y).join(';'); // 9-dic: repetir la oleada sin haber cambiado nada es gastar el reintento
-const gW0=S.gold;startWave();let k=0;const mf=maxF();const cfW=cfield();let minD=1e9;
+  if(S.phase==='build'){if(cfg.snapR&&S.round===cfg.snapR&&!window.SNAP){try{window.SNAP=svRecord(S,'build');}catch(e){window.SNAP={err:String(e)};}}spend(cfg);if(cfg.flags!==false)flags(true);handleModals(cfg);const hp0=S.hp,r=S.round,log=S.botLog;for(const t of S.list)t.botD0=t.dmgT||0;favAltar();const sigW=S.list.map(t=>t.type+t.lvl+(t.spec||'')+'@'+t.x+','+t.y).join(';'); // 9-dic: repetir la oleada sin haber cambiado nada es gastar el reintento
+const gW0=S.gold;startWave();S.botLog.jefe=S.botLog.jefe||[];let k=0;const mf=maxF();const cfW=cfield();let minD=1e9;
    const lk={},alt=S.botAlt&&S.botAlt.r===r;let retried=false;const TW0=S.botSabe?topo():null,lado={};
-   while(S.phase==='wave'&&k++<24000){const pe=S.enemies.slice();update(.05);for(const e of pe)if(e.hp>0&&!S.enemies.includes(e))lk[e.t]=(lk[e.t]||0)+1;
+   const jf={}; // 9-dic (Nogal): contador del jefe: vida máxima, cómo baja según se acerca al núcleo y con cuánta llega
+   while(S.phase==='wave'&&k++<24000){const pe=S.enemies.slice();update(.05);for(const e of pe)if(e.leak&&!S.enemies.includes(e))lk[e.t]=(lk[e.t]||0)+1; // 9-dic (Nogal): solo lo que llega al núcleo (e.leak); antes contaba todo lo que desaparecía vivo (tótems que caducan, embelesados…)
+    for(const e of pe)if(typeof isBoss==='function'&&isBoss(e)){let j=jf[e.id||e.t];if(!j)j=jf[e.id||e.t]={t:e.t,max:Math.round(e.max),s:[],fin:null,t0:k};
+     if(j.fin==null&&!S.enemies.includes(e)){j.fin=e.leak?{llega:+(e.hp/e.max).toFixed(3),seg:+((k-j.t0)*.05).toFixed(1)}:e.hp>0?{desaparece:+(e.hp/e.max).toFixed(3)}:{muere:1,seg:+((k-j.t0)*.05).toFixed(1)};}
+     else if(j.fin==null&&k%40===0){const row=cfW[Math.floor(e.y/K)],v=row&&row[Math.floor(e.x/K)];j.s.push([+((k-j.t0)*.05).toFixed(0),+(e.hp/e.max).toFixed(2),v==null||v>=1e9?null:Math.round(v)]);}}
     if(k%20===0){for(const e of S.enemies)if(e.hp>0){const row=cfW[Math.floor(e.y/K)],v=row&&row[Math.floor(e.x/K)];if(v!=null&&v<minD)minD=v;
       if(TW0&&TW0.J){const sd=TW0.side[Math.floor(e.x/K)+','+Math.floor(e.y/K)];if(sd)e.botSide=sd;if(e.botSide&&!e.botNr&&v!=null&&v<=3){e.botNr=1;lado[e.botSide]=(lado[e.botSide]||0)+1;}}}if(cfg.hab!==false)heroCast(mf);if(cfg.midSpend!==false)spend(cfg);if(cfg.relAct!==false)relics(mf);}
     if(k%40===0&&cfg.hmove!==false)heroMove(mf);
@@ -389,6 +397,7 @@ const gW0=S.gold;startWave();let k=0;const mf=maxF();const cfW=cfield();let minD
     const thr=Math.max(2,Math.ceil(hp0*.15));
     if(cfg.retry!==false&&S.rc>0&&(S.phase==='lost'||(hp0-S.hp>=thr&&!(S.botSabe&&S.botRS&&S.botRS.r===r&&S.botRS.sig===sigW)))){if(S.botSabe)S.botRS={r,sig:sigW};const es=escapes(mf);const at=es.length?pathNear(Math.round(es[0].x),Math.round(es[0].y)):null;
      retryWave();S.botLog=log;S.botLog.retry.push(r);S.botAlt={r,at};retried=true;break;}}
+   for(const j of Object.values(jf)){delete j.t0;(log.jefe=log.jefe||[]).push(Object.assign({r,vidas:[hp0,Math.max(0,S.hp)],acaba:retried?'repite':S.phase},j));}
    if(retried)continue;
    if(S.phase==='lost'&&cfg.retry!==false&&S.rc>0){retryWave();S.botLog=log;S.botLog.retry.push(r+':lost');S.botAlt={r,at:null};continue;}
    if(S.phase==='wave'){out.stall={r:S.round,n:S.enemies.length};break;}
