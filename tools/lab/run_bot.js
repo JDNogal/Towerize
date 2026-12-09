@@ -6,7 +6,7 @@ const dom=new JSDOM(fs.readFileSync(file,'utf8'),{runScripts:'dangerously',prete
   w.Element.prototype.getBoundingClientRect=function(){return{left:0,top:0,right:900,bottom:900,width:900,height:900,x:0,y:0};};w.requestAnimationFrame=()=>0;}});
 const w=dom.window,errs=[];w.addEventListener('error',e=>errs.push(e.message));
 setTimeout(()=>{try{
- w.eval(fs.readFileSync(__dirname+'/bot4.js','utf8'));w.eval(fs.readFileSync(__dirname+'/sinergias.js','utf8'));w.eval(fs.readFileSync(__dirname+'/bot_perfiles.js','utf8'));
+ w.eval(fs.readFileSync(__dirname+'/bot4.js','utf8'));w.eval(fs.readFileSync(__dirname+'/sinergias.js','utf8'));w.eval(fs.readFileSync(__dirname+'/habilidades.js','utf8'));w.eval(fs.readFileSync(__dirname+'/bot_perfiles.js','utf8'));
  /* orden de habilidades de Nv 4 (cuestionario «Orden de habilidades»): ab_prioridad_nogal.json, si existe */
  {const f=__dirname+'/ab_prioridad_nogal.json';if(fs.existsSync(f))w.BOTAB=JSON.parse(fs.readFileSync(f,'utf8'));}
  w.eval(`OPT.hints=false;OPT.eter=false;OPT.dnum=false;OPT.u_tw=true;OPT.u_era=true;OPT.u_hr=true;try{localStorage.setItem('rt-tutdone','1');localStorage.setItem('rt-tutchoice','skip');}catch(e){};try{INTRO.on=false;STO.intro=1;}catch(e){};for(const h in HEROES)delete HEROES[h].lockTxt;`);

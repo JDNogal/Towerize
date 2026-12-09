@@ -29,6 +29,7 @@ const uMain=()=>own().some(t=>isU(t.type)&&!t.merc&&!t.summ);
 function nMains(cfg){const m0=mainOf(0);cfg=cfg||{};
  if(cfg.mono)return S.round>=3?(S.botM||[]).length:0; // monotorre: todas las copias de su torre, a Nv 4 en cuanto pueda
  if(cfg.novato)return 0; // novato: nunca especializa
+ if(S.botSabe&&!cfg.experto){if(S.round<6)return 0;const cap=S.round>=14?5:S.round>=12?4:S.round>=9?3:2;let n=1;while(n<cap&&full4(mainOf(n-1)))n++;return n;} // 9-dic, Nogal: Nv 4 + 1 habilidad y a la siguiente
  if(cfg.experto)return S.round>=12?4:S.round>=9?3:S.round>=5?(uMain()&&full4(m0)?2:1):0; // experto: primer Nv 4 desde la 5, soldados enseguida, 3.º en la 9 y 4.º en la 12
  return S.round>=14?3:S.round>=10?2:S.round>=6?(uMain()&&full4(m0)?2:1):0;} // Nogal: primer Nv 4 en las rondas 6-9; luego, ya, el de soldados; los demás según sobre
 function chooseMain(i){S.botM=S.botM||[];if(mainOf(i))return mainOf(i);const taken=new Set(S.botM.filter(Boolean));
@@ -40,13 +41,15 @@ function chooseMain(i){S.botM=S.botM||[];if(mainOf(i))return mainOf(i);const tak
 // Con el cuestionario «Orden de habilidades» (window.BOTAB = {torre_espec: {ord:[ids], n}}): solo las n primeras de su orden cuentan
 // para «Nv 4» y se compran en ese orden; las demás, cuando sobre oro. Sin respuesta: el primer nivel de todas.
 function abList(t){const ids=(typeof abIds==='function'?abIds(t):SPECS[t.type][t.spec].ab).slice(),P=window.BOTAB&&window.BOTAB[t.type+(t.spec?'_'+t.spec:'')];
+ if((!P||!Array.isArray(P.ord))&&S.botSabe&&window.SINH&&t.spec)return SINH.ordenHab(t,ids).slice(0,1); // 9-dic, Nogal: Nv 4 + la habilidad más importante y a la siguiente torre
  if(!P||!Array.isArray(P.ord))return ids;const o=P.ord.filter(i=>ids.includes(i)).concat(ids.filter(i=>!P.ord.includes(i)));return P.n?o.slice(0,P.n):o;}
 function ab0(t){if(!(t.lvl>=4&&t.spec&&SPECS[t.type]&&SPECS[t.type][t.spec]))return null;for(const id of abList(t)){if((t.ab[id]||0)>0||!AB[id]||(typeof abReq==='function'&&abReq(t,id)))continue;return id;}return null;}
 const full4=t=>t&&t.lvl>=4&&!ab0(t);
 // siguiente paso hacia Nv 4 (o sus habilidades) de una torre: {c, f}
 function stepOf(t,cfg){const T=TW[t.type];if(t.lvl<3)return{c:upCost(T,t.lvl+1),f:()=>upgrade(t)};
  if(t.lvl===3&&SPECS[t.type]){const sp=specFor(t,cfg);return{c:upCost(T,4),f:()=>chooseSpec(t,sp),spec:sp};}
- if(t.lvl===4&&t.spec){const a0=ab0(t);if(a0)return{c:typeof tCost==='function'?tCost(t,AB[a0].ranks[0].c):AB[a0].ranks[0].c,f:()=>buyAb(t,a0)};let b=null;for(const id of SPECS[t.type][t.spec].ab){const rk=t.ab[id]||0;if(rk>=AB[id].ranks.length||(typeof abReq==='function'&&abReq(t,id)))continue;const c=AB[id].ranks[rk].c;if(!b||c<b.c)b={c,f:()=>buyAb(t,id)};}return b;}
+ if(t.lvl===4&&t.spec){const a0=ab0(t);if(a0)return{c:typeof tCost==='function'?tCost(t,AB[a0].ranks[0].c):AB[a0].ranks[0].c,f:()=>buyAb(t,a0)};let b=null;for(const id of SPECS[t.type][t.spec].ab){const rk=t.ab[id]||0;if(rk>=AB[id].ranks.length||(typeof abReq==='function'&&abReq(t,id)))continue;const c=AB[id].ranks[rk].c;
+  if(S.botSabe&&window.SINH){const v=SINH.valorHab(t,id)*(rk?.6:1)/c;if(!b||v>b.v)b={v,c:typeof tCost==='function'?tCost(t,c):c,f:()=>buyAb(t,id)};}else if(!b||c<b.c)b={c,f:()=>buyAb(t,id)};}return b;}
  return null;}
 // Nogal: «molaría que el bot pruebe todas» → rota la especialización según la semilla y la torre
 function specFor(t,cfg){if(S.botSabe&&!cfg.mono)return specV2(t);const ks=Object.keys(SPECS[t.type]);if(cfg.spec&&cfg.spec[t.type])return cfg.spec[t.type];return ks[(hsh(t.type)+(cfg.seed|0)+(cfg.mono?0:(S.botM||[]).indexOf(t)+1))%ks.length];} // monotorre: la misma especialización en todas sus copias
@@ -197,6 +200,11 @@ function upOther(reserve){const late=S.round>=10&&S.gold-reserve>=250;let b=null
  for(const t of own()){if((S.botM||[]).includes(t)||t.lvl>=3)continue;if(t.zone==='N'&&!late)continue;const c=upCost(TW[t.type],t.lvl+1);if(S.gold-c<reserve)continue;
   const v=(t.dmgT||0)+(isU(t.type)?500:0)+(t.zone==='N'?-1e6:0);if(!b||v>b.v)b={t,v};}
  if(!b)return false;const g0=S.gold;upgrade(b.t);return S.gold<g0;}
+// Afinidad del altar (9-dic, Nogal): favorita = la que más daño hizo en la ronda anterior (si no, en la partida), dentro del alcance y mejor si está en una zona de control
+function favAltar(){for(const a of S.list){if(a.type!=='altar'||!(a.ab&&a.ab.affin>0))continue;const rg=stats(a).range;let b=null;
+ for(const t of S.list){if(t===a||!TW[t.type]||TW[t.type].support||TW[t.type].uniq||Math.hypot(t.x-a.x,t.y-a.y)>rg)continue;
+  const v=((t.botDR||0)*3+(t.dmgT||0)/Math.max(1,S.round))*(t.zone==='A'||t.zone==='B'?1.2:1);if(!b||v>b.v)b={t,v};}
+ if(b)a.fav=b.t.id;}}
 // ---- ofertas: torres, reliquias, eventos ----
 function towerScore(k,cfg){const deck=(S.deck||[]).filter(x=>TW[x]&&!TW[x].uniq);let s=0;cfg=cfg||{};
  if(cfg.mono)return(isU(k)&&!deck.some(isU)?100:isSup(k)&&!deck.some(isSup)?50:0)+R(); // monotorre: solo le interesan soldados y apoyo
@@ -322,7 +330,7 @@ window.BOTP={play(cfg){
  while(S.phase!=='won'&&S.phase!=='lost'&&steps++<(cfg.maxSteps||400)){
   handleModals(cfg);
   if(S.phase==='place'){if(!place(cfg)){out.err='noplace r'+S.round;break;}handleModals(cfg);continue;}
-  if(S.phase==='build'){spend(cfg);if(cfg.flags!==false)flags(true);handleModals(cfg);const hp0=S.hp,r=S.round,log=S.botLog;const gW0=S.gold;startWave();let k=0;const mf=maxF();const cfW=cfield();let minD=1e9;
+  if(S.phase==='build'){spend(cfg);if(cfg.flags!==false)flags(true);handleModals(cfg);const hp0=S.hp,r=S.round,log=S.botLog;for(const t of S.list)t.botD0=t.dmgT||0;favAltar();const gW0=S.gold;startWave();let k=0;const mf=maxF();const cfW=cfield();let minD=1e9;
    const lk={},alt=S.botAlt&&S.botAlt.r===r;let retried=false;
    while(S.phase==='wave'&&k++<24000){const pe=S.enemies.slice();update(.05);for(const e of pe)if(e.hp>0&&!S.enemies.includes(e))lk[e.t]=(lk[e.t]||0)+1;
     if(k%20===0){for(const e of S.enemies)if(e.hp>0){const row=cfW[Math.floor(e.y/K)],v=row&&row[Math.floor(e.x/K)];if(v!=null&&v<minD)minD=v;}if(cfg.hab!==false)heroCast(mf);if(cfg.midSpend!==false)spend(cfg);if(cfg.relAct!==false)relics(mf);}
@@ -335,7 +343,7 @@ window.BOTP={play(cfg){
    if(retried)continue;
    if(S.phase==='lost'&&cfg.retry!==false&&S.rc>0){retryWave();S.botLog=log;S.botLog.retry.push(r+':lost');S.botAlt={r,at:null};continue;}
    if(S.phase==='wave'){out.stall={r:S.round,n:S.enemies.length};break;}
-   S.botInc=Math.max(40,S.gold-gW0);handleModals(cfg);S.botFz=(S.botFz||[]).concat([{lost:hp0-S.hp,minD}]);const o=own();out.rounds.push({r,lk,minD:minD>=1e9?null:minD,fz:fuerte()?1:0,lost:hp0-S.hp,hp:S.hp,gold:Math.floor(S.gold),tw:o.length,lv:o.map(t=>t.lvl+(t.spec?t.spec[0]:'')).join(''),zones:o.map(t=>t.zone||'-').join(''),hl:S.hero?S.hero.lvl:0,l4:o.filter(t=>t.lvl>=4).length,ab:(S.botM||[]).filter(Boolean).map(t=>t.type+':'+Object.values(t.ab||{}).reduce((a,b)=>a+b,0)).join('/'),rc:S.rc});continue;}
+   for(const t of S.list)t.botDR=(t.dmgT||0)-(t.botD0||0);S.botInc=Math.max(40,S.gold-gW0);handleModals(cfg);S.botFz=(S.botFz||[]).concat([{lost:hp0-S.hp,minD}]);const o=own();out.rounds.push({r,lk,minD:minD>=1e9?null:minD,fz:fuerte()?1:0,lost:hp0-S.hp,hp:S.hp,gold:Math.floor(S.gold),tw:o.length,lv:o.map(t=>t.lvl+(t.spec?t.spec[0]:'')).join(''),zones:o.map(t=>t.zone||'-').join(''),hl:S.hero?S.hero.lvl:0,l4:o.filter(t=>t.lvl>=4).length,ab:(S.botM||[]).filter(Boolean).map(t=>t.type+':'+Object.values(t.ab||{}).reduce((a,b)=>a+b,0)).join('/'),rc:S.rc});continue;}
   handleModals(cfg);if(RL.open)RL.open=false;
   if(S.phase==='reward'){let g=0;while(S.phase==='reward'&&g++<12){if(S.uq&&S.uq.length){const q=uSpots(S.uq[0].bk)[0];if(q){uPlaceAt({x:q.x,y:q.y});if(S.uq.length&&S.phase==='reward')uPlaceAt({x:q.x,y:q.y});}else S.uq.shift();}else uqFinish();}continue;}
   if(S.phase!=='place'&&S.phase!=='build'&&S.phase!=='won'&&S.phase!=='lost'){out.err='phase '+S.phase;break;}}
