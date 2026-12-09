@@ -135,7 +135,8 @@ function towerScore(k,cfg){const deck=(S.deck||[]).filter(x=>TW[x]&&!TW[x].uniq)
  const H=S.hero&&HEROES[S.hero.id];if(H&&H.dt&&TW[k].dt===H.dt)s+=8;if(isSup(k)&&deck.length>=4&&!deck.some(isSup))s+=12;
  return s+R()*4;}
 const ECO=['coin','scale'];
-function relicScore(id){const deck=(S.deck||[]),has=x=>deck.includes(x),dt=new Set(deck.filter(k=>TW[k]).map(k=>TW[k].dt));let s=R()*5;
+function relicScore(id){if(S.botSabe&&window.SIN)return SIN.puntuaReliquia(id)+R()*3; // 9-dic: red de sinergias (sinergias.js)
+ const deck=(S.deck||[]),has=x=>deck.includes(x),dt=new Set(deck.filter(k=>TW[k]).map(k=>TW[k].dt));let s=R()*5;
  if(ECO.includes(id))s+=S.relics.some(r=>ECO.includes(r))?5:(S.round<=6?60:30); // economía pronto si no tiene otra fuente de oro
  if(id==='frost'&&(has('frost')||dt.has('elem')))s+=20;if(id==='ember'&&(has('sala')||has('flame')))s+=25;if(id==='venom'&&(has('poison')||has('acid')))s+=25;
  if(id==='tome'&&dt.has('magic'))s+=20;if(id==='balance'&&(has('frost')&&(has('sala')||has('flame'))))s+=25;
@@ -148,7 +149,7 @@ function handleModals(cfg){let n=0;
   if(RL.towo){const sc={};for(const k of RL.towo)sc[k]=towerScore(k,cfg);const best=RL.towo.slice().sort((a,b)=>sc[b]-sc[a])[0];const deck=(S.deck||[]).filter(x=>TW[x]&&!TW[x].uniq);
    if(sc[best]<6&&(deck.length>=5||cfg.mono)&&typeof towerSkip==='function'){towerSkip();S.botLog.skip++;}else{towerPick(best);S.botLog.pick.push(best);}continue;}
   if(RL.open&&RL.ev){const E=EVENTS[RL.ev];const ok=E.opts.map((o,i)=>i).filter(i=>!(E.opts[i].req&&E.opts[i].req()));
-   const i=ok[((cfg.seed|0)+(S.botEvN=(S.botEvN||0)+1))%ok.length];S.botLog.ev.push(RL.ev+':'+i);chooseEvent(i);closeEvent();
+   let i;if(S.botSabe&&window.SIN){const r=SIN.eligeEvento(RL.ev,ok);i=r.i;S.botLog.evv=(S.botLog.evv||[]);S.botLog.evv.push(RL.ev+':'+JSON.stringify(r.v));}else i=ok[((cfg.seed|0)+(S.botEvN=(S.botEvN||0)+1))%ok.length];S.botLog.ev.push(RL.ev+':'+i);chooseEvent(i);closeEvent();
    if(S.aim==='sharp'){const t=mainOf(0)&&sharpOk(mainOf(0))?mainOf(0):S.list.find(sharpOk);if(t)sharpAt({x:t.x,y:t.y});else S.aim=null;}
    let g=0;while(S.aim==='dism'&&g++<10){const t=S.list.find(t=>lv1Ok(t)&&!S.dsel.includes(t)&&!(S.botM||[]).includes(t));if(!t){S.aim=null;break;}dismAt({x:t.x,y:t.y});}
    if(S.aim==='uplace'){const q=uSpots(S.uq[0].bk)[0];if(q)uPlaceAt({x:q.x,y:q.y});else S.aim=null;}
@@ -163,7 +164,7 @@ function placeScore(snap,cfg,base){const f=field(),ends=collectEnds();let mx=0;f
  let sc=mx*.6-Math.max(0,extra)*(early?(cfg.wp1!=null?cfg.wp1:15):(cfg.wp2!=null?cfg.wp2:15));
  // hacia los cofres y eventos que quedan: distancia del extremo más cercano
  const NB=N/BN,tg=[...Object.keys(S.chests).filter(k=>S.chests[k]),...Object.keys(S.evts).filter(k=>S.evts[k])].map(k=>k.split(',').map(Number));
- if(tg.length){let d=99;for(const e of ends){const bx=Math.floor(e.x/NB),by=Math.floor(e.y/NB);for(const[x,y]of tg)d=Math.min(d,Math.abs(x-bx)+Math.abs(y-by));}sc-=d*6;}
+ if(tg.length){let d=99;for(const e of ends){const bx=Math.floor(e.x/NB),by=Math.floor(e.y/NB);for(const[x,y]of tg)d=Math.min(d,Math.abs(x-bx)+Math.abs(y-by));}sc-=d*(S.botSabe?14:6);}
  // que el camino nuevo quede al alcance de las torres que ya tengo
  let cv=0;for(const t of own()){if(isSup(t.type))continue;cv+=pcells(t.x,t.y,rgOf(t)).length;}sc+=(cv-base.cv)*.25;
  return sc;}
@@ -171,12 +172,12 @@ function blockBuffs(bx,by){const NB=N/BN;let n=0;for(let y=by*NB;y<(by+1)*NB;y++
 function place(cfg){let best=null;const ends0=collectEnds().length-1;let cv0=0;for(const t of own()){if(isSup(t.type))continue;cv0+=pcells(t.x,t.y,rgOf(t)).length;}const base={ends:Math.max(0,ends0),cv:cv0};
  for(let pi=0;pi<S.offers.length;pi++){let p=S.offers[pi].p;for(let r=0;r<4;r++){for(let by=0;by<BN;by++)for(let bx=0;bx<BN;bx++){if(check(bx,by,p)!==0)continue;
    const pc=typeof pcost==='function'?pcost(S.offers[pi]):0;if(pc>S.gold)continue;const snap=structuredClone(S);for(let i=0;i<r;i++)rotO(S.offers[pi]);S.pi=pi;placePiece(bx,by);
-   let sc=placeScore(snap,cfg,base)+R()*4;const k=bx+','+by;if(snap.chests[k])sc+=80;if(snap.evts[k])sc+=60;const bb=blockBuffs(bx,by);sc+=bb*25;
+   let sc=placeScore(snap,cfg,base)+R()*4;const k=bx+','+by;if(snap.chests[k])sc+=S.botSabe?140:80;if(snap.evts[k])sc+=S.botSabe?120:60;const bb=blockBuffs(bx,by);sc+=bb*25;
    if(pc){const dk=(snap.deck||[]).filter(k=>TW[k]&&!TW[k].uniq),minC=dk.length?Math.min(...dk.map(k=>TW[k].cost)):60,left=snap.gold-pc;
     // paga si la casilla especial (o el cofre/evento) merece la pena y no le deja sin oro para el Nv 4
     sc+=(bb||snap.chests[k]||snap.evts[k])&&left>=minC?0:left>=minC*1.5?-.1*pc:-.6*pc;}
    S=snap;if(!best||sc>best.sc)best={sc,pi,r,bx,by};}p=rot(p);}}
- if(!best)return false;for(let i=0;i<best.r;i++)rotO(S.offers[best.pi]);S.pi=best.pi;placePiece(best.bx,best.by);return true;}
+ if(!best)return false;{const k=best.bx+','+best.by;if(S.chests[k])S.botLog.cofre=(S.botLog.cofre||0)+1;if(S.evts&&S.evts[k])S.botLog.evento=(S.botLog.evento||0)+1;}for(let i=0;i<best.r;i++)rotO(S.offers[best.pi]);S.pi=best.pi;placePiece(best.bx,best.by);return true;}
 // ---- en la oleada: banderas, héroe, habilidades, activas ----
 function flags(force){const mf=maxF();for(const t of S.list){const T=TW[t.type];if(!T.unit||!t.sd||t.merc||t.home||t.summ)continue;const rg=rgOf(t);
   let b=null,cur=null;const en=S.enemies.filter(e=>e.hp>0&&!ET[e.t].fly);
@@ -216,14 +217,14 @@ function relics(mf){if(!S.relics.length)return;const h=hard(mf);
 //   mazo y reliquias al azar; no le importa abrir portales.
 // experto: más torres (5/8/12), control pronto, primer Nv 4 en la 5 (con el primer rango de habilidades), soldados enseguida,
 //   3.º y 4.º Nv 4 en las rondas 9 y 12; usa héroe, banderas, activas y reintentos como el «nogal».
-const PF={nogal:{},
- monotorre:{mono:true,ntor:[[1,2],[5,4],[10,6],[15,9]]},
+const PF={nogal:{sabe:true},
+ monotorre:{sabe:true,mono:true,ntor:[[1,2],[5,4],[10,6],[15,9]]},
  novato:{novato:true,ntor:[[1,1],[5,3],[10,5],[15,7]],hab:false,hmove:false,flags:false,relAct:false,retry:false,midSpend:false,wp1:0,wp2:0},
- experto:{experto:true,ntor:[[1,2],[5,5],[10,8],[15,12]]}};
+ experto:{sabe:true,experto:true,ntor:[[1,2],[5,5],[10,8],[15,12]]}};
 window.BOTP={play(cfg){
  cfg=Object.assign({},PF[(cfg||{}).perfil]||{},cfg||{});const out={rounds:[],res:null};startGame(cfg.rounds||15);chooseHero(cfg.hero||'reinhart');if(window.BOTDECK)S.deck=window.BOTDECK.slice();
  S.botMono=cfg.mono?((S.deck||[]).find(k=>TW[k]&&isDmg(k))||null):null;out.perfil=cfg.perfil||'nogal';out.mono=S.botMono;
- S.botLog={pick:[],skip:0,rel:[],ev:[],act:[],flag:0,hmv:0,hab:0,retry:[]};
+ S.botLog={pick:[],skip:0,rel:[],ev:[],act:[],flag:0,hmv:0,hab:0,retry:[]};S.botSabe=!!cfg.sabe&&!cfg.novato;
  {const _c=window.cell;if(typeof _c==='function'&&!window._cellBot){window._cellBot=1;window.cell=function(e){return BOTC||_c(e);};}}
  let steps=0;
  while(S.phase!=='won'&&S.phase!=='lost'&&steps++<(cfg.maxSteps||400)){
@@ -246,5 +247,5 @@ window.BOTP={play(cfg){
   handleModals(cfg);if(RL.open)RL.open=false;
   if(S.phase==='reward'){let g=0;while(S.phase==='reward'&&g++<12){if(S.uq&&S.uq.length){const q=uSpots(S.uq[0].bk)[0];if(q){uPlaceAt({x:q.x,y:q.y});if(S.uq.length&&S.phase==='reward')uPlaceAt({x:q.x,y:q.y});}else S.uq.shift();}else uqFinish();}continue;}
   if(S.phase!=='place'&&S.phase!=='build'&&S.phase!=='won'&&S.phase!=='lost'){out.err='phase '+S.phase;break;}}
- out.res=S.phase;out.round=S.round;out.hp=S.hp;out.log=S.botLog;out.deck=(S.deck||[]).slice();out.mains=(S.botM||[]).filter(Boolean).map(t=>t.type+':'+(t.spec||t.lvl));return out;}};
+ out.quedan={cofres:Object.values(S.chests||{}).filter(Boolean).length,eventos:Object.values(S.evts||{}).filter(Boolean).length};out.res=S.phase;out.round=S.round;out.hp=S.hp;out.log=S.botLog;out.deck=(S.deck||[]).slice();out.mains=(S.botM||[]).filter(Boolean).map(t=>t.type+':'+(t.spec||t.lvl));return out;}};
 })();
