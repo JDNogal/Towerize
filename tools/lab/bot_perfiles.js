@@ -180,13 +180,17 @@ function topo(){const key=S.round+'|'+Object.keys(S.blocks).length+'|'+(S.portal
 // peso de una celda del camino (subcelda x,y) para una zona
 function zw(zone,x,y,mf){const T=topo(),cx=Math.floor(x/K),cy=Math.floor(y/K),c=T.cf[cy]&&T.cf[cy][cx];if(c==null||c>=1e9)return 0;
  if(zone==='N')return c<=4?1:c<=7?.3:0;
+ if(zone==='F'){let mx=T.maxC;if(mx==null){mx=0;for(const r of T.cf)if(r)for(const v of r)if(v!=null&&v<1e9&&v>mx)mx=v;T.maxC=mx;}return mx?Math.pow(c/mx,1.5):0;} // adelantada: cuanto más lejos del núcleo, mejor
  if(!T.J)return band('A',fOf(x,y),mf);
  if(zone==='A'){const d=Math.hypot(cx-T.J[0],cy-T.J[1]);return d<=3?1:d<=5?.5:.1;}
  if(zone==='B'){return T.side[cx+','+cy]===T.B&&c>=T.J[2]+3?1:.05;}
  return band(zone,fOf(x,y),mf);}
-function zoneV2(){const o=own(),n=z=>o.filter(t=>t.zone===z).length;if(o.length<2&&n('N')<2)return'N';
+// 9-dic (Nogal): las 2 torres junto al núcleo solo valen con torres de golpe rápido (Arqueros, Búnker…); con elementales/de área, la 1.ª va adelantada en el camino
+const golpeRapido=k=>isDmg(k)&&!isArea(k)&&!isCtrl(k)&&(TW[k].udt||TW[k].dt)!=='elem';
+function zoneV2(){const o=own(),n=z=>o.filter(t=>t.zone===z).length,rap=(S.deck||[]).some(k=>TW[k]&&golpeRapido(k));if(rap&&o.length<2&&n('N')<2)return'N';
+ const T0=topo();if(!rap&&(!T0.J||!T0.B))return'F';
  const T=topo();if(!T.J||!T.B)return'A';if(n('A')<3)return'A';if(n('B')<3)return'B';
- if(S.round>=12&&n('N')<3&&S.gold>=300)return'N';return n('A')<=n('B')?'A':'B';}
+ if(rap&&S.round>=12&&n('N')<3&&S.gold>=300)return'N';return n('A')<=n('B')?'A':'B';}
 function whatBuildV2(cfg){const deck=(S.deck||[]).filter(k=>TW[k]&&!TW[k].uniq);if(!deck.length)return null;const o=own(),zone=zoneV2(),cnt={};for(const t of o)cnt[t.type]=(cnt[t.type]||0)+1;
  const inZ=o.filter(t=>t.zone===zone),us=deck.filter(isU),sp=deck.filter(isSup),air=nextWaveAir();let dk=deck.filter(isDmg);if(!dk.length)dk=deck;
  if(zone==='N'){ // junto al núcleo: una básica de daño (rápida y barata) y una de soldados
@@ -204,7 +208,11 @@ function whatBuildV2(cfg){const deck=(S.deck||[]).filter(k=>TW[k]&&!TW[k].uniq);
   if(air>.25&&!hitsAir(k))s-=8+air*20;if(air>.25&&hitsAir(k))s+=2+air*10;
   let rel=0;for(const r of(S.relics||[])){const q=(SIN.RELIQ[r]||{}).quiere||{};for(const e of tagsOf(k))rel+=q[e]||0;}s+=Math.min(4,rel);
   return s+R();};
- const ord=dk.slice().sort((a,b)=>sc(b)-sc(a));return{k:ord[0],zone,ord,alt:o.length<tgtN(cfg)?1:0};} // si va por detrás, la siguiente que pueda pagar
+ // Nogal: primero daño y luego control; nunca dos de control en la misma zona (ni más de control que zonas con daño)
+ const ctrlP=k=>rolT(k,'control')&&!golpeRapido(k)&&!(rolT(k,'area')&&!isCtrl(k));const nDano=o.filter(t=>isDmg(t.type)&&!ctrlP(t.type)).length,ctrlZ=inZ.filter(t=>ctrlP(t.type)).length,ctrlT=o.filter(t=>ctrlP(t.type)).length;
+ const zonasDano=new Set(o.filter(t=>isDmg(t.type)&&!ctrlP(t.type)).map(t=>t.zone)).size;
+ const veto=k=>ctrlP(k)&&(nDano<2||ctrlZ>=1||ctrlT>=Math.max(1,zonasDano));
+ let ord=dk.slice().sort((a,b)=>sc(b)-sc(a));const ok=ord.filter(k=>!veto(k));if(ok.length)ord=ok;return{k:ord[0],zone,ord,alt:o.length<tgtN(cfg)?1:0};} // si va por detrás, la siguiente que pueda pagar
 // especialización: la que falte (contra grupos o contra uno fuerte); soldados, la que aguanta; apoyo, la de apoyo
 function specV2(t){const ks=Object.keys(SPECS[t.type]),rol=(k,sp)=>SPROL[k+'.'+sp]||'';
  if(isU(t.type)){const s=ks.find(sp=>rol(t.type,sp)==='tanque');if(s)return s;}
