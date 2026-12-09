@@ -311,15 +311,19 @@ function planObj(ends){const tg=objetivos(),nbs=ends.map(e=>[e.bx+Math.sign(e.di
  return{sum,useless:Math.max(0,ends.length-Math.max(1,useful.size))};}
 // «Ir fuerte» (Nogal, 9-dic): en las 2 últimas oleadas no ha perdido vida y ningún enemigo ha llegado a 2 casillas o menos del núcleo.
 function fuerte(){const z=S.botFz||[];if(z.length<2)return false;return z.slice(-2).every(o=>o.lost===0&&o.minD>2);}
+// 9-dic (Nogal): pagaba ~470 de oro por partida en 13-14 casillas especiales y usaba 1. Ahora solo valen las que le quedan por usar:
+// tantas como torres le faltan por construir (objetivo de dentro de 4 rondas + 2) menos las especiales libres que ya tiene.
+function espLibres(){const ocu=new Set(S.list.map(t=>Math.floor(t.x/K)+','+Math.floor(t.y/K))),v=new Set();for(let y=0;y<N;y++)for(let x=0;x<N;x++){const b=S.buff[y]&&S.buff[y][x];if(b&&BF[b]&&b!=='cur'){const k=Math.floor(x/K)+','+Math.floor(y/K);if(!ocu.has(k))v.add(k);}}return v.size;}
+function espHueco(cfg){const r0=S.round;S.round=r0+4;const t=tgtN(cfg)+2;S.round=r0;return Math.max(0,t-S.list.filter(t=>!TW[t.type].uniq&&!TW[t.type].eco).length-espLibres());}
 function blockBuffs(bx,by){const NB=N/BN;let n=0;for(let y=by*NB;y<(by+1)*NB;y++)for(let x=bx*NB;x<(bx+1)*NB;x++){const b=S.buff[y]&&S.buff[y][x];if(b&&BF[b]&&b!=='cur')n+=S.botSabe&&['gold','tal'].includes(bkey(b))?2:1;}return n/(K*K);}
-function place(cfg){let best=null;const ends0=collectEnds().length-1;let cv0=0;for(const t of own()){if(isSup(t.type))continue;cv0+=pcells(t.x,t.y,rgOf(t)).length;}const base={ends:Math.max(0,ends0),cv:cv0,useless:S.botSabe?planObj(collectEnds()).useless:0};
+function place(cfg){let best=null;const ends0=collectEnds().length-1;let cv0=0;for(const t of own()){if(isSup(t.type))continue;cv0+=pcells(t.x,t.y,rgOf(t)).length;}const hueco=S.botSabe&&!window.ESP_VIEJO?espHueco(cfg):99;const base={ends:Math.max(0,ends0),cv:cv0,useless:S.botSabe?planObj(collectEnds()).useless:0};
  if(S.botSabe){const lf=ladoFuerte();if(lf){const T=topo();base.lf=lf;base.nf=0;base.nd=0;for(const e of collectEnds()){const cx=Math.floor((e.x-e.dir[0]*KC)/K),cy=Math.floor((e.y-e.dir[1]*KC)/K),sd=T.side[cx+','+cy];if(sd===lf.fuerte)base.nf++;else if(sd===lf.debil)base.nd++;}S.botLog.lf=(S.botLog.lf||0)+1;}}
  for(let pi=0;pi<S.offers.length;pi++){let p=S.offers[pi].p;for(let r=0;r<4;r++){for(let by=0;by<BN;by++)for(let bx=0;bx<BN;bx++){if(check(bx,by,p)!==0)continue;
    const pc=typeof pcost==='function'?pcost(S.offers[pi]):0;if(pc>S.gold)continue;const snap=structuredClone(S);for(let i=0;i<r;i++)rotO(S.offers[pi]);S.pi=pi;placePiece(bx,by);
-   let sc=placeScore(snap,cfg,base)+R()*4;const k=bx+','+by;if(snap.chests[k])sc+=S.botSabe?140:80;if(snap.evts[k])sc+=S.botSabe?120:60;const bb=blockBuffs(bx,by);sc+=bb*25;
+   let sc=placeScore(snap,cfg,base)+R()*4;const k=bx+','+by;if(snap.chests[k])sc+=S.botSabe?140:80;if(snap.evts[k])sc+=S.botSabe?120:60;const bb0=blockBuffs(bx,by),bb=Math.min(bb0,hueco);sc+=bb*25;
    if(pc){const dk=(snap.deck||[]).filter(k=>TW[k]&&!TW[k].uniq),minC=dk.length?Math.min(...dk.map(k=>TW[k].cost)):60,left=snap.gold-pc;
     // paga si la casilla especial (o el cofre/evento) merece la pena y no le deja sin oro para el Nv 4
-    sc+=(bb||snap.chests[k]||snap.evts[k])&&left>=minC?0:left>=minC*1.5?-.1*pc:-.6*pc;}
+    const pInut=S.botSabe&&!window.ESP_VIEJO&&bb0>0?pc*(bb0-bb)/bb0:0;sc+=(bb||snap.chests[k]||snap.evts[k])&&left>=minC?-.6*pInut:left>=minC*1.5?-.1*pc-.6*pInut:-.6*pc;}
    S=snap;if(!best||sc>best.sc)best={sc,pi,r,bx,by};}p=rot(p);}}
  if(!best)return false;{const k=best.bx+','+best.by;if(S.chests[k]){S.botLog.cofre=(S.botLog.cofre||0)+1;(S.botLog.cofreR=S.botLog.cofreR||[]).push(S.round);}if(S.evts&&S.evts[k]){S.botLog.evento=(S.botLog.evento||0)+1;(S.botLog.eventoR=S.botLog.eventoR||[]).push(S.round);}}for(let i=0;i<best.r;i++)rotO(S.offers[best.pi]);S.pi=best.pi;placePiece(best.bx,best.by);return true;}
 // ---- en la oleada: banderas, héroe, habilidades, activas ----
