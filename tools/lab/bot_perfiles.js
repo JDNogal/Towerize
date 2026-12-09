@@ -29,7 +29,7 @@ const uMain=()=>own().some(t=>isU(t.type)&&!t.merc&&!t.summ);
 function nMains(cfg){const m0=mainOf(0);cfg=cfg||{};
  if(cfg.mono)return S.round>=3?(S.botM||[]).length:0; // monotorre: todas las copias de su torre, a Nv 4 en cuanto pueda
  if(cfg.novato)return 0; // novato: nunca especializa
- if(S.botSabe&&!cfg.experto){if(S.round<3)return 0;const cap=S.round>=12?6:S.round>=10?5:S.round>=8?4:S.round>=6?3:S.round>=5?2:1; // 9-dic, Nogal: 1.er Nv 4 en la 6-7 como mucho y luego casi uno por ronda → la principal se elige en la 3
+ if(S.botSabe&&!cfg.experto){if(S.round<3)return 0;const cap=S.round>=10?4:S.round>=8?3:S.round>=6?2:1; // 9-dic noche, Nogal: unas 4 a Nv 4 en la r15 (no 6), mejor con habilidades // 9-dic, Nogal: 1.er Nv 4 en la 6-7 como mucho y luego casi uno por ronda → la principal se elige en la 3
 let n=1;while(n<cap&&full4(mainOf(n-1)))n++;return n;} // 9-dic, Nogal: Nv 4 + 1 habilidad y a la siguiente
  if(cfg.experto)return S.round>=12?4:S.round>=9?3:S.round>=5?(uMain()&&full4(m0)?2:1):0; // experto: primer Nv 4 desde la 5, soldados enseguida, 3.º en la 9 y 4.º en la 12
  return S.round>=14?3:S.round>=10?2:S.round>=6?(uMain()&&full4(m0)?2:1):0;} // Nogal: primer Nv 4 en las rondas 6-9; luego, ya, el de soldados; los demás según sobre
@@ -56,7 +56,7 @@ function stepOf(t,cfg){const T=TW[t.type];if(t.lvl<3)return{c:upCost(T,t.lvl+1),
 // Nogal: «molaría que el bot pruebe todas» → rota la especialización según la semilla y la torre
 function specFor(t,cfg){if(S.botSabe&&!cfg.mono)return specV2(t);const ks=Object.keys(SPECS[t.type]);if(cfg.spec&&cfg.spec[t.type])return cfg.spec[t.type];return ks[(hsh(t.type)+(cfg.seed|0)+(cfg.mono?0:(S.botM||[]).indexOf(t)+1))%ks.length];} // monotorre: la misma especialización en todas sus copias
 // ---- cuántas torres: 4 / 7 / 11 en las rondas 5 / 10 / 15 (novato 6 / 11 / 16) ----
-function tgtN(cfg){const pts=cfg.ntor||(S.botSabe&&!cfg.mono?[[2,3],[5,5],[10,7],[15,10]]:[[1,2],[5,4],[10,7],[15,11]]),r=S.round;if(r<=pts[0][0])return pts[0][1];
+function tgtN(cfg){const pts=cfg.ntor||(S.botSabe&&!cfg.mono?[[2,3],[5,5],[10,6],[15,7]]:[[1,2],[5,4],[10,7],[15,11]]),r=S.round;if(r<=pts[0][0])return pts[0][1];
  for(let i=1;i<pts.length;i++)if(r<=pts[i][0]){const[a,va]=pts[i-1],[b,vb]=pts[i];return Math.round(va+(vb-va)*(r-a)/(b-a));}
  const[a,va]=pts[pts.length-2],[b,vb]=pts[pts.length-1];return Math.round(vb+(vb-va)/(b-a)*(r-b));}
 // ---- qué construir (de su mazo) ----
@@ -120,8 +120,10 @@ function spendNovato(cfg){if(window.BOTDECK)S.deck=window.BOTDECK.slice();let gu
 // Activo de la Balanza (interés de 3 rondas ya; el pasivo se apaga 3 rondas): cuando el oro hace falta ahora (le entran) o al final, cuando el interés futuro ya no sirve
 function spend(cfg){const fin=S.round>=ROUNDS-2;
  if(S.botSabe&&S.relics&&S.relics.includes('scale')&&relUsable('scale')&&interest()>=30&&(apurado()||fin)){useRelic('scale');S.botLog.act.push('scale@'+S.round);}
- const fl=S.botSabe&&S.relics&&S.relics.includes('scale')&&!fin&&!apurado()&&S.rs.scale&&S.rs.scale.cd===0?Math.min(1000,S.round<=3?50:60*S.round):0; // Nogal: solo si va bien; al principio poco y luego el excedente (si por guardar se le cuelan, no tiene sentido)if(!fl||S.gold<=fl){if(fl)return;return spend0(cfg);}
- GNOX++;S.gold-=fl;GNOX--;try{return spend0(cfg);}finally{GNOX++;S.gold+=fl;GNOX--;}}
+ const fl=S.botSabe&&S.relics&&S.relics.includes('scale')&&!fin&&!apurado()&&S.rs.scale&&S.rs.scale.cd===0?Math.min(500,S.round<=3?50:35*S.round):0; // Nogal: solo si va bien; al principio poco y luego el excedente (si por guardar se le cuelan, no tiene sentido)if(!fl||S.gold<=fl){if(fl)return;return spend0(cfg);}
+ GNOX++;S.gold-=fl;GNOX--;try{spend0(cfg);}finally{GNOX++;S.gold+=fl;GNOX--;}
+ // 9-dic (Nogal: al menos 4 Nv 4 para la r15): el suelo de la Balanza nunca frena el siguiente paso de las principales hacia el Nv 4
+ if(S.botSabe&&!cfg.mono&&!cfg.novato){let g=0;while(g++<6){const need=nMains(cfg);let st=null;for(let i=0;i<need;i++){const m=chooseMain(i);if(m&&!full4(m)){st=stepOf(m,cfg);break;}}if(!st||S.gold<st.c)break;const g0=S.gold;st.f();if(S.gold>=g0)break;}}}
 function spend0(cfg){let guard=0;if(window.BOTDECK)S.deck=window.BOTDECK.slice();
  if(cfg.novato)return spendNovato(cfg);
  while(guard++<60){const o=own(),target=tgtN(cfg);let did=false;
@@ -140,12 +142,17 @@ function spend0(cfg){let guard=0;if(window.BOTDECK)S.deck=window.BOTDECK.slice()
    else if(o.length<target-1)did=tryBuild(cfg,whatBuild(cfg));
    else if(S.botSabe&&st){const reserve=Math.max(0,st.c-(S.botInc||80));did=upOther(reserve);if(!did&&S.gold-reserve>=minC*1.5&&o.length<target+2)did=tryBuild(cfg,whatBuild(cfg));}}
   else if(o.length<target)did=tryBuild(cfg,whatBuild(cfg));
-  if(!did&&!pend){ // habilidades de las principales y, si sobra, subir el resto (de la más barata a la más cara)
-   for(let i=0;i<need&&!did;i++){const m=mainOf(i);const st=m&&stepOf(m,cfg);if(st&&S.gold>=st.c){const g0=S.gold;st.f();did=S.gold<g0;}}
-   if(!did&&S.botSabe)did=upOther(0);
+  let abRes=0;if(!did&&!pend){ // habilidades de las principales y, si sobra, subir el resto (de la más barata a la más cara)
+   if(S.botSabe&&!cfg.experto&&!cfg.mono){ // Nogal: las 4 con al menos 1 punto en cada habilidad; 2 casi con todo (la 1.ª y la 2.ª), las otras 2 con un poco menos
+    const ms=[];for(let i=0;i<need;i++){const m=mainOf(i);if(m&&m.lvl>=4&&m.spec)ms.push(m);}
+    const abStep=(t,solo0)=>{let b=null;for(const id of SPECS[t.type][t.spec].ab){const rk=t.ab[id]||0;if(!AB[id]||rk>=AB[id].ranks.length||(solo0&&rk>0)||(typeof abReq==='function'&&abReq(t,id)))continue;const c0=AB[id].ranks[rk].c,c=typeof tCost==='function'?tCost(t,c0):c0;const v=(window.SINH?SINH.valorHab(t,id):10)*(rk?.6:1)/c0;if(!b||v>b.v)b={v,c,f:()=>buyAb(t,id)};}return b;};
+    const fases=[[ms,true],[ms.slice(0,2),false],[ms.slice(2),false]];
+    for(const [L,solo0] of fases){if(did)break;for(const m of L){const st=abStep(m,solo0);if(!st)continue;if(S.gold>=st.c){const g0=S.gold;st.f();did=S.gold<g0;}else abRes=st.c;break;}if(L.some(m=>abStep(m,solo0)))break;}}
+   else for(let i=0;i<need&&!did;i++){const m=mainOf(i);const st=m&&stepOf(m,cfg);if(st&&S.gold>=st.c){const g0=S.gold;st.f();did=S.gold<g0;}}
+   if(!did&&S.botSabe)did=upOther(abRes?Math.max(0,abRes-(S.botInc||80)):0); // ahorra para la habilidad que toca (salvo lo que entra en una ronda)
    if(!did&&!S.botSabe&&S.gold>=minC*(cfg.sobra||1.5)){const ups=[];for(const t of o){if((S.botM||[]).includes(t))continue;if(t.lvl>=3)continue;ups.push({c:upCost(TW[t.type],t.lvl+1),t});}
     ups.sort((a,b)=>a.c-b.c);const u=ups[0];if(u&&S.gold-u.c>=minC*.5){const g0=S.gold;upgrade(u.t);did=S.gold<g0;}}
-   if(!did&&S.gold>=minC*(S.botSabe?2:3)&&(!S.botSabe||o.length<target+2))did=tryBuild(cfg,whatBuild(cfg));} // con mucho oro parado y nada que subir, otra torre
+   if(!did&&S.gold-abRes>=minC*(S.botSabe?2:3)&&(!S.botSabe||o.length<target+2))did=tryBuild(cfg,whatBuild(cfg));} // con mucho oro parado y nada que subir, otra torre
   if(!did)break;}}
 // ==== Perfil v2 (9-dic, Nogal): zonas por la primera división, papeles de torres, especializaciones con sentido y oro sin parar ====
 // Zonas: N = 1-2 torres junto al núcleo (una básica de daño y una de soldados; sin subir hasta que sobre); A = en la primera división del
