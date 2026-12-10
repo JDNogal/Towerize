@@ -150,7 +150,7 @@ const T=[
  ['ojo_piezas.js','Móvil: mazo, reliquias y ojo de arriba funcionan al tocarlos (elegir pieza y reliquias)'],
  ['ayudas_v330.js','Ayudas: alcances, oro sin gastar, avisos de la línea, ¿por qué he perdido?, Sabías que, fallos y carrera'],
  ['tutorial_elegir.js','Elegir tutorial (desde Ayuda): tocar solo elige, Empezar/Ver el repaso/Saltar funcionan y la historia sale siempre'],
- ['tutorial_historia_v371.js','Primera partida: Nueva partida va a la historia; tras «firmas hostiles», el libro con los 3 tutoriales; cada uno sigue la historia hasta elegir héroe'],
+ ['tutorial_historia_v371.js','Primera partida: Nueva partida va a la historia; al acabarla entera, el libro con los 3 tutoriales; cada uno lleva a elegir héroe'],
  ['libro_cerrar_menu.js','Menú principal: cerrar cualquier página del libro (✕ o Esc), Novedades incluida, vuelve a la portada'],
  ['ojo_tecla.js','La tecla del ojo deja ver el mapa al elegir pieza y en las ventanas (también cambiada)'],
  ['clasificacion.js','Clasificación: botón al final, aviso, nombre del piloto, subida y tabla'],
