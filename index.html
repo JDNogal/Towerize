@@ -192,7 +192,7 @@ body.dsk #comp.bkm,body.mfs #comp.bkm,body.inmenu #comp.bkm{position:fixed!impor
 #zm{position:absolute;top:8px;right:8px;display:flex;flex-direction:column;gap:4px;z-index:2}#zm button{width:30px;height:30px;padding:0;font-size:16px;line-height:1;background:color-mix(in srgb,var(--panel) 85%,transparent);color:var(--fg);border:1px solid var(--line2);border-radius:6px;cursor:pointer}
 #ui .prow{display:flex;justify-content:center;gap:8px;flex-wrap:nowrap}#ui .prow .cardw{position:relative;flex:1 1 0;min-width:0;max-width:130px}#ui .prow button.card{width:100%;margin:0}
 .pcst{display:block;font-size:11px;margin-top:1px}.pfree{color:var(--t8fd18f,#8fd18f)}#ui .rbtn{position:absolute;top:4px;right:4px;margin:0;padding:0;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;gap:1px;font-size:10px;font-weight:700;line-height:1;background:color-mix(in srgb,var(--panel) 88%,transparent);color:var(--fg);border:1px solid var(--line2)}#ui .rbtn:hover{border-color:var(--acc);color:var(--acc)}#ui .rbtn.wide{width:auto;padding:0 6px;border-radius:14px}#ui .prow button.card canvas{width:100%;height:auto;aspect-ratio:1}#ui .prot{text-align:center;margin-top:8px}
-button.card{padding:6px;text-align:center;vertical-align:top}button.card canvas{display:block;margin:0 auto 4px;border-radius:3px}
+button.card{padding:6px;text-align:center;vertical-align:top}button.card canvas{display:block;margin:0 auto 4px;border-radius:3px}#ui button.card canvas[data-i]{width:98px;height:98px}
 .go{background:var(--acc);color:var(--accfg);border-color:var(--acc);font-weight:700}
 small{opacity:.75}
 .tipc{background:var(--panel);color:var(--fg);border:1px solid var(--line2);border-radius:6px;padding:8px 10px;font-size:13px;line-height:1.5}
@@ -1070,8 +1070,6 @@ body:has(#relic.open) #lstack,body:has(#relic.open) #rstack,body.pcpick #lstack,
 .hpb.hppig{font-size:20px!important;letter-spacing:-4px;padding:0 6px 0 2px!important}
 .hpb.hppig{font-size:16px!important;letter-spacing:-3px;white-space:nowrap;display:flex!important;align-items:center;justify-content:center}
 /* pantallas de decisión (cofres, eventos, ofertas de torres, elegir pieza) más grandes en pantallas grandes, como el HUD */
-@media (min-width:1500px) and (min-height:840px){body.dsk:not(.mfs) #relic.open>*,body.dsk:not(.mfs).pcpick #panel{zoom:1.3}}
-@media (min-width:2300px) and (min-height:1250px){body.dsk:not(.mfs) #relic.open>*,body.dsk:not(.mfs).pcpick #panel{zoom:1.6}}
 #sg .sgint{font-size:.78em;color:#7fdc6a;font-weight:700;margin-left:2px}
 .hppig .pgps{display:flex;align-items:center;justify-content:center}.hppig .pgp{width:26px;height:26px;border-radius:50%;overflow:hidden;display:inline-grid;place-items:center;box-shadow:0 0 0 2px #2a1a10;font-size:20px}.hppig .pgp+.pgp{margin-left:-12px}.hppig .pgp svg{width:100%;height:100%}
 body.mfs .hppig .pgp{width:24px;height:24px}body.mfs .hppig .pgp+.pgp{margin-left:-9px}
@@ -1517,6 +1515,8 @@ body.mfs #relic .pskip small{font-size:10px!important;max-width:46%;text-align:l
 #relic.smore::after,#relic .smore::after{text-align:right;padding-right:16px;box-sizing:border-box;align-self:stretch;width:100%}
 /* las mayúsculas de «ACTIVO» se veían más altas que la etiqueta: se bajan un poco y la etiqueta y la recarga se quedan donde estaban */
 .rbtt{position:relative;top:2.6px}
+/* 10-dic (Nogal): el título (Pasivo / Activo…) quedaba con el doble de aire arriba que el texto abajo (14 px frente a 7) */
+.rbx .rbt{margin-top:-5px}
 /* oferta de torres: insignia de unidades (Monje ×2) a la derecha del icono; en móvil, debajo del icono (al lado va el nombre) */
 #relic .tof .tic{position:relative;overflow:visible!important}
 .tubdg{position:absolute;left:calc(100% + 10px);top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:2px;background:#f4e6c4;border:1.5px solid #6a4428;border-radius:14px;padding:2px 9px 2px 3px;font:700 14px system-ui,sans-serif;color:#8a3a1a;box-shadow:0 2px 4px rgba(0,0,0,.3);white-space:nowrap;line-height:1}
@@ -1653,7 +1653,7 @@ body.mfs #evpend{width:150px;font-size:10.5px;padding:4px 7px}body.pcpick #evpen
 #rtl .rts{width:48px;height:4px;border-radius:2px;background:rgba(0,0,0,.4);overflow:hidden;margin:0 2px}#rtl .rts i{display:block;height:100%;width:0;background:#ffd75a;transition:width .25s linear}
 #rtl .rtm{font-size:10.5px;opacity:.6;margin:0 6px}
 body.mfs #rtl{top:30px;padding:2px 10px 11px;font-size:10px;zoom:.72}body.mfs #rtl .rts{width:30px}
-body.pcpick #rtl,body.lbopen #rtl,body:has(#relic.open) #rtl{display:none!important}
+body.pcpick #rtl,body.lbopen #rtl,body:has(#relic.open) #rtl,body:has(#focus.open) #rtl{display:none!important}
 /* v305: elegir enemigo en las vistas previas: tarjeta con scroll propio y filtros */
 .bkpvr .pvfr{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 5px}.bkpvr .pvfr .bkpill{font-size:11px!important;padding:1px 8px!important}
 .bkpvr .bkpven{display:flex;flex-wrap:wrap;gap:5px;align-content:flex-start;max-height:132px;overflow-y:auto;padding:6px;border:1px solid var(--pline2);border-radius:8px;background:color-mix(in srgb,var(--paper) 70%,transparent);scrollbar-width:thin}
@@ -2190,7 +2190,7 @@ html:root .rbx.rrel.rac{border:1.5px solid #1f8a9a!important;background:color-mi
 html:root[data-skin="holo"] .rbx.rrel.rac{border-color:#2fd6c0!important;background:rgba(47,214,192,.09)!important}html:root[data-skin="holo"] .rbx.rrel.rac .rbt{color:#4fe8d4!important}
 html:root[data-pal="noche"] .rbx.rrel.rac .rbt,html:root[data-pal="amb"] .rbx.rrel.rac .rbt{color:#5fd8e8!important}
 /* 2560×1440 y mayores: ventanas y paneles un poco más grandes */
-@media (min-width:2300px) and (min-height:1250px){body.dsk:not(.mfs) #relic.open>*,body.dsk:not(.mfs).pcpick #panel{zoom:1.8!important}body.dsk:not(.mfs) #mzside>div{zoom:2.15}}
+/* 10-dic (Nogal): ×1,8 era demasiado (textos gigantes); las ventanas usan --wz (máx. ×1,3) */@media (min-width:2300px) and (min-height:1250px){body.dsk:not(.mfs) #mzside>div{zoom:1.5}}
 /* en móvil, con la barra de scroll dibujada, sobra la flechita */
 body.mfs .smore::after{content:none!important}
 /* pantallas grandes: el libro / la tablet crecen si caben (--bkz lo calcula ventanas_barra.js) */
@@ -2744,7 +2744,7 @@ body.mfs.pcpick #ui .prow:has(>.cardw:nth-child(4)) .cardw{max-width:84px!import
 /* v336 · nueva torre en el pergamino: nada se sale de su ficha y todo se lee bien */
 :root:not([data-skin="holo"]) #relic .ppap.pgf .tof{font-family:inherit!important;min-width:0!important;box-sizing:border-box!important;overflow:hidden!important}
 :root:not([data-skin="holo"]) #relic .ppap.pgf .tof .tnm{font-family:Georgia,"Times New Roman",serif}
-:root:not([data-skin="holo"]) #relic .ppap.pgf .toff{grid-template-columns:repeat(auto-fit,minmax(0,1fr))}
+:root:not([data-skin="holo"]) #relic .ppap.pgf .toff{grid-template-columns:none;grid-auto-columns:minmax(0,240px)} /* 10-dic: con auto-fit, 2 torres quedaban a la izquierda y separadas */
 :root:not([data-skin="holo"]) #relic .ppap.pgf :is(.pst,.pskip small){color:#3a2410!important;opacity:1!important;font-size:13.5px!important}
 :root:not([data-skin="holo"]) #relic .ppap.pgf .tof :is(.kw.st,.gv,.row span){font-weight:700}
 :root:not([data-skin="holo"]) #relic .ppap.pgf .tof .ccl,:root:not([data-skin="holo"]) #relic .ppap.pgf .tof .ccl .kw{color:#6a5a08!important}
@@ -6557,6 +6557,7 @@ function dealTry(){
  for(let t=0;t<40;t++){
   const PZ=PIECES.filter(o=>typeof pieceOk!=='function'||pieceOk(o.n));let pool=shuf([...PZ]).slice(0,rp('square')?4:3);
   if(resc){const rest=shuf(PZ.filter(x=>!RN.includes(x.n)));pool=shuf([...PIECES.filter(x=>RN.includes(x.n)),...rest.slice(0,pool.length-2)]);}
+  /* 10-dic (Nogal): hasta que coloques tu primera Bifurcación o Cruce, en cada oferta sale al menos una pieza que divide el camino */if(!resc&&!(S.st&&S.st.fork)&&!pool.some(o=>/bif|cruce/.test(pcCat(o)))){const F=shuf(PZ.filter(o=>/bif|cruce/.test(pcCat(o))));if(F.length)pool[Math.floor(Math.random()*pool.length)]=F[0];}
   /* v337: nunca más de dos piezas del mismo tipo (rectas, curvas, bifurcaciones o cruces) */if(t<36&&pool.length>=3){const c={};for(const o of pool){const k=pcCat(o);c[k]=(c[k]||0)+1;}if(Object.values(c).some(n=>n>2))continue;}
   S.offers=pool.map(o=>{const of={n:o.n,p:o.p,b:[]};solarize(of);decorate(of);
    if(S.round>=BUFFS_FROM&&Math.random()<.6){const cs=[];of.p.forEach((r,y)=>[...r].forEach((ch,x)=>{if(ch==='S')cs.push([x,y]);}));
@@ -7923,7 +7924,7 @@ function buffInfo(k,cmp,kx,ky){
 // casilla especial como palabra clave: negrita, su color (algo oscurecido para leerse sobre el papel) y bocadillo con su explicación
 const bfkw=k=>`<span class="kw" data-kw="bf_${k}" data-src="" style="color:color-mix(in srgb,${BF[k].col} 70%,var(--ink))">${bname(k)}</span>`;
 function pieceInfo(o){
- return `<b>${o.n}</b> · pieza ${P}×${P}`+(o.b.length?'<small>Casillas especiales'+(payOn()&&S.offers&&S.offers.includes(o)?' · cuestan <span class="gd">'+pcost(o)+' 🪙</span> al colocar la pieza':'')+':</small>'+o.b.map(b=>`<div><i style="background:${BF[b.k].col}"></i>${bfkw(b.k)}: ${bfT(b.k)}</div>`).join(''):'<small>Sin casillas especiales.'+(payOn()&&S.offers&&S.offers.includes(o)?' Colocarla es gratis.':'')+'</small>');
+ return `<b>${o.n}</b> · pieza ${P}×${P}`+(o.b.length?'<small>Casillas especiales:</small>'+o.b.map(b=>`<div><i style="background:${BF[b.k].col}"></i>${bfkw(b.k)}: ${bfT(b.k)}</div>`).join(''):''); /* 10-dic (Nogal): fuera «Sin casillas especiales» y el precio repetido (ya sale en la carta) */
 }
 function portalInfo(){
  return '<b>Extremo inactivo</b><small>Esta ronda no saldrán enemigos por aquí. Se usan primero los extremos de la pieza nueva y luego los más lejanos a la base.</small>';
@@ -8100,6 +8101,15 @@ function primAvoidHud(l,t,wd,ht){const ob=tmObs({left:0,top:0}),hit=(L,T)=>ob.so
  if(!hit(l,t))return null;let best=null;const tryP=(L,T)=>{if(!fit(L,T)||hit(L,T))return;const d=Math.abs(L-l)+Math.abs(T-t);if(!best||d<best.d)best={L,T,d};};
  for(const q of ob){if(!(l<q[2]&&l+wd>q[0]&&t<q[3]&&t+ht>q[1]))continue;tryP(l,q[1]-ht-2);tryP(l,q[3]+2);tryP(q[0]-wd-2,t);tryP(q[2]+2,t);}
  return best?[best.L,best.T]:null;}
+// 10-dic (Nogal): al abrirse el libro con el ratón quieto encima de algo, no deben salir bocadillos (parecía un error).
+// Mientras el libro se abre, y hasta que el ratón se mueve de verdad después, se ignoran los «pasar por encima».
+// Va en la fase de captura de window y antes que tooltip.js y ui.js, así frena a todos sus bocadillos.
+const HVG={until:0,wait:false};
+function hvgBlock(ms){HVG.until=performance.now()+(ms||560);HVG.wait=true;}
+const hvgOn=()=>HVG.wait;
+for(const ty of['pointerover','mouseover','mouseenter'])addEventListener(ty,ev=>{if(HVG.wait)ev.stopImmediatePropagation();},true);
+addEventListener('pointermove',ev=>{if(!HVG.wait||performance.now()<HVG.until)return;if(Math.abs(ev.movementX)+Math.abs(ev.movementY)<1)return;
+ HVG.wait=false;const t=document.elementFromPoint(ev.clientX,ev.clientY);if(t){t.dispatchEvent(new PointerEvent('pointerover',{bubbles:true,pointerType:ev.pointerType,clientX:ev.clientX,clientY:ev.clientY}));t.dispatchEvent(new MouseEvent('mouseover',{bubbles:true,clientX:ev.clientX,clientY:ev.clientY}));}},true);
 // ---- interfaz ----
 function ui(){
  try{if(S.msg){const t=String(S.msg).replace(/<[^>]+>/g,'');if(ERRRX.test(t)&&!/^(Elige|Pulsa)/.test(t)){S.msg='';LMSG='';errBubble(t);}}}catch(e){}
@@ -8123,7 +8133,7 @@ function ui(){
  {/* elegir pieza: ventana centrada y grande, sin poder hacer nada más; 👁 para mirar el mapa */document.body.classList.toggle('revl',S.revAt>0&&S.phase==='place');const pk=S.phase==='place'&&S.pi==null&&!(S.revAt>0)&&!(S.tut&&HQ.cur&&HQ.cur.id==='tut_welcome'&&!HQ.cur.si)&&!(typeof LB!=='undefined'&&LB.open)&&!document.body.classList.contains('inmenu')&&!(typeof DLG!=='undefined'&&DLG.on);if(!pk)S.ppk=0;document.body.classList.toggle('pcpick',pk&&!S.ppk);document.body.classList.toggle('pcpeek',pk&&!!S.ppk);
   let pb=$('pcback');if(pk&&S.ppk&&!pb){pb=document.createElement('button');pb.id='pcback';pb.innerHTML=(typeof icU==='function'?icU('m_c_pc','🧩'):'🧩')+' Volver a la selección de piezas';document.body.appendChild(pb);pb.addEventListener('click',e=>{e.stopPropagation();S.ppk=0;ui();});}if(pb&&!(pk&&S.ppk))pb.remove();}
  {let ch=0;if(BARX.pc&&S.pi==null){BARX.pc=0;if(!HSEEN.barpc){HSEEN.barpc=1;ch=1;}}if(BARX.tw&&!S.tsel){BARX.tw=0;if(!HSEEN.bartw){HSEEN.bartw=1;ch=1;}}if(ch)try{localStorage.setItem('rt-hints',JSON.stringify(HSEEN));}catch(e){}}
- $('ui').querySelectorAll('canvas[data-i]').forEach(cn=>drawPat(cn.getContext('2d'),S.offers[+cn.dataset.i],14,0,0,1));
+ $('ui').querySelectorAll('canvas[data-i]').forEach(cn=>{/* 10-dic (Nogal): se veían borrosos ampliados; se pinta a la resolución a la que se ve */const r=cn.getBoundingClientRect(),k=Math.max(1,Math.min(6,Math.ceil((r.width>0?r.width/98:(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--wz'))||1))*(devicePixelRatio||1)*2)/2));if(cn.width!==98*k){cn.width=cn.height=98*k;}const g=cn.getContext('2d');g.setTransform(k,0,0,k,0,0);g.clearRect(0,0,98,98);drawPat(g,S.offers[+cn.dataset.i],14,0,0,1);});
  markSpeed();
 }
 let WARM=0; // «Empezar oleada» armado (primer toque)
@@ -8160,7 +8170,7 @@ setInterval(()=>{try{for(const el of document.querySelectorAll(SMSEL)){const on=
 
 // habilidades en la selección de héroe: se abren al tocar o pasar el ratón (antes no mostraban nada)
 (()=>{const p=document.createElement('div');p.id='hpop';p.className='tipc';document.body.appendChild(p);let cur=null;
- const show=a=>{clearTimeout(p._ht);const tg=resolve(a);if(!tg)return;p.innerHTML=tg.html();/* v359: en el libro, el bocadillo crece con la pantalla */const Z=a.closest('#comp')?bkZ():1;p.style.zoom=Z>1?Z:'';p.style.display='block';const r=a.getBoundingClientRect(),w=p.offsetWidth*Z,h=p.offsetHeight*Z;let l=r.right+8;if(l+w>innerWidth-8)l=r.left-8-w;if(l<8)l=Math.max(8,Math.min(innerWidth-8-w,r.left));let t=r.top;if(t+h>innerHeight-8)t=innerHeight-8-h;if(t<8)t=8;p.style.left=(l/Z)+'px';p.style.top=(t/Z)+'px';cur=a;};
+ const show=a=>{clearTimeout(p._ht);const tg=resolve(a);if(!tg)return;p.innerHTML=tg.html();/* v359: en el libro, el bocadillo crece con la pantalla */const Z=a.closest('#comp')?bkZ():1;p.style.zoom=Z>1?Z:'';p.style.display='block';const r=a.getBoundingClientRect(),w=p.offsetWidth*Z,h=p.offsetHeight*Z;let l=r.right+8;if(l+w>innerWidth-8)l=r.left-8-w;if(l<8)l=Math.max(8,Math.min(innerWidth-8-w,r.left));let t=r.top;if(t+h>innerHeight-8)t=innerHeight-8-h;if(t<8)t=8;/* 10-dic (Nogal): en una fila de habilidades, el bocadillo va debajo de la fila (o encima si no cabe) para no tapar las de al lado */const fila=a.closest('.habs');if(fila){const fr=fila.getBoundingClientRect();l=Math.max(8,Math.min(innerWidth-8-w,r.left));t=fr.bottom+8;if(t+h>innerHeight-8)t=Math.max(8,fr.top-8-h);}p.style.left=(l/Z)+'px';p.style.top=(t/Z)+'px';cur=a;};
  const hide=()=>{clearTimeout(p._ht);p.style.display='none';cur=null;};
  /* se queda abierto un momento al salir, para poder entrar en él y consultar sus palabras clave */
  const hideSoon=()=>{clearTimeout(p._ht);p._ht=setTimeout(()=>{if(!p.matches(':hover')&&!document.querySelector('.kpanel:hover'))hide();},260);};
@@ -8805,6 +8815,7 @@ const lbMob=()=>TOUCH||bkNarrow();
 function lbOpen(area,cover){
  LB.exit=0;
  const was=LB.open&&LB.cover;
+ if(typeof hvgBlock==='function')hvgBlock(LB.open&&!LB.cover?150:560); // 10-dic (Nogal): sin bocadillos mientras se abre o cambia de página, hasta mover el ratón
  LB.open=true;LB.cover=!!cover;if(area)LB.area=area;if(!LB.cover)LB.anim=was;
  closePrim();HV.key=null;HV.t=0;if(document.body.classList.contains('inmenu')){if(typeof closeQuick==='function')closeQuick();$('menu').classList.remove('setup');}
  if(lbInGame()&&!PMU.open){PMU.open=true;PMU.spd=S.speed>0?S.speed:(S.lspd||1);S.speed=0;LB.grow=true;}
@@ -12215,7 +12226,7 @@ function tdtClean(){document.querySelectorAll('#relic .tof .tdt .ttl:not([data-c
 {const _r=renderTowerOffer;renderTowerOffer=function(){const r=_r.apply(this,arguments);try{tdtClean();}catch(e){}return r;};}
 setInterval(()=>{try{tdtClean();}catch(e){}},250);
 // v305 · escala de la interfaz en PC: proporcional a la pantalla (1280×720 = 1), entre 1 y 1,75; las ventanas, algo menos
-function uiScale(){const z=Math.max(1,Math.min(1.75,Math.min(innerWidth/1280,innerHeight/720))),q=Math.round(z*20)/20,w=Math.round(Math.max(1,Math.min(1.6,1+(q-1)*.92))*20)/20,r=document.documentElement.style;if(r.getPropertyValue('--uiz')!==String(q))r.setProperty('--uiz',String(q));if(r.getPropertyValue('--wz')!==String(w))r.setProperty('--wz',String(w));}
+function uiScale(){const z=Math.max(1,Math.min(1.75,Math.min(innerWidth/1280,innerHeight/720))),q=Math.round(z*20)/20,w=Math.round(Math.max(1,Math.min(1.3,1+(q-1)*.4))*20)/20/* 10-dic (Nogal): en 2560×1440 las ventanas salían gigantes (×1,6); ahora como mucho ×1,3 */,r=document.documentElement.style;if(r.getPropertyValue('--uiz')!==String(q))r.setProperty('--uiz',String(q));if(r.getPropertyValue('--wz')!==String(w))r.setProperty('--wz',String(w));}
 uiScale();addEventListener('resize',uiScale);
 // ==================== v304 · Alcance de las torres a distancia ====================
 // Los solares los pone el juego: con poco alcance una torre a distancia apenas llega a la pieza de al lado
@@ -14862,7 +14873,7 @@ document.addEventListener('click',e=>{if(PGN.busy){const b=e.target.closest&&e.t
  pgStamp(card,b.dataset.a==='pick'?'pieza':'torre',()=>{card.classList.remove('pgchosen');const nb=document.querySelector(sel)||b;nb.dataset.pgok=1;nb.click();delete nb.dataset.pgok;});},true);
 // v336 · lo que dice cada pieza (casillas especiales, coste) va debajo de su carta, no en un bocadillo junto al ratón
 {const _u2=ui;ui=function(){const r=_u2.apply(this,arguments);try{if(document.body.classList.contains('pcpick')&&S&&S.offers){document.querySelectorAll('#panel .prow .cardw').forEach((w,i)=>{const o=S.offers[i];if(!o)return;const c=w.querySelector('.card');if(c&&c.dataset.tip)c.removeAttribute('data-tip');
-  let h=pieceInfo(o).replace(/^<b>[\s\S]*?<\/b>[^<]*/,'');/* v340: cada casilla con su dibujo propio y el texto seguido */try{h=h.replace(/<div><i style="background:[^"]*"><\/i>/g,'<div>');const B=o.b||[];let n=0;h=h.replace(/<div>/g,m=>{const b=B[n++];return b&&typeof bfIcon==='function'?'<div class="pcbf">'+bfIcon(b.k,18):m;});}catch(e){}if(w._pci===h)return;w._pci=h;let d=w.querySelector('.pcinfo');if(!d){d=document.createElement('div');d.className='pcinfo';w.appendChild(d);}d.innerHTML=h;});}}catch(e){}return r;};}
+  let h=pieceInfo(o).replace(/^<b>[\s\S]*?<\/b>[^<]*/,'').replace(/^<small>[\s\S]*?<\/small>/,'');/* v340: cada casilla con su dibujo propio y el texto seguido */try{h=h.replace(/<div><i style="background:[^"]*"><\/i>/g,'<div>');const B=o.b||[];let n=0;h=h.replace(/<div>/g,m=>{const b=B[n++];return b&&typeof bfIcon==='function'?'<div class="pcbf">'+bfIcon(b.k,18):m;});}catch(e){}if(w._pci===h)return;w._pci=h;let d=w.querySelector('.pcinfo');if(!d){d=document.createElement('div');d.className='pcinfo';w.appendChild(d);}d.innerHTML=h;});}}catch(e){}return r;};}
 // ==================== v334 · Aviso de jefe ====================
 // Cuando sale un jefe: onda que se expande desde él, cartel arriba con su nombre, y si el juego va acelerado, vuelve un momento a ×1.
 // Mientras está en el mapa se dibuja por encima del resto de enemigos y lleva un aro rojo que late, para saber siempre dónde está.
