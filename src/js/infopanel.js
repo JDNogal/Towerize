@@ -229,7 +229,7 @@ function buffInfo(k,cmp,kx,ky){
 // casilla especial como palabra clave: negrita, su color (algo oscurecido para leerse sobre el papel) y bocadillo con su explicación
 const bfkw=k=>`<span class="kw" data-kw="bf_${k}" data-src="" style="color:color-mix(in srgb,${BF[k].col} 70%,var(--ink))">${bname(k)}</span>`;
 function pieceInfo(o){
- return `<b>${o.n}</b> · pieza ${P}×${P}`+(o.b.length?'<small>Casillas especiales'+(payOn()&&S.offers&&S.offers.includes(o)?' · cuestan <span class="gd">'+pcost(o)+' 🪙</span> al colocar la pieza':'')+':</small>'+o.b.map(b=>`<div><i style="background:${BF[b.k].col}"></i>${bfkw(b.k)}: ${bfT(b.k)}</div>`).join(''):'<small>Sin casillas especiales.'+(payOn()&&S.offers&&S.offers.includes(o)?' Colocarla es gratis.':'')+'</small>');
+ return `<b>${o.n}</b> · pieza ${P}×${P}`+(o.b.length?'<small>Casillas especiales:</small>'+o.b.map(b=>`<div><i style="background:${BF[b.k].col}"></i>${bfkw(b.k)}: ${bfT(b.k)}</div>`).join(''):''); /* 10-dic (Nogal): fuera «Sin casillas especiales» y el precio repetido (ya sale en la carta) */
 }
 function portalInfo(){
  return '<b>Extremo inactivo</b><small>Esta ronda no saldrán enemigos por aquí. Se usan primero los extremos de la pieza nueva y luego los más lejanos a la base.</small>';

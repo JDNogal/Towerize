@@ -67,6 +67,8 @@ body.mfs #relic .pskip small{font-size:10px!important;max-width:46%;text-align:l
 #relic.smore::after,#relic .smore::after{text-align:right;padding-right:16px;box-sizing:border-box;align-self:stretch;width:100%}
 /* las mayúsculas de «ACTIVO» se veían más altas que la etiqueta: se bajan un poco y la etiqueta y la recarga se quedan donde estaban */
 .rbtt{position:relative;top:2.6px}
+/* 10-dic (Nogal): el título (Pasivo / Activo…) quedaba con el doble de aire arriba que el texto abajo (14 px frente a 7) */
+.rbx .rbt{margin-top:-5px}
 /* oferta de torres: insignia de unidades (Monje ×2) a la derecha del icono; en móvil, debajo del icono (al lado va el nombre) */
 #relic .tof .tic{position:relative;overflow:visible!important}
 .tubdg{position:absolute;left:calc(100% + 10px);top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:2px;background:#f4e6c4;border:1.5px solid #6a4428;border-radius:14px;padding:2px 9px 2px 3px;font:700 14px system-ui,sans-serif;color:#8a3a1a;box-shadow:0 2px 4px rgba(0,0,0,.3);white-space:nowrap;line-height:1}

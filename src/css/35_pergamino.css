@@ -53,7 +53,7 @@ body.mfs.pcpick #ui .prow:has(>.cardw:nth-child(4)) .cardw{max-width:84px!import
 /* v336 · nueva torre en el pergamino: nada se sale de su ficha y todo se lee bien */
 :root:not([data-skin="holo"]) #relic .ppap.pgf .tof{font-family:inherit!important;min-width:0!important;box-sizing:border-box!important;overflow:hidden!important}
 :root:not([data-skin="holo"]) #relic .ppap.pgf .tof .tnm{font-family:Georgia,"Times New Roman",serif}
-:root:not([data-skin="holo"]) #relic .ppap.pgf .toff{grid-template-columns:repeat(auto-fit,minmax(0,1fr))}
+:root:not([data-skin="holo"]) #relic .ppap.pgf .toff{grid-template-columns:none;grid-auto-columns:minmax(0,240px)} /* 10-dic: con auto-fit, 2 torres quedaban a la izquierda y separadas */
 :root:not([data-skin="holo"]) #relic .ppap.pgf :is(.pst,.pskip small){color:#3a2410!important;opacity:1!important;font-size:13.5px!important}
 :root:not([data-skin="holo"]) #relic .ppap.pgf .tof :is(.kw.st,.gv,.row span){font-weight:700}
 :root:not([data-skin="holo"]) #relic .ppap.pgf .tof .ccl,:root:not([data-skin="holo"]) #relic .ppap.pgf .tof .ccl .kw{color:#6a5a08!important}

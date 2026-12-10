@@ -185,7 +185,7 @@ body.dsk #comp.bkm,body.mfs #comp.bkm,body.inmenu #comp.bkm{position:fixed!impor
 #zm{position:absolute;top:8px;right:8px;display:flex;flex-direction:column;gap:4px;z-index:2}#zm button{width:30px;height:30px;padding:0;font-size:16px;line-height:1;background:color-mix(in srgb,var(--panel) 85%,transparent);color:var(--fg);border:1px solid var(--line2);border-radius:6px;cursor:pointer}
 #ui .prow{display:flex;justify-content:center;gap:8px;flex-wrap:nowrap}#ui .prow .cardw{position:relative;flex:1 1 0;min-width:0;max-width:130px}#ui .prow button.card{width:100%;margin:0}
 .pcst{display:block;font-size:11px;margin-top:1px}.pfree{color:var(--t8fd18f,#8fd18f)}#ui .rbtn{position:absolute;top:4px;right:4px;margin:0;padding:0;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;gap:1px;font-size:10px;font-weight:700;line-height:1;background:color-mix(in srgb,var(--panel) 88%,transparent);color:var(--fg);border:1px solid var(--line2)}#ui .rbtn:hover{border-color:var(--acc);color:var(--acc)}#ui .rbtn.wide{width:auto;padding:0 6px;border-radius:14px}#ui .prow button.card canvas{width:100%;height:auto;aspect-ratio:1}#ui .prot{text-align:center;margin-top:8px}
-button.card{padding:6px;text-align:center;vertical-align:top}button.card canvas{display:block;margin:0 auto 4px;border-radius:3px}
+button.card{padding:6px;text-align:center;vertical-align:top}button.card canvas{display:block;margin:0 auto 4px;border-radius:3px}#ui button.card canvas[data-i]{width:98px;height:98px}
 .go{background:var(--acc);color:var(--accfg);border-color:var(--acc);font-weight:700}
 small{opacity:.75}
 .tipc{background:var(--panel);color:var(--fg);border:1px solid var(--line2);border-radius:6px;padding:8px 10px;font-size:13px;line-height:1.5}

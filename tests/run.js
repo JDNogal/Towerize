@@ -149,6 +149,7 @@ const T=[
  ['iphone_giro.js','iPhone: al girar, el lienzo se vuelve a medir (no se ve estirado)'],
  ['ojo_piezas.js','Móvil: mazo, reliquias y ojo de arriba funcionan al tocarlos (elegir pieza y reliquias)'],
  ['ayudas_v330.js','Ayudas: alcances, oro sin gastar, avisos de la línea, ¿por qué he perdido?, Sabías que, fallos y carrera'],
+ ['libro_bocadillos.js','Libro: sin bocadillos al abrirse hasta mover el ratón; el de una habilidad sale debajo y no tapa las demás'],
  ['tutorial_elegir.js','Elegir tutorial: tocar solo elige, Empezar/Ver el repaso/Saltar funcionan y la historia sale siempre'],
  ['libro_cerrar_menu.js','Menú principal: cerrar cualquier página del libro (✕ o Esc), Novedades incluida, vuelve a la portada'],
  ['ojo_tecla.js','La tecla del ojo deja ver el mapa al elegir pieza y en las ventanas (también cambiada)'],

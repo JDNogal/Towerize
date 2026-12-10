@@ -51,6 +51,7 @@ function dealTry(){
  for(let t=0;t<40;t++){
   const PZ=PIECES.filter(o=>typeof pieceOk!=='function'||pieceOk(o.n));let pool=shuf([...PZ]).slice(0,rp('square')?4:3);
   if(resc){const rest=shuf(PZ.filter(x=>!RN.includes(x.n)));pool=shuf([...PIECES.filter(x=>RN.includes(x.n)),...rest.slice(0,pool.length-2)]);}
+  /* 10-dic (Nogal): hasta que coloques tu primera Bifurcación o Cruce, en cada oferta sale al menos una pieza que divide el camino */if(!resc&&!(S.st&&S.st.fork)&&!pool.some(o=>/bif|cruce/.test(pcCat(o)))){const F=shuf(PZ.filter(o=>/bif|cruce/.test(pcCat(o))));if(F.length)pool[Math.floor(Math.random()*pool.length)]=F[0];}
   /* v337: nunca más de dos piezas del mismo tipo (rectas, curvas, bifurcaciones o cruces) */if(t<36&&pool.length>=3){const c={};for(const o of pool){const k=pcCat(o);c[k]=(c[k]||0)+1;}if(Object.values(c).some(n=>n>2))continue;}
   S.offers=pool.map(o=>{const of={n:o.n,p:o.p,b:[]};solarize(of);decorate(of);
    if(S.round>=BUFFS_FROM&&Math.random()<.6){const cs=[];of.p.forEach((r,y)=>[...r].forEach((ch,x)=>{if(ch==='S')cs.push([x,y]);}));
