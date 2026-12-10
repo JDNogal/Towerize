@@ -17,6 +17,7 @@ const lbMob=()=>TOUCH||bkNarrow();
 function lbOpen(area,cover){
  LB.exit=0;
  const was=LB.open&&LB.cover;
+ if(typeof hvgBlock==='function')hvgBlock(LB.open&&!LB.cover?150:560); // 10-dic (Nogal): sin bocadillos mientras se abre o cambia de página, hasta mover el ratón
  LB.open=true;LB.cover=!!cover;if(area)LB.area=area;if(!LB.cover)LB.anim=was;
  closePrim();HV.key=null;HV.t=0;if(document.body.classList.contains('inmenu')){if(typeof closeQuick==='function')closeQuick();$('menu').classList.remove('setup');}
  if(lbInGame()&&!PMU.open){PMU.open=true;PMU.spd=S.speed>0?S.speed:(S.lspd||1);S.speed=0;LB.grow=true;}

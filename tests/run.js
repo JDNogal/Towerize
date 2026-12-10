@@ -149,6 +149,7 @@ const T=[
  ['iphone_giro.js','iPhone: al girar, el lienzo se vuelve a medir (no se ve estirado)'],
  ['ojo_piezas.js','Móvil: mazo, reliquias y ojo de arriba funcionan al tocarlos (elegir pieza y reliquias)'],
  ['ayudas_v330.js','Ayudas: alcances, oro sin gastar, avisos de la línea, ¿por qué he perdido?, Sabías que, fallos y carrera'],
+ ['libro_bocadillos.js','Libro: sin bocadillos al abrirse hasta mover el ratón; el de una habilidad sale debajo y no tapa las demás'],
  ['tutorial_elegir.js','Elegir tutorial (desde Ayuda): tocar solo elige, Empezar/Ver el repaso/Saltar funcionan y la historia sale siempre'],
  ['cursor_eter.js','Cursor del cristal de ÉTER: normal, pulsable y clic; la barra «Tamaño del cursor» lo cambia y se guarda; en móvil no sale'],
  ['girar_boton_central.js','Clic con el botón central del ratón gira la pieza; arrastrarlo mueve la cámara'],

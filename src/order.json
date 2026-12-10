@@ -92,6 +92,7 @@
   "update.js",
   "draw.js",
   "infopanel.js",
+  "hover_guard.js",
   "ui.js",
   "buildring.js",
   "towermenu.js",
