@@ -95,7 +95,7 @@ body.mfs #zm button[data-z="c"] svg{width:30px;height:30px}
 .mctl button.bugm svg{width:17px;height:17px;vertical-align:middle}
 @media (max-width:760px),(max-height:460px){#bugfab{top:6px;left:6px;padding:5px 7px}#bugfab span{display:none}}
 :root[data-skin="holo"] #bugfab{background:rgba(6,30,40,.85);border-color:#3fe8ff88;color:#bff6ff}
-body:has(#bugfab.on) #comp.narrow .bkmarks{left:46px}
+body:has(#bugfab.on):not(:has(#comp.narrow.open .lbbug)) #comp.narrow .bkmarks{left:46px}
 body:has(#bugfab.on) #comp:not(.narrow) .bkmarks{left:max(34px,calc(186px - (100vw - min(1080px,100vw - 40px))/2))}
 /* v335 · «Volver a tirar»: con el dado dibujado y separado de las cartas */
 button.drr{display:inline-flex!important;align-items:center;gap:6px;margin-top:16px!important}
@@ -166,3 +166,8 @@ body.dsk.inmenu:not(.mfs):has(#comp .lbcv) #bugfab{zoom:calc(var(--uiz,1)*1.2)}
 #lbmside .lbmar{margin:0;width:24px;height:24px;padding:0;border-radius:7px;border:1px solid #8a5a2a;background:#f6e6c2;color:#3a2410;font:700 16px/1 Georgia,serif;cursor:pointer;display:grid;place-items:center}#lbmside .lbmar:hover{background:#fff1cf}
 #lbmside li.gap{justify-content:center;border-bottom:0;padding:0;color:#8a5a2a}
 :root[data-skin="holo"] #lbmside .lbmar{background:rgba(63,232,255,.12);border-color:#3fe8ff99;color:#d4f4ff}
+
+/* v371 (Nogal, 10-dic): en móvil, con el libro abierto, el botón de fallos va dentro del libro, arriba a la derecha */
+body:has(#comp.narrow.open .lbbug) #bugfab{display:none!important}
+.lbbug{position:absolute;top:12px;z-index:3;width:34px;height:34px;margin:0!important;padding:0!important;border-radius:9px!important;background:var(--paper2)!important;border:1px solid var(--pline2)!important;color:var(--ink2)!important;display:grid;place-items:center;box-shadow:none!important}
+.lbbug svg{width:17px;height:17px}
