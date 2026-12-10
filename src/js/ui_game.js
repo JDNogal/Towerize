@@ -225,6 +225,8 @@ document.addEventListener('click',e=>{
  closePrim();
 },true);
 function rotate(){if(S.phase==='place'&&S.pi!=null){rotO(S.offers[S.pi]);ui();}}
+/* v371 (Nogal): clic con el botón central del ratón = girar la pieza (si se arrastra, sigue moviendo la cámara) */
+{let MB=null;cv.addEventListener('mousedown',e=>{if(e.button===1)MB={x:e.clientX,y:e.clientY};});addEventListener('mouseup',e=>{if(e.button!==1||!MB)return;const q=MB;MB=null;if(Math.hypot(e.clientX-q.x,e.clientY-q.y)<6)rotate();});}
 addEventListener('keydown',e=>{if(RL.open&&RL.hpick&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){heroNav(e.key==='ArrowLeft'?-1:1);e.preventDefault();return;}if(RL.open&&RL.hpick&&e.key==='Enter'&&!HEROES[RL.hsel].lockTxt){chooseHero(RL.hsel);return;}if(RL.open&&RL.hpick&&e.key==='Escape'&&RL.hconf){RL.hconf=null;renderHeroPick();return;}if(e.key==='Escape'&&LB.open&&LB.fromWin){lbBack();return;}if(RL.open)return;if(e.key==='Escape'&&S.aim&&S.aim!=='uplace'&&S.aim!=='dism'&&S.aim!=='sharp'){S.aim=null;S.mimFor=null;S.aimT=null;S.msg='';renderRelics();ui();return;}if(e.key==='Escape'&&LB.open&&!LB.cover){lbBack();}else if(e.key==='Escape'&&LB.open&&LB.cover&&document.body.classList.contains('inmenu')&&!e.repeat){if(!LB.exit){LB.exit=1;lbRender();}else exitGame();}else if(e.key==='Escape'&&PR.pinned)closePrim();else if(kbIs('rot',e.key.toLowerCase())&&!LB.open&&!S.aim&&keyOK(e))rotate();});
 // elegir torre para un efecto que no se puede deshacer (afilar, vale, martillo): primero se marca, después se confirma pulsando otra vez la misma torre
 function aimConfirm(c){const t=S.occ[c.x+','+c.y];const ok=t&&(S.aim==='sharp'?sharpOk(t):S.aim==='vch'?vchOk(S.vty,t):(t.lvl<3&&!TW[t.type].uniq));if(!ok)return false;

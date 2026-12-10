@@ -113,7 +113,7 @@ const TIPS=[
  ()=>'El daño <span class="kw">elemental</span> ignora tanto la armadura como la resistencia mágica.',
  ()=>'Si una oleada sale mal, puedes <b>reintentarla</b> desde la pausa mientras te queden cargas.',
  ()=>'Las <b>casillas especiales</b> mejoran la torre que construyas encima. Fíjate en ellas antes de colocar la pieza.',
- ()=>'Puedes <b>girar la pieza</b> con R antes de colocarla.',
+ ()=>'Puedes <b>girar la pieza</b> con R'+(TOUCH?'':' o con el botón central del ratón')+' antes de colocarla.',
  ()=>'Los enemigos de la ronda siguiente se ven en sus portales: pasa el ratón por encima.',
  ()=>(TOUCH?'Mantén pulsada':'Haz clic derecho en')+' una mejora (o en una torre del anillo de construir) para marcarla: se comprará sola en cuanto tengas el oro.',
  ()=>'Las habilidades del héroe pueden ir solas: actívalo en Opciones › Juego.',
