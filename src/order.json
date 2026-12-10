@@ -231,6 +231,7 @@
   "data/taller_datos.js",
   "taller_aplicar.js",
   "data/oleadas_fijas_datos.js",
-  "oleadas_fijas.js"
+  "oleadas_fijas.js",
+  "cursor_eter.js"
  ]
 }
