@@ -302,5 +302,5 @@ body.inmenu.lbsetup canvas#c{filter:none}
 
 /* v371 · ficha del héroe: en PC el mazo inicial a la derecha de las habilidades; en móvil (estrecho) todo en columna, como antes */
 .hgrid{display:grid;grid-template-columns:auto 1fr;column-gap:22px;align-items:start}.hg-hab{grid-column:1}.hg-dk{grid-column:2;grid-row:1}.hg-rel{grid-column:1/-1}
-.hg-dk .hdk2{flex-wrap:wrap}
+.hg-dk .hdk2{flex-wrap:wrap}#comp:not(.narrow) .hg-dk .hdk2>span{height:44px;box-sizing:border-box}
 #comp.narrow .hgrid{display:block}
