@@ -88,7 +88,7 @@ const azSeal=()=>{const sel=AZ.sel[ERA]||{},p=azPtsOf(sel),on=Object.entries(sel
 // clics (antes que el resto: elegir héroe pasa por el resumen)
 document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
  const stop=()=>{ev.stopPropagation();ev.preventDefault();try{sfx('page');}catch(_){}};
- if(a==='pickhero'&&LB.area==='prep'&&(LB.step||'')!=='res'&&b.dataset.id&&!(typeof S!=='undefined'&&S&&S.tut)){stop();RL.hsel=b.dataset.id;LB.step='res';lbRender();return;}
+ if(a==='pickhero'&&LB.area==='prep'&&(LB.step||'')!=='res'&&b.dataset.id&&!(typeof S!=='undefined'&&S&&(S.tut||S.first))/* v371: en la primera partida solo se elige héroe, sin resumen */){stop();RL.hsel=b.dataset.id;LB.step='res';lbRender();return;}
  if(!/^az/.test(a))return;stop();const sel=AZ.sel[ERA]=AZ.sel[ERA]||{},t=AZT.find(x=>x[0]===AZUI.sel);
  if(a==='azopen'){AZUI.from=b.dataset.v||'era';LB.step='amz';}
  else if(a==='azback'){LB.step=AZUI.from==='res'?'res':'era';}
