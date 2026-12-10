@@ -260,3 +260,6 @@ html,body{overscroll-behavior:none}
 #iosfs .ioic{font-size:34px;line-height:1}#iosfs b{font:700 18px/1.2 Georgia,"Times New Roman",serif}#iosfs .iosb>span{font-size:13.5px;line-height:1.4}#iosfs .iosn{font-size:12px;opacity:.8}
 #iosfs ol{text-align:left;margin:2px 0;padding-left:22px;font-size:14px;line-height:1.5}#iosfs ol b{font:700 14px system-ui,sans-serif}#iosfs em{font-style:normal}
 #iosfs button{margin-top:6px;min-width:150px;padding:9px 18px;font:700 15px system-ui,sans-serif;border-radius:10px;border:1px solid #5a3a20;background:linear-gradient(180deg,#8a5a30,#5a3a20);color:#f4e6c4}
+
+/* v371 (Nogal): en móvil, con las dos páginas abiertas, junto al lomo igual que en PC (sin esquinas redondeadas) */
+#comp.narrow .bkp.l:not(.one){border-radius:14px 0 0 14px}#comp.narrow .bkp.r:not(.one){border-radius:0 14px 14px 0}

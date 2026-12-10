@@ -299,3 +299,8 @@ body.inmenu.lbsetup canvas#c{filter:none}
 /* v371 · elegir héroe: título y línea arriba de la página izquierda (Nogal: en todas las partidas, con aire alrededor) */
 .lbhero{padding-top:28px}.lbhtt{margin:0 0 32px;white-space:nowrap}.lbhtt h3{margin:0;font-size:clamp(15px,2vw,26px)}.lbhtt .bksub{font-size:clamp(11px,1.15vw,15px)}.lbhtt .bksub{margin-top:4px}
 @media (max-height:600px),(orientation:landscape) and (pointer:coarse) and (max-height:820px){.lbhero{padding-top:4px}.lbhtt{margin-bottom:12px}.lbhtt h3{font-size:16px}.lbhtt .bksub{font-size:12px}}
+
+/* v371 · ficha del héroe: en PC el mazo inicial a la derecha de las habilidades; en móvil (estrecho) todo en columna, como antes */
+.hgrid{display:grid;grid-template-columns:auto 1fr;column-gap:22px;align-items:start}.hg-hab{grid-column:1}.hg-dk{grid-column:2;grid-row:1}.hg-rel{grid-column:1/-1}
+.hg-dk .hdk2{flex-wrap:wrap}
+#comp.narrow .hgrid{display:block}
