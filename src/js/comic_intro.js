@@ -13,4 +13,4 @@ function comicNext(){const el=$('comic');if(!el||!CMC.on)return;const now=perfor
 document.addEventListener('click',e=>{if(!CMC.on)return;if(!e.target.closest||!e.target.closest('#comic'))return;e.stopPropagation();e.preventDefault();comicNext();},true);
 addEventListener('keydown',e=>{if(!CMC.on)return;if([' ','Enter','Escape','ArrowRight'].includes(e.key)||e.code==='Space'){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)comicNext();}},true);
 // la primera línea de la intro pasa a ser el texto del cómic
-{const _pd=playDialog;playDialog=function(lines,done){if(lines===STORY.intro&&!CMC.on&&!CMC.seen){CMC.seen=1;const rest=lines.slice(1),self=this;comicShow(()=>_pd.call(self,rest,done));return;}return _pd.apply(this,arguments);};}
+{const _pd=playDialog;playDialog=function(lines,done){if(lines&&lines[0]===STORY.intro[0]&&!CMC.on&&!CMC.seen){CMC.seen=1;const rest=lines.slice(1),self=this;comicShow(()=>_pd.call(self,rest,done));return;}return _pd.apply(this,arguments);};}

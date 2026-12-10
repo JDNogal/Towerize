@@ -1,5 +1,6 @@
 // v332 · Elegir tutorial: tocar un tutorial solo lo elige (aunque cambies de uno a otro); «Empezar el tutorial» / «Ver el repaso»
-// lo empiezan (antes el botón no hacía nada); «Saltar tutorial» funciona; y la historia sale en los tres casos (con el rápido, al acabarlo)
+// lo empiezan (antes el botón no hacía nada); «Saltar tutorial» funciona; y la historia sale en los tres casos (con el rápido, al acabarlo).
+// v371: esta página sale ya solo desde Ayuda o si quedó un tutorial completo a medias; la primera vez se elige en plena historia (tutorial_historia_v371).
 const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const errs=[],fails=[];
 for(const mode of ['tutfull','tutquick','quickskip','skip']){const p=await b.newPage({viewport:{width:1280,height:720}});p.on('pageerror',x=>errs.push(mode+': '+x.message));
  await p.addInitScript(()=>{try{if(!sessionStorage.getItem('x')){localStorage.clear();sessionStorage.setItem('x',1);}}catch(e){}});

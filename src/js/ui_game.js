@@ -369,7 +369,7 @@ function act(e){
  else if(a==='evok')closeEvent();
  else if(a==='gup')guildUp(S.list.find(o=>o.id===+b.dataset.id));
  else if(a==='pexit'){if(!LB.exit){LB.exit=1;lbRender();return;}exitGame();}
- else if(a==='newgame'){if(SAV.meta&&!LB.ask){LB.ask=1;lbRender();return;}LB.ask=0;const go=()=>{if(!tutChosen())renderTutPick();else renderEra();};go();}
+ else if(a==='newgame'){if(SAV.meta&&!LB.ask){LB.ask=1;lbRender();return;}LB.ask=0;/* v371: la primera vez no se pregunta: el tutorial se elige en plena historia */const go=()=>{if(!tutChosen()&&STO.intro)renderTutPick();else renderEra();};go();}
  else if(a==='erago')renderSetup();
  else if(a==='erasel')eraPick(b.dataset.v);
  else if(a==='era2hok'){hintSeen('era2mk');lbRender();}
@@ -383,16 +383,16 @@ function act(e){
  else if(a==='apin'){const id=b.dataset.id;if(PINS.includes(id))PINS=PINS.filter(x=>x!==id);else if(PINS.length>=3){toast('📌 Ya tienes 3 logros fijados: quita uno para fijar este.');return;}else PINS.push(id);savePins();if(LB.open&&!LB.cover){const sc=$('comp').scrollTop;lbRender();$('comp').scrollTop=sc;}else if(RL.open&&RL.hpick&&typeof renderHeroPick==='function')renderHeroPick();apanTick(1);}
  else if((a==='tutfull'||a==='tutquick')&&LB.open&&LB.step==='learn'){if(LB.tsel!==a){LB.tsel=a;lbRender();}}/* v332: tocar un tutorial solo lo elige; se empieza con «Empezar el tutorial» / «Ver el repaso» *//* v307: primer toque elige; el segundo (o «Empezar») confirma */
  else if(a==='tutgo'){const t=LB.tsel;LB.tsel=null;if(t){const q=document.createElement('button');q.dataset.a=t;q.style.display='none';LB.step=null;act({target:q,stopPropagation(){},preventDefault(){}});}}
- else if(a==='tutfull'){LB.tsel=null;try{localStorage.setItem('rt-tutchoice','full');}catch(e){}closeQuick();startTut();}
- else if(a==='tutquick'){const first=!tutChosen();try{localStorage.setItem('rt-tutchoice','quick');}catch(e){}openQuick(first?'setup':'help');}
+ else if(a==='tutfull'){LB.tsel=null;LB.tst=0;try{localStorage.setItem('rt-tutchoice','full');}catch(e){}closeQuick();startTut();}
+ else if(a==='tutquick'){const first=!tutChosen(),st=LB.tst;try{localStorage.setItem('rt-tutchoice','quick');}catch(e){}if(st){LB.tst=0;LB.step=null;lbClose(true);/* en plena partida: el repaso sale sobre el mapa */document.body.classList.add('qsgame');$('menu').classList.add('setup');}openQuick(st?'story':first?'setup':'help');}
  else if(a==='qprev'){if(QS.i>0){QS.i--;renderQuick();}}
  else if(a==='qnext'){if(QS.i<QSL.length-1){QS.i++;renderQuick();}}
- else if(a==='qend'||a==='qskip'){if(QS.on)quickSeen();if(a==='qend'){try{localStorage.setItem('rt-qdone','1');}catch(e){}}closeQuick();const af=QS.after,go=()=>{if(af==='setup')renderEra();else renderHelp();};/* v363: al acabarlo, antes la guía «Juega a tu manera» */if(a==='qend')guiaThen(go);else go();}
+ else if(a==='qend'||a==='qskip'){if(QS.on)quickSeen();if(a==='qend'){try{localStorage.setItem('rt-qdone','1');}catch(e){}}closeQuick();const af=QS.after,go=()=>{if(af==='story')tutStoryGo();else if(af==='setup')renderEra();else renderHelp();};/* v363: al acabarlo, antes la guía «Juega a tu manera» */if(a==='qend')guiaThen(go);else go();}
  else if(a==='hreset'){HSEEN={};try{localStorage.removeItem('rt-hints');}catch(e){}LB.note='Pistas restablecidas ✓';lbRender();}
  else if(a==='begin')startGame();
  else if(a==='herobk'){/* v335: desde elegir héroe se vuelve a la pantalla anterior (duración), no al menú */RL.hpick=false;showMenu();renderSetup();}
  else if(a==='tutskip'){try{localStorage.setItem('rt-tutchoice','skip');}catch(e){}OPT.hints=false;saveOpt();renderSkip();}
- else if(a==='skipok')renderEra();
+ else if(a==='skipok'){if(LB.tst)tutStoryGo();else renderEra();}
  else if(a==='htog'){OPT.hints=!OPT.hints;saveOpt();lbRender();}
  else if(a==='mback'){closeQuick();$('menu').classList.remove('setup');if(document.body.classList.contains('inmenu'))lbOpen(null,true);}
  else if(a==='rnd')setRounds(MR+ +b.dataset.v);

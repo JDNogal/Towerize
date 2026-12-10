@@ -15,6 +15,9 @@
 }
 #menu{position:absolute;inset:0;display:none;z-index:18;box-sizing:border-box;padding:16px;background:radial-gradient(circle at 50% 30%,var(--bgg),var(--bg) 75%);color:var(--fg);border-radius:6px;flex-direction:column;align-items:center;justify-content:center;justify-content:safe center;text-align:center;overflow-y:auto}
 body.inmenu #menu{display:flex}
+/* v371: tutorial rápido elegido en plena historia de la primera partida: sale sobre el mapa */
+body.qsgame #stats,body.qsgame #pkbar,body.qsgame #pinbar,body.qsgame #mombars{visibility:hidden}
+body.qsgame #menu{display:flex;z-index:500;position:fixed!important;inset:0!important;border-radius:0!important}
 body.inmenu #stats,body.inmenu #relics,body.inmenu #ctl,body.inmenu #opt,body.inmenu #panel,body.inmenu #zm,body.inmenu #side,body.inmenu h1{display:none!important}
 #menu h2{font:700 clamp(24px,6vw,44px)/1.1 Georgia,"Times New Roman",serif;margin:0 0 6px}
 #menu .sub{opacity:.7;margin:0 0 22px}
