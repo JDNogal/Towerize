@@ -386,10 +386,10 @@ function act(e){
  else if((a==='tutfull'||a==='tutquick')&&LB.open&&LB.step==='learn'){if(LB.tsel!==a){LB.tsel=a;lbRender();}}/* v332: tocar un tutorial solo lo elige; se empieza con «Empezar el tutorial» / «Ver el repaso» *//* v307: primer toque elige; el segundo (o «Empezar») confirma */
  else if(a==='tutgo'){const t=LB.tsel;LB.tsel=null;if(t){const q=document.createElement('button');q.dataset.a=t;q.style.display='none';LB.step=null;act({target:q,stopPropagation(){},preventDefault(){}});}}
  else if(a==='tutfull'){LB.tsel=null;if(!LB.tst)LB.tutHero=null;LB.tst=0;try{localStorage.setItem('rt-tutchoice','full');}catch(e){}closeQuick();startTut();}
- else if(a==='tutquick'){const first=!tutChosen(),st=LB.tst;try{localStorage.setItem('rt-tutchoice','quick');}catch(e){}if(st){LB.tst=0;LB.step=null;lbClose(true);/* en plena partida: el repaso sale sobre el mapa */document.body.classList.add('qsgame');const m=$('menu');QS.home={p:m.parentNode,n:m.nextSibling};document.body.appendChild(m);/* fuera del mapa, para quedar encima de todo */m.classList.add('setup');}openQuick(st?'story':first?'setup':'help');}
- else if(a==='qprev'){if(QS.i>0){QS.i--;renderQuick();}}
- else if(a==='qnext'){if(QS.i<QSL.length-1){QS.i++;renderQuick();}}
- else if(a==='qend'||a==='qskip'){if(QS.on)quickSeen();if(a==='qend'){try{localStorage.setItem('rt-qdone','1');}catch(e){}}closeQuick();const af=QS.after,go=()=>{if(af==='story')tutStoryGo();else if(af==='setup')renderEra();else renderHelp();};/* v363: al acabarlo, antes la guía «Juega a tu manera» */if(a==='qend')guiaThen(go);else go();}
+ else if(a==='tutquick'){const first=!tutChosen(),st=LB.tst;try{localStorage.setItem('rt-tutchoice','quick');}catch(e){}/* v371: el repaso va en el libro, también en plena partida */openQuick(st?'story':first?'setup':'help');}
+ else if(a==='qprev'){if(QS.i>0){QS.i=Math.max(0,QS.i-qsPer());lbRender();}}
+ else if(a==='qnext'){if(QS.i+qsPer()<QSL.length){QS.i+=qsPer();lbRender();}}
+ else if(a==='qend'||a==='qskip'){if(QS.on)quickSeen();if(a==='qend'){try{localStorage.setItem('rt-qdone','1');}catch(e){}}closeQuick();LB.step=null;const af=QS.after,go=()=>{if(af==='story')tutStoryGo();else if(af==='setup')renderEra();else renderHelp();};/* v363: al acabarlo, antes la guía «Juega a tu manera» */if(a==='qend')guiaThen(go);else go();}
  else if(a==='hreset'){HSEEN={};try{localStorage.removeItem('rt-hints');}catch(e){}LB.note='Pistas restablecidas ✓';lbRender();}
  else if(a==='begin')startGame();
  else if(a==='herobk'){/* v335: desde elegir héroe se vuelve a la pantalla anterior (duración), no al menú */RL.hpick=false;showMenu();renderSetup();}

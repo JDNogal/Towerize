@@ -9,7 +9,7 @@
  return _oh.apply(this,arguments);};}
 {const _ch=chooseHero;chooseHero=function(id){const r=_ch.apply(this,arguments);try{if(S&&S.first&&!S.tut&&!tutChosen()){LB.tutHero=id;setTimeout(()=>{LB.tst=1;LB.tsel=null;renderTutPick();},LB.slowOut?1200:600);}}catch(e){}return r;};}
 // tras elegir el tutorial rápido o saltarlo: se cierra el libro y empieza la partida (con el héroe ya elegido)
-function tutStoryGo(){if(document.body.classList.contains('qsgame')){document.body.classList.remove('qsgame');const m=$('menu');m.classList.remove('setup');if(QS.home&&QS.home.p){QS.home.p.insertBefore(m,QS.home.n);QS.home=null;}}LB.tst=0;LB.step=null;LB.tutHero=null;lbClose(true);}
+function tutStoryGo(){LB.tst=0;LB.step=null;LB.tutHero=null;lbClose(true);}
 // al acabar la partida en la que se desbloquean, Radagast e Yrsa se presentan
 {const _eg=endGame;endGame=function(){const r=_eg.apply(this,arguments);try{const q=[];if(STO.qrad){q.push(STORY.rad);STO.qrad=0;}if(STO.qyrsa){q.push(STORY.yrsa);STO.qyrsa=0;}if(q.length){saveSto();setTimeout(()=>{for(const L of q)dlgQueue(L);},700);}}catch(e){}return r;};}
 // ---- ofertas en la era 2: en las 3 primeras partidas de la era, 2 torres futuristas y 1 de la Fantástica; después, al menos 1 futurista ----

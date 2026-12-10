@@ -38,8 +38,8 @@ for(const dev of ['pc','movil'])for(const mode of ['tutfull','tutquick','tutskip
  else{await p.click(`#comp [data-a="${mode}"]`);await p.waitForTimeout(300);await p.click('#comp [data-a="tutgo"]');}
  await p.waitForTimeout(1600);s=await st();
  if(mode==='tutquick'){if(!s.qs)fails.push(dev+': rápido no abre el repaso');else{await shot(p,'v371_rapido_'+dev);
-  if(!(await p.evaluate(()=>{const r=document.querySelector('#qsc');if(!r)return false;const b=r.getBoundingClientRect();return b.width>50&&b.height>30&&getComputedStyle(document.getElementById('menu')).display!=='none';})))fails.push(dev+': el repaso rápido no se ve en partida');
-  for(let i=0;i<14&&(await st()).qs;i++){await p.evaluate(()=>{const b=[...document.querySelectorAll('#msetup button')].find(x=>/Continuar|jugar/i.test(x.textContent));if(b)b.click();});await p.waitForTimeout(250);}
+  if(!(await p.evaluate(()=>{const r=document.querySelector('#comp video.qtclip');if(!r||!LB.open||LB.step!=='quick')return false;const b=r.getBoundingClientRect();return b.width>50&&b.height>30&&r.readyState>=2&&!r.paused;})))fails.push(dev+': el repaso rápido no se ve en el libro o su escena no se reproduce');
+  for(let i=0;i<14&&(await st()).qs;i++){await p.evaluate(()=>{const b=[...document.querySelectorAll('#comp button')].find(x=>/Continuar|jugar/i.test(x.textContent));if(b)b.click();});await p.waitForTimeout(250);}
   await p.waitForTimeout(900);if(!(await p.evaluate(()=>!!(LB.open&&LB.msg&&LB.msg.key==='guia'))))fails.push(dev+': rápido: al acabarlo no sale la guía de opciones');
   await p.evaluate(()=>{const c=document.querySelector('#comp [data-a="guiacont"]');if(c)c.click();});await p.waitForTimeout(1500);}}
  const g=await p.evaluate(()=>({tut:!!(S&&S.tut),hero:S&&S.hero?S.hero.id:null,lb:!!LB.open,step:LB.step,dlg:!!DLG.on,qs:!!QS.on,qsg:document.body.classList.contains('qsgame')}));

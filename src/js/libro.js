@@ -116,6 +116,7 @@ function helpParts(){
 const LBSTEPS=[['era','Era','🌍'],['rounds','Duración','⏳']];
 function prepParts(){const st=LB.step||'era',nm=STO.name||'Piloto';
  const toMenu=`<button class="lbbk" data-a="lbcover">‹ Menú</button>`;
+ if(st==='quick')return quickParts();
  if(st==='learn')return {marks:null,key:'learn',
   left:`<h3>¿Cómo quieres aprender?</h3><div class="bksub">Antes de tu primera partida</div><p>Elige cómo prefieres conocer el juego. Podrás repetir cualquiera de los dos desde Ayuda.</p><div class="lbtut"><button class="lbbig${LB.tsel==='tutfull'?' on':''}" data-a="tutfull"><b>🎓 Tutorial completo</b><small>Unas 10 rondas guiadas: aprende jugando, paso a paso. Al completarlo desbloqueas a Radagast.</small></button><button class="lbbig${LB.tsel==='tutquick'?' on':''}" data-a="tutquick"><b>⚡ Tutorial rápido</b><small>Un repaso de unos 2 minutos con imágenes animadas. Las pistas te explican el resto sobre la marcha.</small></button></div>`,
   right:`<div class="lbdet"><span class="lbdic">🎓</span><h4>Aprender jugando</h4><p>Towerize se aprende mejor jugando. Si ya conoces el género puedes saltar el tutorial: las pistas quedarán desactivadas y podrás activarlas cuando quieras desde Ayuda.</p></div>`,

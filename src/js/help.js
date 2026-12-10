@@ -22,44 +22,38 @@ function credHTML(){return '<div class="crd">'+
  '</div>';}
 function renderCredits(){lbOpen('cr');}
 function renderHelp(){lbOpen('hp');}
-const QS={i:0,on:false,raf:0,t0:0,after:null};
+// v371 (Nogal, 10-dic) · Tutorial rápido dentro del libro (maqueta «tutorial_rapido_7escenas», aprobada).
+// PC: una diapositiva por página (dos por pliego) y, al final, «¡Listo!». Móvil apaisado: la escena a la izquierda y el texto a la derecha.
+// Las escenas son vídeos del juego (QCLIP, data/tutorial_rapido_clips.js): para cambiarlas, tools/tutorial_rapido/importar.js.
+const QS={i:0,on:false,after:null,mx:0,url:{}};
 const QSL=[
- {t:'Objetivo',d:'Defiende el <b>núcleo</b>. Los enemigos salen por los extremos del camino y van hacia él; si llegan, pierdes vida. Si la vida llega a 0, pierdes la partida.'},
- {t:'Piezas',h:['portal','fork'],d:'Cada ronda colocas una pieza que alarga el camino; puedes <b>girarla</b> antes de colocarla. Por los extremos libres del camino salen los enemigos: son los <b>portales</b> por donde salen los enemigos.'},
- {t:'Torres',h:['build'],d:'Construye torres junto al camino: disparan solas a los enemigos a su alcance. Con oro puedes <b>mejorarlas</b>; a Nv 4 eliges una especialización.'},
- {t:'Casillas especiales',h:['tile'],d:'Algunas piezas traen casillas de colores. La torre que pongas encima gana su bonus: más daño, más alcance, más velocidad…'},
- {t:'Héroe',h:['hero'],d:'Tu héroe lucha en el camino y bloquea enemigos. Puedes moverlo en cualquier momento, también durante la oleada, pulsando su retrato.'},
- {t:'Cofres y eventos',h:['chest','evtile'],d:'Si tu camino llega a un <b>cofre</b>, eliges una reliquia. Si llega a una casilla de <b>evento</b>, ocurrirá algo y tendrás que decidir.'},
- {t:'Daño y defensas',h:['armor','mres'],d:'El daño <b>físico</b> lo reduce la <b>armadura</b>; el <b>mágico</b>, la <b>resistencia mágica</b>. Combina tipos de daño según los enemigos que vengan.'}];
-function openQuick(after){QS.i=0;QS.mx=0;QS.on=true;QS.after=after||null;QS.t0=performance.now();renderQuick();cancelAnimationFrame(QS.raf);const lp=t=>{if(!QS.on)return;drawQuick(t);QS.raf=requestAnimationFrame(lp);};QS.raf=requestAnimationFrame(lp);}
-function renderQuick(){const s=QSL[QS.i];QS.mx=Math.max(QS.mx||0,QS.i);$('msetup').innerHTML=`<div class="qsw"><small>Tutorial rápido · ${QS.i+1}/${QSL.length}</small><h3>${s.t}</h3><canvas id="qsc" width="420" height="220"></canvas><p class="qsd">${s.d}</p>`+
- `<div class="qsn"><button data-a="qprev"${QS.i?'':' disabled'}>‹ Anterior</button><span class="hdots">${QSL.map((_,i)=>`<span class="qdot${i===QS.i?' on':''}"></span>`).join('')}</span>${QS.i<QSL.length-1?'<button data-a="qnext">Continuar</button>':'<button class="go" data-a="qend">¡A jugar!</button>'}</div><button data-a="qskip" class="qsk">Saltar</button></div>`;$('menu').classList.add('setup');QS.t0=performance.now();}
+ {t:'Objetivo',c:'objetivo',d:'Defiende el <b>núcleo</b>. Los <b>enemigos</b> salen por los <b>extremos del camino</b> y van hacia él; si llegan, <b>pierdes vida</b>. Si la vida llega a 0, <b>pierdes la partida</b>.'},
+ {t:'Torres',c:'torres',h:['build'],d:'Construye <b>torres</b> junto al camino: <b>disparan solas</b> a los enemigos a su alcance. Con oro puedes <b>mejorarlas</b>; a <b>Nv 4</b> eliges una <b>especialización</b>.'},
+ {t:'Héroe',c:'heroe',h:['hero'],d:'Tu <b>héroe</b> lucha en el camino y <b>bloquea enemigos</b>. Puedes <b>moverlo</b> en cualquier momento, también durante la oleada, <b>pulsando su retrato</b>.'},
+ {t:'Piezas',c:'piezas',h:['portal','fork'],d:'Cada ronda colocas una <b>pieza</b> que <b>alarga el camino</b>; puedes <b>girarla</b> antes de colocarla. Por los <b>extremos libres</b> del camino salen los enemigos: son los <b>portales</b>.'},
+ {t:'Casillas especiales',c:'casillas',h:['tile'],d:'Algunas piezas traen <b>casillas de colores</b>. La torre que pongas encima <b>gana su bonus</b>: más daño, más alcance, más velocidad…'},
+ {t:'Cofres y eventos',c:'cofres',h:['chest','evtile'],d:'Si tu camino llega a un <b>cofre</b>, eliges una <b>reliquia</b>. Si llega a una casilla de <b>evento</b>, ocurrirá algo y <b>tendrás que decidir</b>.'},
+ {t:'Daño y defensas',c:'dano',h:['armor','mres'],d:'El daño <b>físico</b> lo reduce la <b>armadura</b>; el <b>mágico</b>, la <b>resistencia mágica</b>. <b>Combina tipos de daño</b> según los enemigos que vengan.'}];
+// diapositivas por pliego: dos en PC, una en móvil (la escena en una página y el texto en la otra)
+function qsPer(){return bkNarrow()?1:2;}
+function openQuick(after){QS.i=0;QS.mx=0;QS.after=after||null;LB.step='quick';lbOpen('prep');QS.on=true;/* después: lbOpen cierra el repaso anterior */}
+// el vídeo se pasa a un enlace blob una sola vez (no repetir el base64 en la página en cada pliego)
+function qsClip(c){if(QS.url[c])return QS.url[c];const b=typeof QCLIP!=='undefined'&&QCLIP[c];if(!b)return '';const s=atob(b),u=new Uint8Array(s.length);for(let k=0;k<s.length;k++)u[k]=s.charCodeAt(k);return QS.url[c]=URL.createObjectURL(new Blob([u],{type:'video/mp4'}));}
+function quickParts(){const N=QSL.length,per=qsPer();QS.i=Math.max(0,Math.min(N-1,QS.i));if(per===2)QS.i-=QS.i%2;
+ const i=QS.i,last=Math.min(N-1,i+per-1),end=i+per>=N;QS.mx=Math.max(QS.mx||0,last);
+ const head=k=>`<div class="qth">Tutorial rápido · ${k+1}/${N}</div><h3 class="qtt">${QSL[k].t}</h3>`;
+ const clip=k=>{const u=qsClip(QSL[k].c);return u?`<video class="qtclip" src="${u}" autoplay muted loop playsinline disablepictureinpicture></video>`:'<div class="qtclip"></div>';};
+ const txt=k=>`<p class="qtp">${QSL[k].d}</p>`,full=k=>head(k)+clip(k)+txt(k);
+ const dots=`<span class="qtdots">${QSL.map((_,k)=>`<i${k<=last?' class="on"':''}></i>`).join('')}</span>`;
+ const P={marks:null,hero:1,key:'quick'+i+'|'+per,
+  footL:i?'<button class="lbbk" data-a="qprev">‹ Anterior</button>':'<button class="lbbk" data-a="qskip">Saltar</button>',
+  footR:`<div class="qtnav">${dots}<button class="gbtn" data-a="${end?'qend':'qnext'}">${end?'¡A jugar!':'Continuar ›'}</button></div>`};
+ if(per===1){P.left=`<div class="qtimg">${clip(i)}</div>`;P.right=head(i)+txt(i);}
+ else{P.left=full(i);P.right=i+1<N?full(i+1):'<div class="qtend"><h3>¡Listo!</h3><div class="bksub">El resto lo irás viendo con las pistas durante la partida.</div></div>';}
+ return P;}
 // las pistas que ya explican las diapositivas vistas no se repiten en la partida
 function quickSeen(){for(let i=0;i<=(QS.mx||0)&&i<QSL.length;i++)for(const id of QSL[i].h||[])HSEEN[id]=1;try{localStorage.setItem('rt-hints',JSON.stringify(HSEEN));}catch(e){}}
-function closeQuick(){QS.on=false;cancelAnimationFrame(QS.raf);}
-// mini-escenas dibujadas a mano (simples, en bucle)
-function drawQuick(now){const cv=document.getElementById('qsc');if(!cv)return;const c=cv.getContext('2d'),W=420,H=220,t=((now-QS.t0)/1000);c.clearRect(0,0,W,H);c.fillStyle='#2e3441';c.fillRect(0,0,W,H);
- const path=(pts,w)=>{c.strokeStyle='#a8854a';c.lineWidth=w||28;c.lineCap='square';c.lineJoin='miter';c.beginPath();pts.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.stroke();};
- const dot=(x,y,r,col)=>{c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,7);c.fill();};
- const core=(x,y)=>{c.fillStyle='#3dd6c4';c.fillRect(x-16,y-16,32,32);};
- const txt=(s,x,y,col,sz)=>{c.font='bold '+(sz||14)+'px sans-serif,"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji"';c.textAlign='center';c.textBaseline='middle';c.lineWidth=3;c.strokeStyle='#14161c';c.strokeText(s,x,y);c.fillStyle=col||'#fff';c.fillText(s,x,y);};
- const tower=(x,y,ic,col)=>{dot(x,y,17,col||'#e8b04a');c.font='18px sans-serif,"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji"';c.textAlign='center';c.textBaseline='middle';c.fillText(ic,x,y+1);};
- const lerp=(a,b,k)=>a+(b-a)*k,i=QS.i;
- if(i===0){path([[20,110],[400,110]]);core(390,110);for(let k=0;k<4;k++){const p=((t*.25+k*.25)%1);dot(lerp(20,380,p),110,8,'#e05a5a');if(p>.97)txt('−1 ❤️',380,70,'#ff6b5e',16);}txt('❤️ 20',60,30,'#ff8a8a',16);}
- if(i===1){const s=14,B=P*s,ox=W/2-B,oy=(H-B)/2+6;
-  const blk=(p,x,y,tint)=>{for(let r=0;r<P;r++)for(let q=0;q<P;q++){const ch=p[r][q],cv0=cellOf(ch);c.fillStyle=cv0===2?'#a8854a':'#2c3a2f';c.fillRect(x+q*s,y+r*s,s,s);if(cv0===3)drawObs(c,ch,x+q*s,y+r*s,s);else if(cv0===1)drawSolar(c,x+q*s,y+r*s,s);if(ch==='C'){c.fillStyle='#3dd6c4';c.fillRect(x+q*s-s*.3,y+r*s-s*.3,s*1.6,s*1.6);}}c.strokeStyle='rgba(0,0,0,.35)';c.lineWidth=1;c.strokeRect(x+.5,y+.5,B-1,B-1);if(tint){c.fillStyle=tint;c.fillRect(x,y,B,B);c.strokeStyle=tint.replace(/[\d.]+\)$/,'1)');c.lineWidth=2;c.strokeRect(x+1,y+1,B-2,B-2);}};
-  // la Esquina real: busca la rotación que conecta con la salida del núcleo (entrada por la izquierda, fila 3) y empieza dos giros antes
-  const E0=PIECES.find(p=>p.n==='Esquina').p,rs=[E0,rot(E0),rot(rot(E0)),rot(rot(rot(E0)))],ok=rs.findIndex(p=>p[3][0]==='.'),st=(ok+2)%4;
-  const T0=t%6.4,k=T0<1.4?0:T0<2.8?1:2,pc=rs[(st+k)%4],placed=T0>=4.2,lift=placed?0:T0>=3.4?(1-(T0-3.4)/.8)*14:14;
-  blk(BASE,ox,oy,null);blk(pc,ox+B,oy-lift,placed?null:k<2?'rgba(224,72,72,.38)':'rgba(80,200,110,.38)');
-  txt(placed?'Colocada':k<2?(T0%1.4<.7&&k>0?'↻ Girar':'No encaja'):'¡Encaja!',ox+B+B/2,oy-24,placed?'#ffd75a':k<2?'#ff7a6e':'#7fe08f',14);
-  if(placed){const p=Math.min(1,(T0-4.2)/2),ex=pc.findIndex((row,r)=>r===P-1&&row.includes('.'))>=0?'S':'N',cx=ox+B+3.5*s,cy=oy+3.5*s,sy=ex==='S'?oy+B:oy,L1=Math.abs(cy-sy),L2=cx-(ox+3.5*s),d=p*(L1+L2);dot(d<L1?cx:cx-(d-L1),d<L1?sy+(cy-sy)*d/L1:cy,6,'#e05a5a');}}
- if(i===2){path([[20,150],[400,150]]);tower(200,80,'🏹');for(let k=0;k<3;k++){const p=((t*.2+k*.33)%1),ex=lerp(20,400,p);dot(ex,150,8,'#e05a5a');if(Math.abs(ex-200)<120&&((t*3+k)%1)<.5){c.strokeStyle='#ffd75a';c.lineWidth=2;c.beginPath();c.moveTo(200,80);c.lineTo(ex,150);c.stroke();}}c.strokeStyle='rgba(110,190,255,.6)';c.lineWidth=1.5;c.beginPath();c.arc(200,80,120,0,7);c.stroke();txt('Nv '+(1+Math.floor(t/2)%3),200,45,'#ffd75a');}
- if(i===3){path([[20,160],[400,160]]);c.fillStyle='#e0605a';c.fillRect(105,75,50,50);tower(130,100,'🏹');tower(290,100,'🏹');for(let k=0;k<3;k++){const p=((t*.2+k*.33)%1);dot(lerp(20,400,p),160,8,'#e05a5a');}if((t*1.2)%1<.25)txt('15',150,135,'#ff7a6e',18);if((t*2.4)%1<.3)txt('10',310,135,'#fff',13);txt('Potencia',130,55,'#e0605a',13);txt('Normal',290,55,'#c9ced8',13);}
- if(i===4){path([[20,110],[400,110]]);core(390,110);const hx=230;dot(hx,110,16,'#b8c4dd');txt('⚔️',hx,111,'#fff',14);c.font='20px sans-serif,"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji"';c.fillText('🚩',hx,80);const p=Math.min(1,(t%3)/1.6);dot(lerp(20,hx-22,p),110,8,'#e05a5a');dot(lerp(20,hx-40,Math.max(0,p-.15)),110,8,'#e05a5a');if(p>=1)txt('¡Bloqueado!',hx,150,'#ffd75a',13);}
- if(i===5){const p=Math.min(1,(t%4)/2);path([[20,110],[lerp(60,300,p),110]]);c.font='34px sans-serif,"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji"';c.textAlign='center';c.textBaseline='middle';c.fillText(p>=1?'🎁':'📦',330,110);if(p>=1){const q=Math.min(1,((t%4)-2)/.6);['🔭','📯','❄️'].forEach((ic,k)=>{c.globalAlpha=q;c.font='24px sans-serif,"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji"';c.fillText(ic,330+(k-1)*45*q,60-20*q);c.globalAlpha=1;});}txt('?',120,40,'#c9a0ff',26);}
- if(i===6){path([[20,140],[400,140]]);const p=((t*.12)%1),ex=lerp(20,400,p);dot(ex,140,13,'#a04a7a');c.strokeStyle='#cfd5e0';c.lineWidth=3;c.beginPath();c.arc(ex,140,16,0,7);c.stroke();tower(120,70,'🏹');tower(300,70,'⚡','#c27aff');if((t*2)%1<.3)txt('4',ex-14,112,'#fff',12);if((t*1)%1<.35)txt('12',ex+14,108,'#c9a0ff',16);txt('Físico: la armadura lo reduce',120,30,'#d8d8d8',12);txt('Mágico: la ignora',300,30,'#c9a0ff',12);}
-}
+function closeQuick(){QS.on=false;}
 function startGame(n){SEEOK=true;saveClear();
  TUTON=false;
  if(n)MR=n;ROUNDS=MR;CHESTS=chestsFor(ROUNDS);setSize(mapFor(ROUNDS));$('menu').classList.remove('setup');

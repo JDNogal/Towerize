@@ -9,7 +9,7 @@ async function pg(opt,seen){const c=await b.newContext(opt||{viewport:{width:128
 const st=p=>p.evaluate(()=>({open:LB.open,area:LB.area,key:LB.msg&&LB.msg.key,seen:!!localStorage.getItem('rt-guia'),inmenu:document.body.classList.contains('inmenu'),step:LB.step}));
 // 1) Tutorial rápido: la última diapositiva ya no es «Personaliza tu juego»; al acabarlo sale la guía y «Continuar» sigue a donde tocaba
 {const p=await pg();
- const q=await p.evaluate(()=>{openQuick('setup');QS.i=QSL.length-1;renderQuick();return {n:QSL.length,last:QSL[QSL.length-1].t};});
+ const q=await p.evaluate(()=>{openQuick('setup');QS.i=QSL.length-1;lbRender();return {n:QSL.length,last:QSL[QSL.length-1].t};});
  ck(!/Personaliza/.test(q.last),'el Tutorial rápido ya no acaba en «Personaliza tu juego»');
  await p.click('[data-a="qend"]');await p.waitForTimeout(600);let s=await st(p);
  ck(s.open&&s.area==='msg'&&s.key==='guia','al acabar el Tutorial rápido sale la guía ('+JSON.stringify(s)+')');ck(s.seen,'la guía queda vista (rt-guia)');
@@ -24,7 +24,7 @@ const st=p=>p.evaluate(()=>({open:LB.open,area:LB.area,key:LB.msg&&LB.msg.key,se
  await p.click('#comp [data-a="guiacont"]');await p.waitForTimeout(500);s=await st(p);
  ck(s.open&&s.area==='prep'&&s.step==='era','«Continuar» lleva a elegir era, como antes ('+JSON.stringify(s)+')');
  // ya vista: no vuelve a salir
- await p.evaluate(()=>{showMenu();openQuick('setup');QS.i=QSL.length-1;renderQuick();document.querySelector('[data-a="qend"]').click();});await p.waitForTimeout(400);s=await st(p);
+ await p.evaluate(()=>{showMenu();openQuick('setup');QS.i=QSL.length-1;lbRender();document.querySelector('[data-a="qend"]').click();});await p.waitForTimeout(400);s=await st(p);
  ck(!(s.area==='msg'&&s.key==='guia'),'la segunda vez no sale');
  await p.context().close();}
 // 2) Tutorial completo: «Menú principal» pasa antes por la guía; «Ver todas las opciones» abre Opciones

@@ -305,3 +305,18 @@ body.inmenu.lbsetup canvas#c{filter:none}
 .hg-dk .hdk2{flex-wrap:wrap}#comp:not(.narrow) .hg-dk .hdk2>span{height:44px;box-sizing:border-box}
 #comp.narrow .hgrid{display:block}
 .lbhpc .hdk2>span{padding-left:9px;gap:8px}
+
+/* v371 · Tutorial rápido en el libro (maqueta aprobada por Nogal, 10-dic) */
+.qth{font:700 11.5px Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
+#comp .qtt{margin:10px 0 18px;font-size:28px}
+.qtclip{width:100%;aspect-ratio:420/220;border-radius:10px;border:2px solid var(--pline2);box-shadow:0 3px 8px rgba(60,30,10,.25);display:block;background:#15161a;object-fit:cover}
+#comp .qtp{font-size:16.5px;line-height:1.6;margin:20px 16px 0;color:var(--ink)}
+#comp .qtp b{font-size:inherit!important;font-weight:700!important;color:var(--inkh)}
+.qtnav{display:flex;align-items:center;gap:18px}
+.qtdots{display:flex;gap:6px}.qtdots i{width:8px;height:8px;border-radius:50%;background:var(--pline2)}.qtdots i.on{background:var(--acc)}
+.qtimg{height:100%;display:flex;align-items:center}
+.qtend{height:100%;display:flex;flex-direction:column;justify-content:center;text-align:center}#comp .qtend h3{margin:0 0 10px;font-size:28px}
+#comp.narrow .qtt{margin:13px 0 8px;font-size:24px}#comp.narrow .qtp{font-size:15.5px;margin:0}
+/* botones del pie del libro con menos sombra (Nogal, 10-dic: en todas las páginas del libro) */
+.lbft .lbbk{box-shadow:none!important}
+.lbft .gbtn{box-shadow:0 2px 0 color-mix(in srgb,var(--gbtn) 55%,#000),0 2px 3px rgba(60,30,10,.18)!important}

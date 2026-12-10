@@ -16,7 +16,6 @@
 #menu{position:absolute;inset:0;display:none;z-index:18;box-sizing:border-box;padding:16px;background:radial-gradient(circle at 50% 30%,var(--bgg),var(--bg) 75%);color:var(--fg);border-radius:6px;flex-direction:column;align-items:center;justify-content:center;justify-content:safe center;text-align:center;overflow-y:auto}
 body.inmenu #menu{display:flex}
 /* v371: tutorial rápido elegido en plena historia de la primera partida: sale sobre el mapa */
-body.qsgame #menu{display:flex;z-index:500;position:fixed!important;inset:0!important;border-radius:0!important}
 body.inmenu #stats,body.inmenu #relics,body.inmenu #ctl,body.inmenu #opt,body.inmenu #panel,body.inmenu #zm,body.inmenu #side,body.inmenu h1{display:none!important}
 #menu h2{font:700 clamp(24px,6vw,44px)/1.1 Georgia,"Times New Roman",serif;margin:0 0 6px}
 #menu .sub{opacity:.7;margin:0 0 22px}
@@ -70,8 +69,6 @@ body.inmenu #stats,body.inmenu #relics,body.inmenu #ctl,body.inmenu #opt,body.in
 #mmain,#msetup{display:flex;flex-direction:column;align-items:center;width:100%}#msetup{display:none}#menu.setup #mmain{display:none}#menu.setup #msetup{display:flex}
 .tpkb{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}#menu .tpkb button{width:auto;min-width:150px;margin:0}
 .tpk{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-bottom:12px}#menu .tpk button{width:min(260px,80vw);display:flex;flex-direction:column;gap:6px;text-align:left;padding:14px}#menu .tpk small{opacity:.8;font-size:13px;line-height:1.4}
-.qsw{display:flex;flex-direction:column;align-items:center;max-width:460px;width:100%}#qsc{width:min(420px,90vw);height:auto;border-radius:8px;border:1px solid var(--line2);margin:6px 0}.qsd{font-size:14px;line-height:1.5;min-height:64px;margin:4px 0 8px}
-.qsn{display:flex;align-items:center;gap:10px;justify-content:center}#menu .qsn button{width:auto;margin:0}.qdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--line2);margin:0 3px}.qdot.on{background:var(--hl)}#menu .qsk{width:auto;margin-top:10px;font-size:13px;padding:6px 14px;opacity:.8}
 #menu h3{font:700 22px Georgia,"Times New Roman",serif;margin:0 0 12px}
 #menu .rsel{display:flex;align-items:center;justify-content:center;gap:14px;margin:0 0 8px}#menu .rsel b{font-size:34px;min-width:52px}#menu .rsel button{width:46px;padding:6px 0;margin:0;font-size:20px}
 #menu input[type=range]{width:min(260px,80%);margin:0 0 10px;accent-color:#e8b04a}
