@@ -295,3 +295,7 @@ body.inmenu.lbsetup canvas#c{filter:none}
 :root:not([data-skin="holo"]) #comp.lbing .bkrib span{max-height:0;opacity:0;overflow:hidden;margin-top:0!important;transition:max-height .17s,opacity .12s,margin .17s}
 :root:not([data-skin="holo"]) #comp.lbing .bkrib:is(:hover,:focus-visible,.on,.kfoc){transform:none}
 :root:not([data-skin="holo"]) #comp.lbing .bkrib:is(:hover,:focus-visible,.on,.kfoc) span{max-height:14px;opacity:1;margin-top:2px!important}
+
+/* v371 · elegir héroe: título y línea arriba de la página izquierda (Nogal: en todas las partidas, con aire alrededor) */
+.lbhero{padding-top:28px}.lbhtt{margin:0 0 32px;white-space:nowrap}.lbhtt h3{margin:0;font-size:clamp(15px,2vw,26px)}.lbhtt .bksub{font-size:clamp(11px,1.15vw,15px)}.lbhtt .bksub{margin-top:4px}
+@media (max-height:600px),(orientation:landscape) and (pointer:coarse) and (max-height:820px){.lbhero{padding-top:4px}.lbhtt{margin-bottom:12px}.lbhtt h3{font-size:16px}.lbhtt .bksub{font-size:12px}}
