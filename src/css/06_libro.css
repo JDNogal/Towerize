@@ -320,3 +320,6 @@ body.inmenu.lbsetup canvas#c{filter:none}
 /* botones del pie del libro con menos sombra (Nogal, 10-dic: en todas las páginas del libro) */
 .lbft .lbbk{box-shadow:none!important}
 .lbft .gbtn{box-shadow:0 2px 0 color-mix(in srgb,var(--gbtn) 55%,#000),0 2px 3px rgba(60,30,10,.18)!important}
+/* v371 (Nogal, 10-dic): sin pestañas arriba, el libro va centrado en la pantalla; con pestañas baja para dejarles sitio */
+#comp .bkw:not(:has(.bkmarks)){margin-top:0}
+:root[data-skin="holo"] #comp .bkw:not(:has(.bkmarks)){margin-top:0!important}
