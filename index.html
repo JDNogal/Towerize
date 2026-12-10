@@ -786,6 +786,7 @@ body.inmenu #comp.bkm{background:transparent!important;backdrop-filter:none;-web
 .bkarr{position:absolute;bottom:10px;z-index:3;width:34px;height:34px;margin:0!important;padding:0!important;border:0!important;background:transparent!important;color:var(--ink2)!important;font:300 34px/30px Georgia,serif;opacity:.55;cursor:pointer;box-shadow:none!important}
 .bkarr.l{left:10px}.bkarr.r{right:10px}.bkarr:hover{opacity:1;color:var(--acc)!important;transform:translateX(0) scale(1.15)}.bkarr.l:hover{transform:translateX(-2px) scale(1.15)}.bkarr.r:hover{transform:translateX(2px) scale(1.15)}
 #comp.narrow .bkarr{bottom:6px;width:30px;height:30px;font-size:30px}
+#comp.narrow .bk.hasft .bkarr{bottom:48px} /* 9-dic: en móvil, la regla de arriba pisaba la de «hasft» y las flechas quedaban encima de los botones de abajo */
 /* puntito de novedad en cintas y botones de la portada */
 .bkrib.new::before,.lbtiles button.new::before{content:"";position:absolute;top:6px;right:7px;width:9px;height:9px;border-radius:50%;background:var(--gbtn);box-shadow:0 0 0 2px var(--lea2),0 0 8px var(--gbtn);animation:lbpulse 1.6s ease-in-out infinite}
 .lbtiles button{position:relative}.bkrib{position:relative}
@@ -3289,7 +3290,7 @@ body.momdng::after{animation:momdng 1.05s ease-in-out infinite}body.momdng2::aft
 <div id="opt"></div>
 <div id="relics"></div>
 <div id="panel"><div id="msg"></div><div id="ui"></div></div>
-<div id="ver">Towerize v369</div>
+<div id="ver">Towerize v370</div>
 </main></div>
 <div id="tip" class="tipc"></div><div id="wheel"></div>
 <script>
@@ -3544,7 +3545,7 @@ nano:{n:'Enjambre de nanitos',ic:'🫧',dt:'magic',era:2,e2b:1,cost:105,range:2.
 altar:{n:'Altar de runas',ic:'🪬',dt:'magic',cost:90,range:2.6,dmg:0,rate:0,support:1,bufo:1,col:'#c89aff',l:'A',fx:'Bufos temporales a las torres cercanas'},
 dron:{n:'Dron de mantenimiento',ic:'🛸',dt:'phys',era:2,cost:95,range:3,dmg:0,rate:0,support:1,bufo:1,col:'#e8b04a',l:'D',fx:'Afina la puntería de las torres cercanas'},
  orb:{n:'Orbe arcano',ic:'🧿',dt:'magic',cost:110,range:2.8,dmg:28,rate:.85,ps:4.5,orb:1,col:'#8a7dff',l:'I',fx:'Orbe mágico'},
-poison:{n:'Envenenadora',ground:1,ic:'🧪',dt:'elem',cost:100,range:3,dmg:1.5,rate:.5,puddle:1,dot:1,dur:4,pr:1,shape:'Charco',areaTxt:'Todos los enemigos dentro del círculo reciben el efecto.',col:'#7bd34a',l:'V',fx:'Veneno acumulable'},
+poison:{n:'Envenenadora',ground:1,ic:'🧪',dt:'elem',cost:100,range:3,dmg:1.725,/* 9-dic (Nogal): antes 1.5 (≈4,2 de DPS a Nv 1); +15 %, como la Salamandra */rate:.5,puddle:1,dot:1,dur:4,pr:1,shape:'Charco',areaTxt:'Todos los enemigos dentro del círculo reciben el efecto.',col:'#7bd34a',l:'V',fx:'Veneno acumulable'},
 faro:{n:'Faro arcano',ic:'🗼',dt:'magic',cost:0,range:3,dmg:0,rate:0,col:'#ffe27a',l:'F',fx:'Ninguno',uniq:1,support:1,faro:1,ev:'lighthouse'},
 dragon:{n:'Huevo de dragón',ic:'🥚',dt:'elem',cost:0,range:2.5,dmg:8,rate:.83,unit:{n:1,hp:60,ap:5,rez:8,spd:2.4},col:'#d0603a',l:'D',fx:'Ninguno',uniq:1,dragon:1,ev:'nest'},
 guild:{n:'Sede del Gremio',ic:'🏰',dt:'phys',cost:0,range:2.5,dmg:4,rate:1,unit:{n:3,hp:40,ap:10,rez:8,spd:2},col:'#c9a24a',l:'G',fx:'Ninguno',uniq:1,guild:1,upc:[0,0,80,140,300],ev:'guild'},
@@ -3559,7 +3560,7 @@ tesla:{n:'Tesla',ic:'🌩️',dt:'elem',era:3,cost:100,range:2.4,dmg:7,rate:1.5,
 flame:{n:'Lanzallamas',ic:'🔥',dt:'elem',era:2,cost:110,range:2.2,dmg:.45,rate:4,burn:1,cone:60,shape:'Cono',areaTxt:'Todos los enemigos dentro del cono reciben los stacks.',col:'#ff6a2e',l:'Z',fx:'Quemadura'},
 acid:{n:'Chorro de ácido',ic:'☣️',dt:'elem',era:2,cost:105,range:2.4,dmg:2.8,rate:2,dot:1,acidj:1,custom:1,col:'#9be15d',l:'Q',fx:'Veneno y armadura rota'},
 sonic:{n:'Torre sónica',ic:'🔊',dt:'magic',era:2,cost:115,range:2.2,dmg:3.5,rate:.5,sonic:1,custom:1,shape:'Onda circular',areaTxt:'La onda se expande desde la torre hasta su alcance y golpea una vez a cada enemigo que atraviesa.',col:'#ff8ad8',l:'W',fx:'Onda que empuja'},
- sala:{n:'Salamandra',ic:'🦎',dt:'elem',cost:100,range:2.5,dmg:.24,/* v348: antes .45 (8,1 de DPS a Nv 1; ahora ≈4,3, como la Envenenadora) */rate:4,burn:1,cone:60,shape:'Cono',areaTxt:'Todos los enemigos dentro del cono reciben los stacks.',col:'#ff7a3a',l:'S',fx:'Quemadura'}};
+ sala:{n:'Salamandra',ic:'🦎',dt:'elem',cost:100,range:2.8,dmg:.276,/* v348: antes .45 (8,1 de DPS a Nv 1; luego .24 ≈4,3, como la Envenenadora). 9-dic (Nogal): alcance 2,5 → 2,8 (los enemigos cruzaban el cono enseguida) y las dos +15 % de daño (≈4,9), parejas y lejos de las 8,1 */rate:4,burn:1,cone:60,shape:'Cono',areaTxt:'Todos los enemigos dentro del cono reciben los stacks.',col:'#ff7a3a',l:'S',fx:'Quemadura'}};
 // v307: ritmo real de las torres de apoyo (no disparan): el Altar lanza una runa cada 3 s; el Dron tarda 2 s en ajustar cada torre
 const BUFOCD={altar:3,dron:2};
 const ET={vet:{n:'Veterano',gold:6,hp:4.4,hf:80,sp:1,r:.27,col:'#b8443f',dmg:1,ap:15,am:0},champ:{n:'Campeón',gold:14,hp:12,hf:220,sp:.9,r:.31,col:'#8e2a36',dmg:2,ap:30,am:10},runner:{n:'Corredor',gold:6,hp:2.5,hf:45,sp:1.9,r:.22,col:'#e3a33e',dmg:1,ap:0,am:0},armored:{n:'Acorazado',gold:18,hp:15,hf:280,sp:.55,r:.35,col:'#6c7484',dmg:3,ap:40,am:0},bat:{n:'Murciélago',gold:2,hp:.8,hf:14,sp:1.8,r:.18,col:'#6a5480',dmg:1,ap:0,am:0,fly:1},harpy:{n:'Arpía',gold:6,hp:3.3,hf:60,sp:1.2,r:.25,col:'#b07cc0',dmg:1,ap:0,am:10,fly:1},griffin:{n:'Grifo',gold:16,hp:12,hf:220,sp:1,r:.33,col:'#c9a052',dmg:2,ap:20,am:0,fly:1,el:1},norm:{n:'Guerrero',gold:3,hp:1,sp:1,r:.26,col:'#e05a5a',dmg:1,ap:0,am:0},fast:{n:'Asalto',gold:4,hp:.55,sp:1.7,r:.2,col:'#f08fb0',dmg:1,ap:0,am:0},
@@ -3571,7 +3572,7 @@ raider:{n:'Saqueador',gold:6,hp:.8,sp:1.6,r:.22,col:'#d8b04a',dmg:1,ap:0,am:0,do
 acolyte:{n:'Acólito',gold:5,hp:.9,sp:.9,r:.26,col:'#9a7ae0',dmg:1,ap:0,am:30,dt:'magic'},
 warlock:{n:'Brujo',gold:10,hp:1.4,sp:.8,r:.3,col:'#5a2a7a',dmg:2,ap:5,am:30,dt:'magic',curse:1},
 shaman:{n:'Chamán',gold:8,hp:1.2,sp:.8,r:.28,col:'#4aa07a',dmg:1,ap:5,am:20,dt:'magic',eheal:1},
-mini:{n:'Mini-élite',hp:6,sp:.8,r:.4,col:'#e08a2e',dmg:5,gold:25,el:1,ap:15,am:15},elite:{n:'Élite',hp:12,sp:.6,r:.48,col:'#7a4be0',dmg:8,gold:50,el:1,ap:25,am:25},
+mini:{n:'Mini-élite',hp:6,sp:.8,r:.4,col:'#e08a2e',dmg:4/* 10-dic (Nogal): 5 → 4 */,gold:25,el:1,ap:15,am:15},elite:{n:'Élite',hp:12,sp:.6,r:.48,col:'#7a4be0',dmg:6/* 10-dic (Nogal): 8 → 6, para llegar con algo más de vida al final */,gold:50,el:1,ap:25,am:25},
 boss:{n:'Jefe',hp:30,sp:.5,r:.55,col:'#8f1f2e',dmg:10,gold:60,ap:40,am:40},
 bob:{n:'Bob',hp:14,hf:6000,sp:.5,r:.52,col:'#c0607a',dmg:5,gold:60,ap:20,am:20},
 momdrg:{n:'Mamá dragona',hp:17,hf:1300,sp:.6,r:.55,col:'#a8402e',dmg:5,gold:60,el:1,ap:25,am:25,evn:1,breath:1},
@@ -3582,7 +3583,7 @@ bigw:{n:'El Lobo',hp:14,hf:1300,sp:.75,r:.52,col:'#4a4540',dmg:5,gold:50,el:1,ap
 // Combate cuerpo a cuerpo: ud = daño a unidades, ac = enfriamiento, rg = 'melee' | 'ranged' (se detiene al tener una unidad en su alcance), need = soldados necesarios para detenerlo
 const HPOLD=r=>r<=15?Math.pow(HPG,r):Math.pow(HPG,15)*(1+.2*(r-15));
 // vida fija (hf) de los enemigos normales; tutorial y eventos siguen escalando por ronda como antes
-{const HF={"norm": 25, "fast": 15, "tank": 75, "custodian": 50, "sling": 20, "javelin": 90, "raider": 70, "acolyte": 45, "warlock": 110, "shaman": 55, "mini": 300, "elite": 1300, "boss": 13000};for(const k in HF)ET[k].hf=HF[k];}
+{const HF={"norm": 25, "fast": 15, "tank": 75, "custodian": 50, "sling": 20, "javelin": 90, "raider": 70, "acolyte": 45, "warlock": 110, "shaman": 55, "mini": 300, "elite": 1300, "boss": 4875};for(const k in HF)ET[k].hf=HF[k];}/* 9-dic (Nogal): jefe 13000 → 4875 (×0,375). La vida crece con la ronda (×2,97 en la 15) y dejaba al Rey Goblin en 38 575; ahora ~14 500 en la 15 y sigue escalando en partidas largas. Los jefes de historia salen de este (Troll ×1,1, Señor del Abismo ×1,2…) */
 const ESTAT={vet:[8,1.2,1],champ:[14,1.3,1],runner:[5,1,1],armored:[14,1.6,2],bat:[2,.8,1],harpy:[4,1,1],griffin:[8,1.2,1],norm:[5,1,1],fast:[3,.6,1],tank:[8,1.5,1],custodian:[2,1.2,1],mini:[10,1.2,1],elite:[18,1.4,2],boss:[35,1.5,3],bob:[20,1.5,2],cub:[3,.6,1],greyw:[10,1.2,1],bigw:[18,1.4,2],momdrg:[18,1.4,2],sling:[3,.7,1],javelin:[12,2.2,1],raider:[0,1,1],acolyte:[5,1.2,1],warlock:[6,1.4,1],shaman:[3,1.2,1]};
 for(const k in ESTAT)Object.assign(ET[k],{ud:ESTAT[k][0],ac:ESTAT[k][1],need:ESTAT[k][2],rg:'melee'});for(const k of['sling','javelin','acolyte','warlock','shaman'])ET[k].rg='ranged';
 // XP que vale cada enemigo: se reparte entre los héroes según el daño que le hacen (proporción de su vida máxima).
@@ -7499,7 +7500,7 @@ function update(dt){
  if(bossDead){S.phase='won';S.proj=[];S.fx=[];S.msg='¡Jefe derrotado! Has completado la expedición.';ui();endGame();return;}
  if(!S.portals.some(p=>p.q.length)&&!S.enemies.length){if(S.gorbs&&S.gorbs.length){(S.orbs=S.orbs||[]).push(...S.gorbs.map(o=>({x:o.x,y:o.y,v:o.v,t:0})));S.gorbs=[];}if(!S.hero||S.hero.s.hp<=0)orbFlush();if(S.relics.includes('notebook')&&S.hp>=(S.hpW||0))S.nbN=Math.min(10,(S.nbN||0)+1);}
  if(!S.portals.some(p=>p.q.length)&&!S.enemies.length&&S.tut&&S.round>=ROUNDS){tutEnd();return;}
- if(!S.portals.some(p=>p.q.length)&&!S.enemies.length){tutPhase('end');S.gold+=50+S.round*10;if(S.st)S.st.gRound+=50+S.round*10;roundRewards();S.pools=[];S.mines=[];S.cz=[];S.rolls=[];if(S.uq&&S.uq.length){S.phase='reward';S.uqNR=1;startUPlace();}else{nextRound();dragonGrow();}}
+ if(!S.portals.some(p=>p.q.length)&&!S.enemies.length){tutPhase('end');S.gold+=50+S.round*16;if(S.st)S.st.gRound+=50+S.round*16;/* 9-dic (Nogal): antes 50+10×ronda; +16 recupera el 6 % de oro perdido desde la v366 y da un empujón */roundRewards();S.pools=[];S.mines=[];S.cz=[];S.rolls=[];if(S.uq&&S.uq.length){S.phase='reward';S.uqNR=1;startUPlace();}else{nextRound();dragonGrow();}}
 }
 // ---- dibujo ----
 function mark(c,k,x,y,cs){const B=BF[k];c.fillStyle=B.col;c.globalAlpha=.9;c.fillRect(x+cs*.15,y+cs*.15,cs*.7,cs*.7);c.globalAlpha=1;
@@ -11713,6 +11714,7 @@ H2D.push((g,lw)=>{if(!S||!S.ally||S.aim!=='ally')return;const s=S.ally.sd&&S.all
 // guardada encima de los botones; debajo, «Novedades» con el registro de cambios de cada versión (el mismo que se publica en Discord).
 // Al publicar una versión: añadir su entrada arriba del todo en NOVL.
 const NOVL=[
+ {v:370,f:'10 dic 2026',t:'Ajustes de equilibrio',s:[['Economía',['Ganas más oro al final de cada ronda, y la diferencia crece cuanto más avanza la partida.']],['Jefes',['Los jefes tienen bastante menos vida: antes su regeneración se curaba casi todo el daño. Siguen siendo más duros cuanto más tarde salen.']],['Élites',['Si se cuelan, quitan menos vida: la mini élite 4 (antes 5) y la élite 6 (antes 8).']],['Torres',['Salamandra: más alcance (como los Arqueros) y +15 % de daño.','Envenenadora: +15 % de daño.']],['Arreglos',['El botón «Informar de un fallo» ya no se queda a veces arriba a la izquierda, encima de otros botones.','En móvil, las flechas del libro ya no tapan los botones de abajo.']]]},
  {v:369,f:'3 dic 2026',t:'Momentos',s:[['Jefes',['Antes de la ronda de un jefe, un aviso te dice que se acerca (en silueta si aún no lo conoces).','Cuando sale, el juego va muy lento un momento y la cámara le sigue con su nombre: nada se te escapa mientras tanto. La primera vez dura un poco más; después se puede saltar con un clic.','Al derrotarlo, cámara lenta y una buena explosión.']],['Élites y mini élites',['Al salir, un cartel con su nombre y su propio sonido; las élites, además, un instante de cámara lenta.']],['Barra de vida',['Los jefes, élites y mini élites llevan su barra de vida arriba. Si hay varios, pestañitas con su icono: pasa el ratón o toca una para ver la suya.']],['Núcleo en peligro',['Con poca vida, el borde de la pantalla late en rojo y se oye un latido.']],['Opciones',['Juego › Presentaciones de jefes: siempre, solo la primera vez o nunca.']]]},
 {v:368,f:'3 dic 2026',t:'Espacios de guardado',s:[['Guardado',['Tres espacios de guardado: cada uno guarda aparte su progreso, sus logros, su compendio y su partida a medias. Así puedes empezar de cero sin perder lo que llevas.','Lo que ya tenías está en el Espacio 1, tal cual.','Se elige la primera vez que abres el juego y se cambia en Opciones › Guardado, donde también puedes renombrarlos, borrarlos y pedir que pregunte siempre al iniciar.']]]},
  {v:367,f:'3 dic 2026',t:'Oleadas nuevas y Yrsa renovada',s:[['Oleadas',['En las tres partidas de historia de cada era, las oleadas de las rondas 1 a 15 están hechas a mano: más variadas, con grupos que llegan por turnos, algún respiro y, a veces, por otra salida. Son las mismas para todo el mundo; entre partidas solo cambia la formación.','Las élites llegan con su escolta.','En la ronda 15 de las partidas largas sale el jefe de la partida.','Los enemigos ganan un poco de vida en cada ronda y dan más oro en la misma proporción.']],['Héroes',['Yrsa lanza fuego y hielo, alternando, a los enemigos que se le acercan, y cuando llegan sigue a golpes. Tiene un poco más de vida.']],['Arreglos',['Una oleada ya no se queda atascada cuando solo quedan enemigos pegados a tus torres.']]]},
@@ -14670,7 +14672,7 @@ function bugFab(){try{let f=$('bugfab');if(!f){f=document.createElement('button'
  const bk=typeof LB!=='undefined'&&LB.open,menu=document.body.classList.contains('inmenu'),bw=$('bugw'),busy=bw&&bw.classList.contains('open'),intro=typeof INTRO!=='undefined'&&INTRO.on;
  const m=$('mtl');if(m&&S&&!S.tut&&!m.querySelector('[data-a="bugrep"]'))m.insertAdjacentHTML('beforeend',`<button data-a="bugrep" class="bugm" aria-label="Informar de un fallo">${BUGSVG}</button>`);
  // si el de la partida no se ve o algo lo tapa (ventanas, elegir héroe, libro…), sale el de arriba a la izquierda
- let mOk=false;const mb=m&&m.querySelector('.bugm');if(mb&&!bk&&!menu){const r=mb.getBoundingClientRect();if(r.width>0){const t=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);mOk=!!(t&&mb.contains(t));}}
+ let mOk=false;const mb=m&&m.querySelector('.bugm');if(mb&&!bk&&!menu){const r=mb.getBoundingClientRect();if(r.width>0){const t=document.elementsFromPoint(r.x+r.width/2,r.y+r.height/2).find(x=>x!==f&&!f.contains(x));mOk=!!(t&&mb.contains(t));/* 9-dic: sin contar el propio botón de arriba (si no, al taparlo él mismo, no se quitaba nunca) */}}
  f.classList.toggle('on',!mOk&&!busy&&!intro);f.classList.toggle('ingame',!bk&&!menu);}catch(e){}}
 setInterval(bugFab,250);
 /* html2canvas 1.4.1 · MIT License · Copyright (c) 2012 Niklas von Hertzen · https://html2canvas.hertzen.com — v348: captura de pantalla del informe de fallos */
