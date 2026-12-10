@@ -1,0 +1,1913 @@
+[
+ {
+  "k": "arrow",
+  "tn": "Arqueros",
+  "sp": "rapid",
+  "spn": "Arqueros Raudos",
+  "id": "rain",
+  "n": "Lluvia de Flechas",
+  "ranks": 2,
+  "c": [
+   210,
+   145
+  ],
+  "d": "Cada 30 s, si hay un objetivo, llueven 8 flechas en un radio de 1,5 centrado en él. Cada flecha hace el 60% del daño de la torre a un enemigo al azar dentro del radio.",
+  "dl": "Cada 20 s, si hay un objetivo, llueven 8 flechas en un radio de 2 centrado en él. Cada flecha hace el 60% del daño de la torre a un enemigo al azar dentro del radio."
+ },
+ {
+  "k": "arrow",
+  "tn": "Arqueros",
+  "sp": "rapid",
+  "spn": "Arqueros Raudos",
+  "id": "poison",
+  "n": "Puntas envenenadas",
+  "ranks": 3,
+  "c": [
+   210,
+   145,
+   145
+  ],
+  "d": "Cada golpe tiene un 50% de aplicar 1 stack de veneno al enemigo.",
+  "dl": "Cada golpe tiene un 70% de aplicar 1 stack de veneno al enemigo."
+ },
+ {
+  "k": "arrow",
+  "tn": "Arqueros",
+  "sp": "rapid",
+  "spn": "Arqueros Raudos",
+  "id": "burst",
+  "n": "Ráfaga",
+  "ranks": 2,
+  "c": [
+   210,
+   145
+  ],
+  "d": "Uno de cada 6 disparos lanza 2 flechas a la vez al mismo objetivo.",
+  "dl": "Uno de cada 5 disparos lanza 3 flechas a la vez al mismo objetivo."
+ },
+ {
+  "k": "arrow",
+  "tn": "Arqueros",
+  "sp": "xbow",
+  "spn": "Ballesteros",
+  "id": "charged",
+  "n": "Disparo cargado",
+  "ranks": 2,
+  "c": [
+   210,
+   145
+  ],
+  "d": "Cada 30 s dispara al enemigo con más vida actual dentro del rango y lo mata de un golpe. Mini-élites y Élites pierden el 20% de su vida máxima y los Jefes el 10%. Ignora la armadura.",
+  "dl": "Cada 30 s dispara al enemigo con más vida actual dentro del rango y lo mata de un golpe. Mini-élites y Élites pierden el 25% de su vida máxima y los Jefes el 15%. Ignora la armadura."
+ },
+ {
+  "k": "arrow",
+  "tn": "Arqueros",
+  "sp": "xbow",
+  "spn": "Ballesteros",
+  "id": "racha",
+  "n": "Racha",
+  "ranks": 3,
+  "c": [
+   210,
+   145,
+   145
+  ],
+  "d": "Cada acierto seguido al mismo enemigo suma Racha, hasta 3. Cada punto da +10% de daño y +5% de velocidad de ataque. Se pierde al cambiar de objetivo o al matarlo.",
+  "dl": "Cada acierto seguido al mismo enemigo suma Racha, hasta 5. Cada punto da +10% de daño y +5% de velocidad de ataque. Se pierde al cambiar de objetivo o al matarlo."
+ },
+ {
+  "k": "arrow",
+  "tn": "Arqueros",
+  "sp": "xbow",
+  "spn": "Ballesteros",
+  "id": "mark",
+  "n": "Marca de cazador",
+  "ranks": 2,
+  "c": [
+   210,
+   145
+  ],
+  "d": "Cada impacto deja al enemigo marcado durante 4 s: todas tus torres y unidades tienen un +10% de probabilidad de crítico contra él.",
+  "dl": "Cada impacto deja al enemigo marcado durante 4 s: todas tus torres y unidades tienen un +20% de probabilidad de crítico contra él."
+ },
+ {
+  "k": "cata",
+  "tn": "Catapulta",
+  "sp": "treb",
+  "spn": "Trebuchet",
+  "id": "arsenal",
+  "n": "Arsenal improvisado",
+  "ranks": 2,
+  "c": [
+   250,
+   170
+  ],
+  "d": "Cada disparo es al azar: roca (daño completo), barril de brea (60% del daño; deja un charco de 4 s que deja pegajosos a los enemigos, hasta un 40% de ralentización) o colmena (40% del daño; un enjambre pica 3 s a todos en 1,1: 20% del daño de la torre por segundo como daño físico, +50% a los enemigos ralentizados). La brea es inflamable.",
+  "dl": "Cada disparo es al azar: roca (daño completo), barril de brea (60% del daño; deja un charco de 5 s que deja pegajosos a los enemigos, hasta un 50% de ralentización) o colmena (40% del daño; un enjambre pica 3 s a todos en 1,1: 30% del daño de la torre por segundo como daño físico, +50% a los enemigos ralentizados). La brea es inflamable."
+ },
+ {
+  "k": "cata",
+  "tn": "Catapulta",
+  "sp": "treb",
+  "spn": "Trebuchet",
+  "id": "debris",
+  "n": "Restos del asedio",
+  "ranks": 2,
+  "c": [
+   250,
+   170
+  ],
+  "d": "Cada munición deja algo en el camino durante 5 s. Roca: cascotes que hacen tropezar (aturden 0,6 s) al primer enemigo que los cruza. Brea: el charco dura 2 s más. Colmena: un panal que suelta otro enjambre (2 s) cuando pasa un enemigo.",
+  "dl": "Cada munición deja algo en el camino durante 8 s. Roca: cascotes que hacen tropezar (aturden 0,6 s) al primer enemigo que los cruza. Brea: el charco dura 3 s más. Colmena: un panal que suelta otro enjambre (2 s) cuando pasa un enemigo."
+ },
+ {
+  "k": "cata",
+  "tn": "Catapulta",
+  "sp": "treb",
+  "spn": "Trebuchet",
+  "id": "breach",
+  "n": "Rompemurallas",
+  "ranks": 2,
+  "c": [
+   250,
+   170
+  ],
+  "d": "Cada impacto de roca aplica armadura rota a todos los alcanzados: −5 de armadura durante 8 s, acumulable hasta −10.",
+  "dl": "Cada impacto de roca aplica armadura rota a todos los alcanzados: −10 de armadura durante 8 s, acumulable hasta −20."
+ },
+ {
+  "k": "cata",
+  "tn": "Catapulta",
+  "sp": "ogre",
+  "spn": "Ogros Lanzarrocas",
+  "id": "roll",
+  "n": "Rodar",
+  "ranks": 2,
+  "c": [
+   250,
+   170
+  ],
+  "d": "La roca rueda 4 en vez de 3.",
+  "dl": "La roca rueda 5 en vez de 3."
+ },
+ {
+  "k": "cata",
+  "tn": "Catapulta",
+  "sp": "ogre",
+  "spn": "Ogros Lanzarrocas",
+  "id": "crush",
+  "n": "Aplastar",
+  "ranks": 2,
+  "c": [
+   250,
+   170
+  ],
+  "d": "Los enemigos arrollados por una roca quedan aturdidos 0,4 s. Los jefes, la mitad.",
+  "dl": "Los enemigos arrollados por una roca quedan aturdidos 0,7 s. Los jefes, la mitad."
+ },
+ {
+  "k": "cata",
+  "tn": "Catapulta",
+  "sp": "ogre",
+  "spn": "Ogros Lanzarrocas",
+  "id": "presion",
+  "n": "Presión",
+  "ranks": 2,
+  "c": [
+   250,
+   170
+  ],
+  "d": "Cada enemigo que arrolla una roca suma Presión. Con 30, la siguiente roca es una avalancha: rueda 8, hace 3× el daño del disparo a hasta 12 enemigos y los empuja 0,5 hacia atrás.",
+  "dl": "Cada enemigo que arrolla una roca suma Presión. Con 20, la siguiente roca es una avalancha: rueda 10, hace 4× el daño del disparo a hasta 16 enemigos y los empuja 0,5 hacia atrás."
+ },
+ {
+  "k": "cannon",
+  "tn": "Cañoneros",
+  "sp": "rail",
+  "spn": "Cañón de riel",
+  "id": "perfor",
+  "n": "Perforación total",
+  "ranks": 1,
+  "c": [
+   380
+  ],
+  "d": "El disparo ya no pierde daño al atravesar enemigos.",
+  "dl": ""
+ },
+ {
+  "k": "cannon",
+  "tn": "Cañoneros",
+  "sp": "rail",
+  "spn": "Cañón de riel",
+  "id": "recarga",
+  "n": "Recarga en caliente",
+  "ranks": 1,
+  "c": [
+   380
+  ],
+  "d": "Por cada enemigo que mata un disparo, la siguiente carga es un 5% más rápida (hasta un 40%).",
+  "dl": ""
+ },
+ {
+  "k": "cannon",
+  "tn": "Cañoneros",
+  "sp": "rail",
+  "spn": "Cañón de riel",
+  "id": "estela",
+  "n": "Estela iónica",
+  "ranks": 1,
+  "c": [
+   380
+  ],
+  "d": "La línea del disparo queda electrificada 3 s: cada segundo hace un 10% del daño del disparo como daño eléctrico y deja electrizados a los enemigos que la pisan.",
+  "dl": ""
+ },
+ {
+  "k": "cannon",
+  "tn": "Cañoneros",
+  "sp": "bomb",
+  "spn": "Drones bombarderos",
+  "id": "escuad",
+  "n": "Escuadrilla",
+  "ranks": 2,
+  "c": [
+   250,
+   170
+  ],
+  "d": "3 drones en vez de 2.",
+  "dl": "4 drones en vez de 2."
+ },
+ {
+  "k": "cannon",
+  "tn": "Cañoneros",
+  "sp": "bomb",
+  "spn": "Drones bombarderos",
+  "id": "picado",
+  "n": "Bombardeo en picado",
+  "ranks": 2,
+  "c": [
+   250,
+   170
+  ],
+  "d": "Cada 14 s, un dron se lanza en picado contra el grupo de enemigos más grande y estalla: 8× el daño de una bomba, con el doble de área. Alcanza también a los voladores. La torre reconstruye el dron en 5 s.",
+  "dl": "Cada 10 s, un dron se lanza en picado contra el grupo de enemigos más grande y estalla: 10× el daño de una bomba, con el doble de área. Alcanza también a los voladores. La torre reconstruye el dron en 5 s."
+ },
+ {
+  "k": "cannon",
+  "tn": "Cañoneros",
+  "sp": "bomb",
+  "spn": "Drones bombarderos",
+  "id": "metafil",
+  "n": "Metralla afilada",
+  "ranks": 2,
+  "c": [
+   250,
+   170
+  ],
+  "d": "Las bombas sueltan metralla: cada una aplica 1 stack de sangrado a los enemigos que alcanza.",
+  "dl": "Las bombas sueltan metralla: cada una aplica 2 stacks de sangrado a los enemigos que alcanza."
+ },
+ {
+  "k": "frost",
+  "tn": "Cryomago",
+  "sp": "hel",
+  "spn": "Hechicero Helado",
+  "id": "frzh",
+  "n": "Congelación",
+  "ranks": 3,
+  "c": [
+   195,
+   135,
+   135
+  ],
+  "d": "Cada golpe tiene un 10% de congelar al enemigo 1 s.",
+  "dl": "Cada golpe tiene un 20% de congelar al enemigo 1 s."
+ },
+ {
+  "k": "frost",
+  "tn": "Cryomago",
+  "sp": "hel",
+  "spn": "Hechicero Helado",
+  "id": "icicle",
+  "n": "Témpanos",
+  "ranks": 3,
+  "c": [
+   195,
+   135,
+   135
+  ],
+  "d": "Cada 25 s, si hay un objetivo, caen 4 témpanos en un radio de 1,5 centrado en él. Cada uno hace el 500% del daño del golpe (mágico) en un área de 0,5 y ralentiza a los alcanzados.",
+  "dl": "Cada 25 s, si hay un objetivo, caen 8 témpanos en un radio de 1,5 centrado en él. Cada uno hace el 500% del daño del golpe (mágico) en un área de 0,5 y ralentiza a los alcanzados."
+ },
+ {
+  "k": "frost",
+  "tn": "Cryomago",
+  "sp": "hel",
+  "spn": "Hechicero Helado",
+  "id": "shatter",
+  "n": "Fragilidad",
+  "ranks": 3,
+  "c": [
+   195,
+   135,
+   135
+  ],
+  "d": "Cuando un enemigo congelado por esta torre se descongela, estalla en escarcha: hace daño mágico de ×1,5 el daño de un disparo a todos los enemigos a 1 o menos.",
+  "dl": "Cuando un enemigo congelado por esta torre se descongela, estalla en escarcha: hace daño mágico de ×3 el daño de un disparo a todos los enemigos a 1 o menos."
+ },
+ {
+  "k": "frost",
+  "tn": "Cryomago",
+  "sp": "vent",
+  "spn": "Guardián de la Ventisca",
+  "id": "deep",
+  "n": "Escarcha profunda",
+  "ranks": 3,
+  "c": [
+   195,
+   135,
+   135
+  ],
+  "d": "La ralentización del aura crece cuanto más tiempo lleva el enemigo dentro: del 50% al entrar hasta el 55% tras 4 s.",
+  "dl": "La ralentización del aura crece cuanto más tiempo lleva el enemigo dentro: del 50% al entrar hasta el 65% tras 4 s."
+ },
+ {
+  "k": "frost",
+  "tn": "Cryomago",
+  "sp": "vent",
+  "spn": "Guardián de la Ventisca",
+  "id": "resv",
+  "n": "Reserva de escarcha",
+  "ranks": 2,
+  "c": [
+   195,
+   135
+  ],
+  "d": "El frío del aura llena su Reserva de escarcha: con unos 3 enemigos dentro, en unos 30 s, y antes cuantos más haya. Llena, congela a todos los de dentro 2 s. Los jefes, la mitad.",
+  "dl": "El frío del aura llena su Reserva de escarcha: con unos 3 enemigos dentro, en unos 25 s, y antes cuantos más haya. Llena, congela a todos los de dentro 3 s. Los jefes, la mitad."
+ },
+ {
+  "k": "frost",
+  "tn": "Cryomago",
+  "sp": "vent",
+  "spn": "Guardián de la Ventisca",
+  "id": "bite",
+  "n": "Escarcha intensa",
+  "ranks": 2,
+  "c": [
+   195,
+   135
+  ],
+  "d": "El daño del aura a cada enemigo sube un +10% por cada segundo que lleva dentro, hasta un +40%. Vuelve a cero si sale del aura.",
+  "dl": "El daño del aura a cada enemigo sube un +16% por cada segundo que lleva dentro, hasta un +80%. Vuelve a cero si sale del aura."
+ },
+ {
+  "k": "augur",
+  "tn": "Augur Voltaico",
+  "sp": "lord",
+  "spn": "Señor de la Tormenta",
+  "id": "drench",
+  "n": "Lluvia",
+  "ranks": 2,
+  "c": [
+   280,
+   190
+  ],
+  "d": "La nube llueve: los enemigos bajo ella quedan mojados (3 s). Reciben un +20% de daño eléctrico, quedan congelados más tiempo y se les apaga la quemadura.",
+  "dl": "La nube llueve: los enemigos bajo ella quedan mojados (3 s). Reciben un +35% de daño eléctrico, quedan congelados más tiempo y se les apaga la quemadura."
+ },
+ {
+  "k": "augur",
+  "tn": "Augur Voltaico",
+  "sp": "lord",
+  "spn": "Señor de la Tormenta",
+  "id": "cumulo",
+  "n": "Cumulonimbo",
+  "ranks": 1,
+  "c": [
+   420
+  ],
+  "d": "La nube es un 40% más grande.",
+  "dl": ""
+ },
+ {
+  "k": "augur",
+  "tn": "Augur Voltaico",
+  "sp": "lord",
+  "spn": "Señor de la Tormenta",
+  "id": "hail",
+  "n": "Granizo",
+  "ranks": 2,
+  "c": [
+   280,
+   190
+  ],
+  "d": "Cada segundo cae granizo sobre todos los enemigos bajo la nube: 30% del daño de la torre como daño físico.",
+  "dl": "Cada segundo cae granizo sobre todos los enemigos bajo la nube: 50% del daño de la torre como daño físico."
+ },
+ {
+  "k": "augur",
+  "tn": "Augur Voltaico",
+  "sp": "herald",
+  "spn": "Heraldo del Juicio",
+  "id": "wrath",
+  "n": "Ira divina",
+  "ranks": 2,
+  "c": [
+   280,
+   190
+  ],
+  "d": "El rayo del juicio hace además un 8% de la vida actual de su objetivo (los jefes, la mitad).",
+  "dl": "El rayo del juicio hace además un 12% de la vida actual de su objetivo (los jefes, la mitad)."
+ },
+ {
+  "k": "augur",
+  "tn": "Augur Voltaico",
+  "sp": "herald",
+  "spn": "Heraldo del Juicio",
+  "id": "fork",
+  "n": "Rayo bifurcado",
+  "ranks": 2,
+  "c": [
+   280,
+   190
+  ],
+  "d": "El rayo del juicio se divide y cae también sobre el enemigo más cercano a su objetivo (2,5), con la mitad de daño.",
+  "dl": "El rayo del juicio se divide y cae también sobre los 2 enemigos más cercanos a su objetivo (2,5), con la mitad de daño."
+ },
+ {
+  "k": "augur",
+  "tn": "Augur Voltaico",
+  "sp": "herald",
+  "spn": "Heraldo del Juicio",
+  "id": "fulg",
+  "n": "Fulgurita",
+  "ranks": 2,
+  "c": [
+   280,
+   190
+  ],
+  "d": "Donde cae el rayo del juicio, el suelo se vuelve cristal durante 4 s: cada segundo, los enemigos que lo pisan reciben daño eléctrico y 1 stack de electrizado.",
+  "dl": "Donde cae el rayo del juicio, el suelo se vuelve cristal durante 6 s: cada segundo, los enemigos que lo pisan reciben daño eléctrico y 1 stack de electrizado."
+ },
+ {
+  "k": "orb",
+  "tn": "Orbe arcano",
+  "sp": "foco",
+  "spn": "Foco Arcano",
+  "id": "hex",
+  "n": "Maleficio",
+  "ranks": 2,
+  "c": [
+   310,
+   210
+  ],
+  "d": "Cada orbe deja resistencia mágica rota a su objetivo: −5 por orbe, hasta −10.",
+  "dl": "Cada orbe deja resistencia mágica rota a su objetivo: −5 por orbe, hasta −15."
+ },
+ {
+  "k": "orb",
+  "tn": "Orbe arcano",
+  "sp": "foco",
+  "spn": "Foco Arcano",
+  "id": "nova",
+  "n": "Nova Arcana",
+  "ranks": 2,
+  "c": [
+   310,
+   210
+  ],
+  "d": "Cada 6 orbes que impactan, el siguiente estalla en una nova: 2× el daño del orbe como daño mágico a todos en 1,2.",
+  "dl": "Cada 5 orbes que impactan, el siguiente estalla en una nova: 2.5× el daño del orbe como daño mágico a todos en 1,5."
+ },
+ {
+  "k": "orb",
+  "tn": "Orbe arcano",
+  "sp": "foco",
+  "spn": "Foco Arcano",
+  "id": "poly",
+  "n": "Polimorfia",
+  "ranks": 2,
+  "c": [
+   310,
+   210
+  ],
+  "d": "Cada orbe tiene un 10% de dejar transformado (en rana) a su objetivo durante 3 s. Las élites, la mitad; los jefes son inmunes.",
+  "dl": "Cada orbe tiene un 15% de dejar transformado (en rana) a su objetivo durante 4 s. Las élites, la mitad; los jefes son inmunes."
+ },
+ {
+  "k": "orb",
+  "tn": "Orbe arcano",
+  "sp": "reap",
+  "spn": "Segador de Almas",
+  "id": "raise",
+  "n": "Alzar a los caídos",
+  "ranks": 2,
+  "c": [
+   310,
+   210
+  ],
+  "d": "Los enemigos que mata el orbe (salvo jefes) se alzan como espectros durante 5 s, hasta 3 a la vez. Caminan hacia los portales y bloquean y golpean a los enemigos que encuentran.",
+  "dl": "Los enemigos que mata el orbe (salvo jefes) se alzan como espectros durante 7 s, hasta 5 a la vez. Caminan hacia los portales y bloquean y golpean a los enemigos que encuentran."
+ },
+ {
+  "k": "orb",
+  "tn": "Orbe arcano",
+  "sp": "reap",
+  "spn": "Segador de Almas",
+  "id": "knight",
+  "n": "Caballero Espectral",
+  "ranks": 1,
+  "c": [
+   460
+  ],
+  "d": "Cada 10 espectros alzados aparece un Caballero Espectral durante 12 s: mucho más resistente, bloquea por completo a todo lo que no sea jefe (a los jefes, en parte) y golpea en área. Al desvanecerse lanza un grito de ultratumba: los enemigos a 2 quedan aterrados 1,5 s.",
+  "dl": ""
+ },
+ {
+  "k": "orb",
+  "tn": "Orbe arcano",
+  "sp": "reap",
+  "spn": "Segador de Almas",
+  "id": "harvest",
+  "n": "Cosecha de almas",
+  "ranks": 2,
+  "c": [
+   310,
+   210
+  ],
+  "d": "Cada enemigo que muere por el orbe o por sus espectros entrega su alma: +1% de daño del orbe y de los espectros durante el resto de la partida, hasta +30%.",
+  "dl": "Cada enemigo que muere por el orbe o por sus espectros entrega su alma: +1% de daño del orbe y de los espectros durante el resto de la partida, hasta +50%."
+ },
+ {
+  "k": "laser",
+  "tn": "Láser de arco",
+  "sp": "red",
+  "spn": "Red eléctrica",
+  "id": "fence",
+  "n": "Valla eléctrica",
+  "ranks": 2,
+  "c": [
+   310,
+   210
+  ],
+  "d": "Los enemigos que cruzan un arco de la red reciben 3× el daño de un tick y quedan aturdidos 0,5 s. Como mucho una vez cada 3 s por enemigo.",
+  "dl": "Los enemigos que cruzan un arco de la red reciben 5× el daño de un tick y quedan aturdidos 0,75 s. Como mucho una vez cada 3 s por enemigo."
+ },
+ {
+  "k": "laser",
+  "tn": "Láser de arco",
+  "sp": "red",
+  "spn": "Red eléctrica",
+  "id": "shortc",
+  "n": "Cortocircuito",
+  "ranks": 2,
+  "c": [
+   310,
+   210
+  ],
+  "d": "Cada golpe tiene un 25% de saltar a otro enemigo que esté a 1,5 de cualquier otra torre de la red, con el 60% del daño.",
+  "dl": "Cada golpe tiene un 40% de saltar a otro enemigo que esté a 1,5 de cualquier otra torre de la red, con el 60% del daño."
+ },
+ {
+  "k": "laser",
+  "tn": "Láser de arco",
+  "sp": "red",
+  "spn": "Red eléctrica",
+  "id": "overload",
+  "n": "Sobrecarga",
+  "ranks": 2,
+  "c": [
+   310,
+   210
+  ],
+  "d": "Cada 15 s, toda la red descarga a la vez: 3× el daño de un tick a todos los enemigos dentro del rango de cualquiera de sus torres.",
+  "dl": "Cada 12 s, toda la red descarga a la vez: 4× el daño de un tick a todos los enemigos dentro del rango de cualquiera de sus torres."
+ },
+ {
+  "k": "laser",
+  "tn": "Láser de arco",
+  "sp": "volt",
+  "spn": "Arco voltaico",
+  "id": "hv",
+  "n": "Alto voltaje",
+  "ranks": 3,
+  "c": [
+   310,
+   210,
+   210
+  ],
+  "d": "Cada tick del arco añade 1,5 de carga en vez de 1.",
+  "dl": "Cada tick del arco añade 2,5 de carga en vez de 1."
+ },
+ {
+  "k": "laser",
+  "tn": "Láser de arco",
+  "sp": "volt",
+  "spn": "Arco voltaico",
+  "id": "ground",
+  "n": "Toma de tierra",
+  "ranks": 2,
+  "c": [
+   310,
+   210
+  ],
+  "d": "La descarga hace también el 35% de su daño a los enemigos a 1 del objetivo.",
+  "dl": "La descarga hace también el 50% de su daño a los enemigos a 1,3 del objetivo."
+ },
+ {
+  "k": "laser",
+  "tn": "Láser de arco",
+  "sp": "volt",
+  "spn": "Arco voltaico",
+  "id": "jump",
+  "n": "Arco saltarín",
+  "ranks": 1,
+  "c": [
+   460
+  ],
+  "d": "Tras descargar, el arco salta solo al siguiente enemigo, que empieza con el 35% de la carga.",
+  "dl": ""
+ },
+ {
+  "k": "bunker",
+  "tn": "Búnker",
+  "sp": "sup",
+  "spn": "Supresión",
+  "id": "trigger",
+  "n": "Gatillo fácil",
+  "ranks": 3,
+  "c": [
+   240,
+   160,
+   160
+  ],
+  "d": "La cadencia sube aún más mientras dispara: hasta +50% extra con la Cadencia llena (cargador).",
+  "dl": "La cadencia sube aún más mientras dispara: hasta +150% extra con la Cadencia llena (cargador)."
+ },
+ {
+  "k": "bunker",
+  "tn": "Búnker",
+  "sp": "sup",
+  "spn": "Supresión",
+  "id": "magz",
+  "n": "Cargador ampliado",
+  "ranks": 3,
+  "c": [
+   240,
+   160,
+   160
+  ],
+  "d": "El cargador tiene +15 balas.",
+  "dl": "El cargador tiene +50 balas."
+ },
+ {
+  "k": "bunker",
+  "tn": "Búnker",
+  "sp": "sup",
+  "spn": "Supresión",
+  "id": "expan",
+  "n": "Balas expansivas",
+  "ranks": 3,
+  "c": [
+   240,
+   160,
+   160
+  ],
+  "d": "Cada bala tiene un 10% de aplicar 1 stack de sangrado.",
+  "dl": "Cada bala tiene un 20% de aplicar 1 stack de sangrado."
+ },
+ {
+  "k": "bunker",
+  "tn": "Búnker",
+  "sp": "nido",
+  "spn": "Nido de francotirador",
+  "id": "concen",
+  "n": "Concentración",
+  "ranks": 3,
+  "c": [
+   240,
+   160,
+   160
+  ],
+  "d": "Gana Concentración mientras apunta: tarda el triple en disparar, pero cada disparo hace +230% de daño.",
+  "dl": "Gana Concentración mientras apunta: tarda el triple en disparar, pero cada disparo hace +290% de daño."
+ },
+ {
+  "k": "bunker",
+  "tn": "Búnker",
+  "sp": "nido",
+  "spn": "Nido de francotirador",
+  "id": "lmark",
+  "n": "Marcador láser",
+  "ranks": 2,
+  "c": [
+   240,
+   160
+  ],
+  "d": "La torre apunta con un láser visible: su objetivo queda fijado y cada golpe de tus torres y unidades le hace +2,5 de daño plano. No se acumula.",
+  "dl": "La torre apunta con un láser visible: su objetivo queda fijado y cada golpe de tus torres y unidades le hace +5 de daño plano. No se acumula."
+ },
+ {
+  "k": "bunker",
+  "tn": "Búnker",
+  "sp": "nido",
+  "spn": "Nido de francotirador",
+  "id": "blink",
+  "n": "Sin pestañear",
+  "ranks": 1,
+  "c": [
+   355
+  ],
+  "d": "Si un disparo mata a su objetivo, durante 2 s se concentra el doble de rápido.",
+  "dl": ""
+ },
+ {
+  "k": "robots",
+  "tn": "Robots",
+  "sp": "mecha",
+  "spn": "Mechas",
+  "id": "drill",
+  "n": "¡Giga Taladro!",
+  "ranks": 2,
+  "c": [
+   250,
+   170
+  ],
+  "d": "Cada 20 s, si hay enemigos, el mecha carga desde su bandera 4 hacia los portales con un taladro que ocupa todo el carril: 2× su daño a todo lo que atraviesa y los empuja media casilla.",
+  "dl": "Cada 15 s, si hay enemigos, el mecha carga desde su bandera 6 hacia los portales con un taladro que ocupa todo el carril: 2.5× su daño a todo lo que atraviesa y los empuja media casilla."
+ },
+ {
+  "k": "robots",
+  "tn": "Robots",
+  "sp": "mecha",
+  "spn": "Mechas",
+  "id": "react",
+  "n": "Blindaje reactivo",
+  "ranks": 3,
+  "c": [
+   250,
+   170,
+   170
+  ],
+  "d": "Cada golpe que recibe un robot tiene un 25% de rebotar: el robot recibe la mitad de daño y devuelve al atacante el 100% de su propio daño.",
+  "dl": "Cada golpe que recibe un robot tiene un 55% de rebotar: el robot recibe la mitad de daño y devuelve al atacante el 100% de su propio daño."
+ },
+ {
+  "k": "robots",
+  "tn": "Robots",
+  "sp": "mecha",
+  "spn": "Mechas",
+  "id": "shoulder",
+  "n": "Cañón de hombro",
+  "ranks": 2,
+  "c": [
+   250,
+   170
+  ],
+  "d": "Cada 6 s, el mecha dispara un misil al enemigo más fuerte a 3 de su bandera: 2× su daño en un área de 0,8.",
+  "dl": "Cada 4 s, el mecha dispara un misil al enemigo más fuerte a 3 de su bandera: 2,5× su daño en un área de 1."
+ },
+ {
+  "k": "robots",
+  "tn": "Robots",
+  "sp": "kami",
+  "spn": "Androides kamikaze",
+  "id": "reens",
+  "n": "Reensamblaje rápido",
+  "ranks": 3,
+  "c": [
+   250,
+   170,
+   170
+  ],
+  "d": "Los androides caídos se reensamblan en 5 s.",
+  "dl": "Los androides caídos se reensamblan en 1,5 s."
+ },
+ {
+  "k": "robots",
+  "tn": "Robots",
+  "sp": "kami",
+  "spn": "Androides kamikaze",
+  "id": "decoy",
+  "n": "Señuelo",
+  "ranks": 2,
+  "c": [
+   250,
+   170
+  ],
+  "d": "Cada 15 s, un androide pita 1,5 s: los enemigos a 2 se amontonan a su alrededor, y entonces explota con doble de daño.",
+  "dl": "Cada 10 s, un androide pita 1,5 s: los enemigos a 2,5 se amontonan a su alrededor, y entonces explota con doble de daño."
+ },
+ {
+  "k": "robots",
+  "tn": "Robots",
+  "sp": "kami",
+  "spn": "Androides kamikaze",
+  "id": "scrap",
+  "n": "Chatarra volátil",
+  "ranks": 2,
+  "c": [
+   250,
+   170
+  ],
+  "d": "Al explotar, cada androide suelta 3 piezas que caen cerca y explotan un segundo después con el 60% de su daño.",
+  "dl": "Al explotar, cada androide suelta 4 piezas que caen cerca y explotan un segundo después con el 80% de su daño."
+ },
+ {
+  "k": "nano",
+  "tn": "Enjambre de nanitos",
+  "sp": "hack",
+  "spn": "Hackeo",
+  "id": "infect",
+  "n": "Infección",
+  "ranks": 3,
+  "c": [
+   295,
+   200,
+   200
+  ],
+  "d": "Los enemigos que toca el enjambre quedan infectados 4 s: reciben un +15% de daño de todas las fuentes.",
+  "dl": "Los enemigos que toca el enjambre quedan infectados 4 s: reciben un +25% de daño de todas las fuentes. Además, el enjambre se divide en una tercera nube."
+ },
+ {
+  "k": "nano",
+  "tn": "Enjambre de nanitos",
+  "sp": "hack",
+  "spn": "Hackeo",
+  "id": "virus",
+  "n": "Virus",
+  "ranks": 2,
+  "c": [
+   295,
+   200
+  ],
+  "d": "Cuando muere un enemigo infectado, la infección salta a los enemigos a 1,5 o menos.",
+  "dl": "Cuando muere un enemigo infectado, la infección salta a los enemigos a 2,5 o menos."
+ },
+ {
+  "k": "nano",
+  "tn": "Enjambre de nanitos",
+  "sp": "hack",
+  "spn": "Hackeo",
+  "id": "reprog",
+  "n": "Reprogramar",
+  "ranks": 2,
+  "c": [
+   295,
+   200
+  ],
+  "d": "Cada segundo, un enemigo infectado tiene un 30% de atacar al enemigo más cercano con el daño del enjambre. Si mata o muere, la infección pasa a otro enemigo cercano.",
+  "dl": "Cada segundo, un enemigo infectado tiene un 50% de atacar al enemigo más cercano con el daño del enjambre. Si mata o muere, la infección pasa a otro enemigo cercano."
+ },
+ {
+  "k": "nano",
+  "tn": "Enjambre de nanitos",
+  "sp": "devour",
+  "spn": "Enjambre devorador",
+  "id": "hunger",
+  "n": "Hambre voraz",
+  "ranks": 3,
+  "c": [
+   295,
+   200,
+   200
+  ],
+  "d": "El enjambre crece un 8% por enemigo devorado, hasta ×1,8.",
+  "dl": "El enjambre crece un 14% por enemigo devorado, hasta ×2,6."
+ },
+ {
+  "k": "nano",
+  "tn": "Enjambre de nanitos",
+  "sp": "devour",
+  "spn": "Enjambre devorador",
+  "id": "acid",
+  "n": "Ácido nanométrico",
+  "ranks": 3,
+  "c": [
+   295,
+   200,
+   200
+  ],
+  "d": "Cada segundo, los enemigos dentro del enjambre sufren armadura rota y resistencia mágica rota: −2 de cada una, acumulable hasta −10.",
+  "dl": "Cada segundo, los enemigos dentro del enjambre sufren armadura rota y resistencia mágica rota: −4 de cada una, acumulable hasta −20."
+ },
+ {
+  "k": "nano",
+  "tn": "Enjambre de nanitos",
+  "sp": "devour",
+  "spn": "Enjambre devorador",
+  "id": "bottom",
+  "n": "Sin fondo",
+  "ranks": 2,
+  "c": [
+   295,
+   200
+  ],
+  "d": "Al empezar la oleada, el enjambre conserva el 50% del crecimiento de la anterior.",
+  "dl": "Al empezar la oleada, el enjambre conserva el 75% del crecimiento de la anterior."
+ },
+ {
+  "k": "altar",
+  "tn": "Altar de runas",
+  "sp": "altar",
+  "spn": "Altar mayor",
+  "id": "twin",
+  "n": "Runas gemelas",
+  "ranks": 2,
+  "c": [
+   250,
+   170
+  ],
+  "d": "El altar lanza 2 runas a la vez.",
+  "dl": "El altar lanza 3 runas a la vez."
+ },
+ {
+  "k": "altar",
+  "tn": "Altar de runas",
+  "sp": "altar",
+  "spn": "Altar mayor",
+  "id": "major",
+  "n": "Runa mayor",
+  "ranks": 2,
+  "c": [
+   250,
+   170
+  ],
+  "d": "Los bufos de las runas son un 50% más fuertes y duran 2 s más.",
+  "dl": "Los bufos de las runas son un 100% más fuertes y duran 4 s más."
+ },
+ {
+  "k": "altar",
+  "tn": "Altar de runas",
+  "sp": "altar",
+  "spn": "Altar mayor",
+  "id": "affin",
+  "n": "Afinidad",
+  "ranks": 1,
+  "c": [
+   380
+  ],
+  "d": "Puedes marcar una torre favorita (botón de bandera): recibe la mitad de todas las runas.",
+  "dl": ""
+ },
+ {
+  "k": "altar",
+  "tn": "Altar de runas",
+  "sp": "senda",
+  "spn": "Senda rúnica",
+  "id": "cadena",
+  "n": "Cadena rúnica",
+  "ranks": 1,
+  "c": [
+   380
+  ],
+  "d": "Cuando una runa se activa, se activan también las que estén a 2 de ella.",
+  "dl": ""
+ },
+ {
+  "k": "altar",
+  "tn": "Altar de runas",
+  "sp": "senda",
+  "spn": "Senda rúnica",
+  "id": "persist",
+  "n": "Runa persistente",
+  "ranks": 1,
+  "c": [
+   380
+  ],
+  "d": "Cada runa aguanta 2 activaciones antes de gastarse.",
+  "dl": ""
+ },
+ {
+  "k": "altar",
+  "tn": "Altar de runas",
+  "sp": "senda",
+  "spn": "Senda rúnica",
+  "id": "sello",
+  "n": "Sello mayor",
+  "ranks": 1,
+  "c": [
+   380
+  ],
+  "d": "Cada 6 runas lanza un sello: ocupa todo el ancho del camino y 3 de largo, con el efecto de la runa que toque un 50% más fuerte. No caduca: se activa cuando tiene 4 enemigos encima o cuando el primero va a salir de él.",
+  "dl": ""
+ },
+ {
+  "k": "dron",
+  "tn": "Dron de mantenimiento",
+  "sp": "dron",
+  "spn": "Helipuerto",
+  "id": "fleet",
+  "n": "Flota",
+  "ranks": 2,
+  "c": [
+   265,
+   180
+  ],
+  "d": "2 drones en vez de 1.",
+  "dl": "3 drones en vez de 1."
+ },
+ {
+  "k": "dron",
+  "tn": "Dron de mantenimiento",
+  "sp": "dron",
+  "spn": "Helipuerto",
+  "id": "overclock",
+  "n": "Overclock",
+  "ranks": 2,
+  "c": [
+   265,
+   180
+  ],
+  "d": "La torre que ajusta un dron dispara ×2 más rápido durante 5 s. Con Overclock, el dron no se para: cuando ya ha dado todos los ajustes de crítico, sigue repartiendo Overclock (primero a las torres que están disparando).",
+  "dl": "La torre que ajusta un dron dispara ×2,5 más rápido durante 5 s. Con Overclock, el dron no se para: cuando ya ha dado todos los ajustes de crítico, sigue repartiendo Overclock (primero a las torres que están disparando)."
+ },
+ {
+  "k": "dron",
+  "tn": "Dron de mantenimiento",
+  "sp": "dron",
+  "spn": "Helipuerto",
+  "id": "weld",
+  "n": "Asistencia de campo",
+  "ranks": 2,
+  "c": [
+   265,
+   180
+  ],
+  "d": "Mientras vuela, el dron cura cada segundo un 5% a las unidades a 1,5 y les da un escudo del 10% de su vida.",
+  "dl": "Mientras vuela, el dron cura cada segundo un 10% a las unidades a 1,5 y les da un escudo del 20% de su vida."
+ },
+ {
+  "k": "dron",
+  "tn": "Dron de mantenimiento",
+  "sp": "petro",
+  "spn": "Dron petrolero",
+  "id": "mancha",
+  "n": "Mancha de aceite",
+  "ranks": 2,
+  "c": [
+   265,
+   180
+  ],
+  "d": "Charcos de brea un 25% más grandes y que ralentizan un 15% más.",
+  "dl": "Charcos de brea un 50% más grandes y que ralentizan un 30% más."
+ },
+ {
+  "k": "dron",
+  "tn": "Dron de mantenimiento",
+  "sp": "petro",
+  "spn": "Dron petrolero",
+  "id": "chispazo",
+  "n": "Chispazo",
+  "ranks": 2,
+  "c": [
+   265,
+   180
+  ],
+  "d": "Cada 6 s, el dron dispara a un enemigo que esté sobre uno de sus charcos: poco daño, pero las chispas saltan a todos los del charco, les ponen 2 stacks de quemadura y prenden la brea.",
+  "dl": "Cada 4 s, el dron dispara a un enemigo que esté sobre uno de sus charcos: poco daño, pero las chispas saltan a todos los del charco, les ponen 3 stacks de quemadura y prenden la brea."
+ },
+ {
+  "k": "dron",
+  "tn": "Dron de mantenimiento",
+  "sp": "petro",
+  "spn": "Dron petrolero",
+  "id": "municion",
+  "n": "Munición incendiaria",
+  "ranks": 1,
+  "c": [
+   400
+  ],
+  "d": "Las torres de la misma pieza que el dron, o pegadas a él, ponen 1 stack de quemadura con cada disparo (como mucho, 2 por segundo cada torre).",
+  "dl": ""
+ },
+ {
+  "k": "poison",
+  "tn": "Envenenadora",
+  "sp": "alch",
+  "spn": "Alquimista",
+  "id": "plague",
+  "n": "Plaga",
+  "ranks": 2,
+  "c": [
+   280,
+   190
+  ],
+  "d": "Cuando muere un enemigo envenenado por esta torre, el 50% de sus stacks pasa a los enemigos cercanos (2).",
+  "dl": "Cuando muere un enemigo envenenado por esta torre, el 100% de sus stacks pasa a los enemigos cercanos (2)."
+ },
+ {
+  "k": "poison",
+  "tn": "Envenenadora",
+  "sp": "alch",
+  "spn": "Alquimista",
+  "id": "catal",
+  "n": "Catalizador",
+  "ranks": 3,
+  "c": [
+   280,
+   190,
+   190
+  ],
+  "d": "El veneno de esta torre hace un +15% de daño a los enemigos que ya están sufriendo daño por otro estado distinto.",
+  "dl": "El veneno de esta torre hace un +25% de daño a los enemigos que ya están sufriendo daño por otro estado distinto."
+ },
+ {
+  "k": "poison",
+  "tn": "Envenenadora",
+  "sp": "alch",
+  "spn": "Alquimista",
+  "id": "flask",
+  "n": "Matraz volátil",
+  "ranks": 2,
+  "c": [
+   280,
+   190
+  ],
+  "d": "Cada 20 s, lanza un matraz a la zona de su rango con más enemigos y crea allí un charco extra de veneno durante 4 s.",
+  "dl": "Cada 15 s, lanza un matraz a la zona de su rango con más enemigos y crea allí un charco extra de veneno durante 4 s."
+ },
+ {
+  "k": "poison",
+  "tn": "Envenenadora",
+  "sp": "pest",
+  "spn": "Pestilencia",
+  "id": "ponz",
+  "n": "Ponzoña",
+  "ranks": 2,
+  "c": [
+   280,
+   190
+  ],
+  "d": "Cada vez que esta torre aplica veneno, pone 1.3 veces los stacks.",
+  "dl": "Cada vez que esta torre aplica veneno, pone 1.6 veces los stacks."
+ },
+ {
+  "k": "poison",
+  "tn": "Envenenadora",
+  "sp": "pest",
+  "spn": "Pestilencia",
+  "id": "toxin",
+  "n": "Toxina letal",
+  "ranks": 3,
+  "c": [
+   280,
+   190,
+   190
+  ],
+  "d": "+10% de probabilidad de crítico, y el veneno de esta torre hace más daño cuanta más vida tiene el objetivo: nada a los pequeños y hasta un +10% a élites y jefes.",
+  "dl": "+20% de probabilidad de crítico, y el veneno de esta torre hace más daño cuanta más vida tiene el objetivo: nada a los pequeños y hasta un +20% a élites y jefes."
+ },
+ {
+  "k": "poison",
+  "tn": "Envenenadora",
+  "sp": "pest",
+  "spn": "Pestilencia",
+  "id": "epid",
+  "n": "Epidemia",
+  "ranks": 3,
+  "c": [
+   280,
+   190,
+   190
+  ],
+  "d": "Cuando muere un enemigo envenenado por esta torre, explota y hace a los enemigos a 1,5 o menos daño elemental igual al 15% del veneno que le quedaba.",
+  "dl": "Cuando muere un enemigo envenenado por esta torre, explota y hace a los enemigos a 1,5 o menos daño elemental igual al 35% del veneno que le quedaba."
+ },
+ {
+  "k": "monk",
+  "tn": "Monasterio",
+  "sp": "fist",
+  "spn": "Monjes de Batalla",
+  "id": "chi",
+  "n": "Chi interior",
+  "ranks": 3,
+  "c": [
+   250,
+   170,
+   170
+  ],
+  "d": "El golpe espiritual de cada monje pasa a añadir un 40% de su daño como daño mágico.",
+  "dl": "El golpe espiritual de cada monje pasa a añadir un 80% de su daño como daño mágico."
+ },
+ {
+  "k": "monk",
+  "tn": "Monasterio",
+  "sp": "fist",
+  "spn": "Monjes de Batalla",
+  "id": "fists",
+  "n": "Puños veloces",
+  "ranks": 3,
+  "c": [
+   250,
+   170,
+   170
+  ],
+  "d": "Los monjes golpean con un −15% de enfriamiento.",
+  "dl": "Los monjes golpean con un −35% de enfriamiento."
+ },
+ {
+  "k": "monk",
+  "tn": "Monasterio",
+  "sp": "fist",
+  "spn": "Monjes de Batalla",
+  "id": "counter",
+  "n": "Contraataque",
+  "ranks": 2,
+  "c": [
+   250,
+   170
+  ],
+  "d": "Cada golpe que recibe un monje tiene un 20% de probabilidad de devolverlo al instante con un golpe propio.",
+  "dl": "Cada golpe que recibe un monje tiene un 30% de probabilidad de devolverlo al instante con un golpe propio."
+ },
+ {
+  "k": "monk",
+  "tn": "Monasterio",
+  "sp": "drunk",
+  "spn": "Maestros Ebrios",
+  "id": "gourd",
+  "n": "Trago de calabaza",
+  "ranks": 3,
+  "c": [
+   250,
+   170,
+   170
+  ],
+  "d": "Cuando un monje baja del 50% de vida, bebe de su calabaza (como mucho una vez cada 8 s): se cura un 20% de su vida máxima y queda ebrio 5 s.",
+  "dl": "Cuando un monje baja del 50% de vida, bebe de su calabaza (como mucho una vez cada 8 s): se cura un 40% de su vida máxima y queda ebrio 5 s."
+ },
+ {
+  "k": "monk",
+  "tn": "Monasterio",
+  "sp": "drunk",
+  "spn": "Maestros Ebrios",
+  "id": "stagger",
+  "n": "Tambaleo",
+  "ranks": 2,
+  "c": [
+   250,
+   170
+  ],
+  "d": "Mientras está ebrio, el monje esquiva un 25% de los golpes.",
+  "dl": "Mientras está ebrio, el monje esquiva un 40% de los golpes."
+ },
+ {
+  "k": "monk",
+  "tn": "Monasterio",
+  "sp": "drunk",
+  "spn": "Maestros Ebrios",
+  "id": "fireb",
+  "n": "Llamarada etílica",
+  "ranks": 2,
+  "c": [
+   250,
+   170
+  ],
+  "d": "Al beber, el monje escupe un cono de alcohol en llamas (1,5) que aplica quemadura a los enemigos de delante.",
+  "dl": "Al beber, el monje escupe un cono de alcohol en llamas (1,5) que aplica quemadura a los enemigos de delante (más fuerte)."
+ },
+ {
+  "k": "bastion",
+  "tn": "Baluarte",
+  "sp": "pal",
+  "spn": "Paladines",
+  "id": "heal",
+  "n": "Manos curativas",
+  "ranks": 3,
+  "c": [
+   225,
+   150,
+   150
+  ],
+  "d": "Cada 10 s, cura a todos sus soldados un 20% de su vida máxima.",
+  "dl": "Cada 10 s, cura a todos sus soldados un 40% de su vida máxima."
+ },
+ {
+  "k": "bastion",
+  "tn": "Baluarte",
+  "sp": "pal",
+  "spn": "Paladines",
+  "id": "wall",
+  "n": "Muro de escudos",
+  "ranks": 3,
+  "c": [
+   225,
+   150,
+   150
+  ],
+  "d": "Los soldados reciben un 10% menos de daño y cada uno tiene corpulencia 2: detiene solo a un enemigo grande, o a dos enemigos normales a la vez.",
+  "dl": "Los soldados reciben un 20% menos de daño y cada uno tiene corpulencia 2: detiene solo a un enemigo grande, o a dos enemigos normales a la vez."
+ },
+ {
+  "k": "bastion",
+  "tn": "Baluarte",
+  "sp": "pal",
+  "spn": "Paladines",
+  "id": "sacred",
+  "n": "Aura sagrada",
+  "ranks": 2,
+  "c": [
+   225,
+   150
+  ],
+  "d": "Las unidades aliadas (soldados y héroe) a 2 o menos de la bandera ganan +5 de armadura y +5 de resistencia mágica.",
+  "dl": "Las unidades aliadas (soldados y héroe) a 2 o menos de la bandera ganan +10 de armadura y +10 de resistencia mágica."
+ },
+ {
+  "k": "bastion",
+  "tn": "Baluarte",
+  "sp": "ass",
+  "spn": "Asesinos",
+  "id": "dodge",
+  "n": "Esquiva",
+  "ranks": 3,
+  "c": [
+   225,
+   150,
+   150
+  ],
+  "d": "Cada golpe que reciben los soldados tiene un 20% de ser esquivado.",
+  "dl": "Cada golpe que reciben los soldados tiene un 40% de ser esquivado."
+ },
+ {
+  "k": "bastion",
+  "tn": "Baluarte",
+  "sp": "ass",
+  "spn": "Asesinos",
+  "id": "cut",
+  "n": "Filo sangrante",
+  "ranks": 3,
+  "c": [
+   225,
+   150,
+   150
+  ],
+  "d": "Cada golpe tiene un 10% de aplicar 1 stack de sangrado. Además, cada golpe a un enemigo con sangrado le hace al instante el daño de todos sus stacks, aunque esté quieto.",
+  "dl": "Cada golpe tiene un 20% de aplicar 1 stack de sangrado. Además, cada golpe a un enemigo con sangrado le hace al instante el daño de todos sus stacks, aunque esté quieto."
+ },
+ {
+  "k": "bastion",
+  "tn": "Baluarte",
+  "sp": "ass",
+  "spn": "Asesinos",
+  "id": "back",
+  "n": "Golpe por la espalda",
+  "ranks": 3,
+  "c": [
+   225,
+   150,
+   150
+  ],
+  "d": "El primer golpe de cada soldado a un enemigo nuevo hace ×2 de daño.",
+  "dl": "El primer golpe de cada soldado a un enemigo nuevo hace ×3 de daño."
+ },
+ {
+  "k": "tesla",
+  "tn": "Tesla",
+  "sp": "cad",
+  "spn": "Cadena",
+  "id": "cond",
+  "n": "Conductor",
+  "ranks": 3,
+  "c": [
+   280,
+   190,
+   190
+  ],
+  "d": "El rayo rebota 1 vez más (rebote). Si no quedan enemigos nuevos a su alcance, rebota de vuelta a los que ya tocó.",
+  "dl": "El rayo rebota 5 veces más (rebote). Si no quedan enemigos nuevos a su alcance, rebota de vuelta a los que ya tocó."
+ },
+ {
+  "k": "tesla",
+  "tn": "Tesla",
+  "sp": "cad",
+  "spn": "Cadena",
+  "id": "disch",
+  "n": "Descarga",
+  "ranks": 3,
+  "c": [
+   280,
+   190,
+   190
+  ],
+  "d": "Cada impacto tiene un 10% de aturdir al enemigo 0,5 s. Los jefes, la mitad.",
+  "dl": "Cada impacto tiene un 20% de aturdir al enemigo 0,5 s. Los jefes, la mitad."
+ },
+ {
+  "k": "tesla",
+  "tn": "Tesla",
+  "sp": "cad",
+  "spn": "Cadena",
+  "id": "storm",
+  "n": "Pararrayos",
+  "ranks": 2,
+  "c": [
+   280,
+   190
+  ],
+  "d": "Cada 8 s, si hay un objetivo, cae un rayo sobre el enemigo con más vida dentro del rango. Hace 5× el daño del disparo y también rebota.",
+  "dl": "Cada 6 s, si hay un objetivo, cae un rayo sobre el enemigo con más vida dentro del rango. Hace 5× el daño del disparo y también rebota."
+ },
+ {
+  "k": "tesla",
+  "tn": "Tesla",
+  "sp": "ele",
+  "spn": "Electrocutor",
+  "id": "accum",
+  "n": "Acumulador",
+  "ranks": 3,
+  "c": [
+   280,
+   190,
+   190
+  ],
+  "d": "Cada impacto aplica 2 stacks de electrizado en vez de 1.",
+  "dl": "Cada impacto aplica 4 stacks de electrizado en vez de 1."
+ },
+ {
+  "k": "tesla",
+  "tn": "Tesla",
+  "sp": "ele",
+  "spn": "Electrocutor",
+  "id": "short",
+  "n": "Cortocircuito",
+  "ranks": 2,
+  "c": [
+   280,
+   190
+  ],
+  "d": "Cuando un enemigo llega a 10 stacks de electrizado, recibe un golpe extra de 3× el daño del disparo y pierde todos sus stacks.",
+  "dl": "Cuando un enemigo llega a 10 stacks de electrizado, recibe un golpe extra de 4× el daño del disparo y pierde todos sus stacks."
+ },
+ {
+  "k": "tesla",
+  "tn": "Tesla",
+  "sp": "ele",
+  "spn": "Electrocutor",
+  "id": "reson",
+  "n": "Resonancia",
+  "ranks": 3,
+  "c": [
+   280,
+   190,
+   190
+  ],
+  "d": "Los stacks de electrizado duran 6 s en vez de 4 s.",
+  "dl": "Los stacks de electrizado duran 10 s en vez de 4 s."
+ },
+ {
+  "k": "sala",
+  "tn": "Salamandra",
+  "sp": "volc",
+  "spn": "Corazón Volcánico",
+  "id": "erupt",
+  "n": "Erupción",
+  "ranks": 2,
+  "c": [
+   280,
+   190
+  ],
+  "d": "Mientras el Calor está lleno, cada 6 s estalla un anillo de fuego alrededor de la torre: aplica 6 stacks de quemadura a todos los enemigos a 1,5 o menos. No gasta Calor.",
+  "dl": "Mientras el Calor está lleno, cada 5 s estalla un anillo de fuego alrededor de la torre: aplica 9 stacks de quemadura a todos los enemigos a 2 o menos. No gasta Calor."
+ },
+ {
+  "k": "sala",
+  "tn": "Salamandra",
+  "sp": "volc",
+  "spn": "Corazón Volcánico",
+  "id": "flare",
+  "n": "Llamarada",
+  "ranks": 2,
+  "c": [
+   280,
+   190
+  ],
+  "d": "Con el Calor alto, el cono también llega más lejos: hasta +0,5 casillas de alcance con el Calor lleno.",
+  "dl": "Con el Calor alto, el cono también llega más lejos: hasta +1 casilla de alcance con el Calor lleno."
+ },
+ {
+  "k": "sala",
+  "tn": "Salamandra",
+  "sp": "volc",
+  "spn": "Corazón Volcánico",
+  "id": "embr",
+  "n": "Brasas internas",
+  "ranks": 1,
+  "c": [
+   420
+  ],
+  "d": "La salamandra se enfría el doble de despacio cuando no tiene objetivo, así que conserva el Calor entre grupos de enemigos.",
+  "dl": ""
+ },
+ {
+  "k": "sala",
+  "tn": "Salamandra",
+  "sp": "forge",
+  "spn": "Aliento de Forja",
+  "id": "melt",
+  "n": "Fundir",
+  "ranks": 2,
+  "c": [
+   280,
+   190
+  ],
+  "d": "Mientras su objetivo tenga 20 stacks de quemadura o más, cada segundo le aplica armadura rota: −2 de armadura, acumulable hasta −10.",
+  "dl": "Mientras su objetivo tenga 15 stacks de quemadura o más, cada segundo le aplica armadura rota: −3 de armadura, acumulable hasta −15."
+ },
+ {
+  "k": "sala",
+  "tn": "Salamandra",
+  "sp": "forge",
+  "spn": "Aliento de Forja",
+  "id": "blue",
+  "n": "Llama azul",
+  "ranks": 2,
+  "c": [
+   280,
+   190
+  ],
+  "d": "Cuando su objetivo supera 30 stacks de quemadura, la llama se vuelve azul y además le hace cada segundo un 25% del daño de su quemadura como daño mágico.",
+  "dl": "Cuando su objetivo supera 25 stacks de quemadura, la llama se vuelve azul y además le hace cada segundo un 40% del daño de su quemadura como daño mágico."
+ },
+ {
+  "k": "sala",
+  "tn": "Salamandra",
+  "sp": "forge",
+  "spn": "Aliento de Forja",
+  "id": "sbite",
+  "n": "Mordisco",
+  "ranks": 2,
+  "c": [
+   280,
+   190
+  ],
+  "d": "Cada 5 s, la salamandra muerde al enemigo que está quemando: un golpe de daño físico igual a 20× sus stacks por tick.",
+  "dl": "Cada 4 s, la salamandra muerde al enemigo que está quemando: un golpe de daño físico igual a 30× sus stacks por tick."
+ },
+ {
+  "k": "flame",
+  "tn": "Lanzallamas",
+  "sp": "detn",
+  "spn": "Detonador",
+  "id": "overp",
+  "n": "Sobrepresión",
+  "ranks": 2,
+  "c": [
+   310,
+   210
+  ],
+  "d": "La explosión es un 30% más grande y hace un +30% de daño.",
+  "dl": "La explosión es un 60% más grande y hace un +60% de daño."
+ },
+ {
+  "k": "flame",
+  "tn": "Lanzallamas",
+  "sp": "detn",
+  "spn": "Detonador",
+  "id": "chainr",
+  "n": "Reacción en cadena",
+  "ranks": 2,
+  "c": [
+   310,
+   210
+  ],
+  "d": "La explosión deja 6 stacks de quemadura a los enemigos que alcanza. Además, un enemigo envenenado explota al momento, sin esperar a los 30 stacks.",
+  "dl": "La explosión deja 10 stacks de quemadura a los enemigos que alcanza. Además, un enemigo envenenado explota al momento, sin esperar a los 30 stacks."
+ },
+ {
+  "k": "flame",
+  "tn": "Lanzallamas",
+  "sp": "detn",
+  "spn": "Detonador",
+  "id": "tarb",
+  "n": "Bidones de brea",
+  "ranks": 2,
+  "c": [
+   310,
+   210
+  ],
+  "d": "Cada 12 s deja un bidón de brea en el camino, dentro de su alcance (hasta 1 a la vez). Al tocarlo un enemigo ardiendo, o el fuego, explota: 15× el daño de un tick a 1 y deja brea ardiendo.",
+  "dl": "Cada 8 s deja un bidón de brea en el camino, dentro de su alcance (hasta 2 a la vez). Al tocarlo un enemigo ardiendo, o el fuego, explota: 15× el daño de un tick a 1 y deja brea ardiendo."
+ },
+ {
+  "k": "flame",
+  "tn": "Lanzallamas",
+  "sp": "muro",
+  "spn": "Muro de fuego",
+  "id": "morew",
+  "n": "Más muros",
+  "ranks": 2,
+  "c": [
+   310,
+   210
+  ],
+  "d": "Mantiene 2 franjas de fuego a la vez, en puntos distintos del camino.",
+  "dl": "Mantiene 3 franjas de fuego a la vez, en puntos distintos del camino."
+ },
+ {
+  "k": "flame",
+  "tn": "Lanzallamas",
+  "sp": "muro",
+  "spn": "Muro de fuego",
+  "id": "densef",
+  "n": "Combustible denso",
+  "ranks": 2,
+  "c": [
+   310,
+   210
+  ],
+  "d": "Las franjas duran 2 s más y meten un +25% de stacks de quemadura.",
+  "dl": "Las franjas duran 4 s más y meten un +50% de stacks de quemadura."
+ },
+ {
+  "k": "flame",
+  "tn": "Lanzallamas",
+  "sp": "muro",
+  "spn": "Muro de fuego",
+  "id": "ash",
+  "n": "Humo y ceniza",
+  "ranks": 2,
+  "c": [
+   310,
+   210
+  ],
+  "d": "Dentro de una franja, los enemigos van un 25% más lentos y atacan a tus unidades un 25% más despacio.",
+  "dl": "Dentro de una franja, los enemigos van un 40% más lentos y atacan a tus unidades un 50% más despacio."
+ },
+ {
+  "k": "acid",
+  "tn": "Chorro de ácido",
+  "sp": "corr",
+  "spn": "Corrosión",
+  "id": "conc",
+  "n": "Ácido concentrado",
+  "ranks": 3,
+  "c": [
+   295,
+   200,
+   200
+  ],
+  "d": "Cada golpe rompe −2 de armadura (armadura rota), acumulable hasta −10, en vez de −1 hasta −5.",
+  "dl": "Cada golpe rompe −4 de armadura (armadura rota), acumulable hasta −20, en vez de −1 hasta −5."
+ },
+ {
+  "k": "acid",
+  "tn": "Chorro de ácido",
+  "sp": "corr",
+  "spn": "Corrosión",
+  "id": "pudd",
+  "n": "Charcos",
+  "ranks": 2,
+  "c": [
+   295,
+   200
+  ],
+  "d": "Los enemigos que mata el veneno de esta torre se deshacen en un charco de veneno que dura 2 s.",
+  "dl": "Los enemigos que mata el veneno de esta torre se deshacen en un charco de veneno que dura 3 s."
+ },
+ {
+  "k": "acid",
+  "tn": "Chorro de ácido",
+  "sp": "corr",
+  "spn": "Corrosión",
+  "id": "sores",
+  "n": "Llagas",
+  "ranks": 2,
+  "c": [
+   295,
+   200
+  ],
+  "d": "Cuando un enemigo se queda sin armadura, cada golpe del chorro tiene un 50% de aplicarle 1 stack de sangrado.",
+  "dl": "Cuando un enemigo se queda sin armadura, cada golpe del chorro tiene un 100% de aplicarle 1 stack de sangrado."
+ },
+ {
+  "k": "acid",
+  "tn": "Chorro de ácido",
+  "sp": "cloud",
+  "spn": "Nube viajera",
+  "id": "dfront",
+  "n": "Doble frente",
+  "ranks": 1,
+  "c": [
+   440
+  ],
+  "d": "Suelta 2 nubes a la vez. En los cruces, cada una se va por una rama distinta.",
+  "dl": ""
+ },
+ {
+  "k": "acid",
+  "tn": "Chorro de ácido",
+  "sp": "cloud",
+  "spn": "Nube viajera",
+  "id": "slowadv",
+  "n": "Avance lento",
+  "ranks": 2,
+  "c": [
+   295,
+   200
+  ],
+  "d": "La nube avanza un 30% más despacio y mete un +50% de stacks de veneno.",
+  "dl": "La nube avanza un 50% más despacio y mete un +100% de stacks de veneno."
+ },
+ {
+  "k": "acid",
+  "tn": "Chorro de ácido",
+  "sp": "cloud",
+  "spn": "Nube viajera",
+  "id": "trailx",
+  "n": "Estela tóxica",
+  "ranks": 2,
+  "c": [
+   295,
+   200
+  ],
+  "d": "La nube deja tras de sí un rastro de veneno que dura 3 s. Además, si alcanza a un enemigo ardiendo, estalla: daño de veneno igual a 10× sus stacks a todos a 1.",
+  "dl": "La nube deja tras de sí un rastro de veneno que dura 5 s. Además, si alcanza a un enemigo ardiendo, estalla: daño de veneno igual a 10× sus stacks a todos a 1."
+ },
+ {
+  "k": "sonic",
+  "tn": "Torre sónica",
+  "sp": "spk",
+  "spn": "Rave de la Resistencia",
+  "id": "bass",
+  "n": "Bajo profundo",
+  "ranks": 2,
+  "c": [
+   320,
+   220
+  ],
+  "d": "Cada 8 s, si hay enemigos, lanza una onda grave: 2× el daño y aturde 0,6 s a los que alcanza.",
+  "dl": "Cada 6 s, si hay enemigos, lanza una onda grave: 3× el daño y aturde 0,8 s a los que alcanza."
+ },
+ {
+  "k": "sonic",
+  "tn": "Torre sónica",
+  "sp": "spk",
+  "spn": "Rave de la Resistencia",
+  "id": "seren",
+  "n": "Serenata bélica",
+  "ranks": 2,
+  "c": [
+   320,
+   220
+  ],
+  "d": "Invoca a un guitarrista rebelde junto a la torre: sus acordes golpean en área (1, 50% del daño) y cada 2 s curan un 5% a las unidades a 2. Si cae, vuelve a los 10 s.",
+  "dl": "Invoca a un guitarrista rebelde junto a la torre: sus acordes golpean en área (1,5, 50% del daño) y cada 2 s curan un 10% a las unidades a 2. Si cae, vuelve a los 10 s."
+ },
+ {
+  "k": "sonic",
+  "tn": "Torre sónica",
+  "sp": "spk",
+  "spn": "Rave de la Resistencia",
+  "id": "feedb",
+  "n": "Acople",
+  "ranks": 2,
+  "c": [
+   320,
+   220
+  ],
+  "d": "Los enemigos ralentizados dentro de su alcance reciben un +15% de daño de tus torres.",
+  "dl": "Los enemigos ralentizados dentro de su alcance reciben un +25% de daño de tus torres."
+ },
+ {
+  "k": "sonic",
+  "tn": "Torre sónica",
+  "sp": "giant",
+  "spn": "Torre sónica gigante",
+  "id": "daze",
+  "n": "Desorientación",
+  "ranks": 1,
+  "c": [
+   485
+  ],
+  "d": "Los enemigos empujados quedan desorientados: se paran 0,4 s y el siguiente golpe que reciben hace un +50%.",
+  "dl": ""
+ },
+ {
+  "k": "sonic",
+  "tn": "Torre sónica",
+  "sp": "giant",
+  "spn": "Torre sónica gigante",
+  "id": "echo",
+  "n": "Eco",
+  "ranks": 2,
+  "c": [
+   320,
+   220
+  ],
+  "d": "Al apagarse una onda, hay un 75% de que suene una réplica con el 60% del daño.",
+  "dl": "Al apagarse una onda, hay un 75% de que suene una réplica con el 60% del daño, y esta a su vez un 40% de que suene una tercera."
+ },
+ {
+  "k": "sonic",
+  "tn": "Torre sónica",
+  "sp": "giant",
+  "spn": "Torre sónica gigante",
+  "id": "swall",
+  "n": "Muro de sonido",
+  "ranks": 1,
+  "c": [
+   485
+  ],
+  "d": "Las ondas empujan también a los voladores, y las élites y los jefes resisten menos el empuje (×1,5 antes de su resistencia).",
+  "dl": ""
+ },
+ {
+  "k": "alien",
+  "tn": "Criaturas alienígenas",
+  "sp": "hive",
+  "spn": "Colmena",
+  "id": "larva",
+  "n": "Larvas",
+  "ranks": 3,
+  "c": [
+   250,
+   170,
+   170
+  ],
+  "d": "Al morir, cada criatura suelta 2 larvas que pelean 6 s (con menos vida y daño).",
+  "dl": "Al morir, cada criatura suelta 3 larvas que pelean 10 s (con menos vida y daño)."
+ },
+ {
+  "k": "alien",
+  "tn": "Criaturas alienígenas",
+  "sp": "hive",
+  "spn": "Colmena",
+  "id": "brood",
+  "n": "Puesta",
+  "ranks": 3,
+  "c": [
+   250,
+   170,
+   170
+  ],
+  "d": "Cada 10 s nace una criatura extra, hasta 2 más que el grupo. Las extra no reaparecen al morir.",
+  "dl": "Cada 7 s nace una criatura extra, hasta 4 más que el grupo. Las extra no reaparecen al morir."
+ },
+ {
+  "k": "alien",
+  "tn": "Criaturas alienígenas",
+  "sp": "hive",
+  "spn": "Colmena",
+  "id": "swcor",
+  "n": "Mordisco ácido",
+  "ranks": 3,
+  "c": [
+   250,
+   170,
+   170
+  ],
+  "d": "Cada criatura que muerde al mismo enemigo le deja resistencia mágica rota: −6 mientras siga encima (puede quedar negativa).",
+  "dl": "Cada criatura que muerde al mismo enemigo le deja resistencia mágica rota: −12 mientras siga encima (puede quedar negativa)."
+ },
+ {
+  "k": "alien",
+  "tn": "Criaturas alienígenas",
+  "sp": "pred",
+  "spn": "Depredadores",
+  "id": "devour",
+  "n": "Devorar",
+  "ranks": 3,
+  "c": [
+   250,
+   170,
+   170
+  ],
+  "d": "Si el enemigo baja del 15% de vida (élites y jefes no), se lo comen de golpe y se curan la mitad de su vida.",
+  "dl": "Si el enemigo baja del 25% de vida (élites y jefes no), se lo comen de golpe y se curan la mitad de su vida."
+ },
+ {
+  "k": "alien",
+  "tn": "Criaturas alienígenas",
+  "sp": "pred",
+  "spn": "Depredadores",
+  "id": "ambush",
+  "n": "Emboscada",
+  "ranks": 2,
+  "c": [
+   250,
+   170
+  ],
+  "d": "Cada 9 s, un depredador salta sobre un enemigo a su alcance, le hace el doble de daño y lo aturde 0,6 s.",
+  "dl": "Cada 6 s, un depredador salta sobre un enemigo a su alcance, le hace el doble de daño y lo aturde 1 s."
+ },
+ {
+  "k": "alien",
+  "tn": "Criaturas alienígenas",
+  "sp": "pred",
+  "spn": "Depredadores",
+  "id": "frenzy",
+  "n": "Frenesí",
+  "ranks": 3,
+  "c": [
+   250,
+   170,
+   170
+  ],
+  "d": "Al matar, ataca un 15% más rápido durante 4 s (se acumula hasta 3 veces).",
+  "dl": "Al matar, ataca un 25% más rápido durante 4 s (se acumula hasta 3 veces)."
+ }
+]

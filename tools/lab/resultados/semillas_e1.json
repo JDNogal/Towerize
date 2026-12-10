@@ -1,0 +1,1562 @@
+[
+ {
+  "pz": 1,
+  "hero": "reinhart",
+  "seed": 1,
+  "gold": 150,
+  "deck": [
+   "arrow",
+   "bastion"
+  ],
+  "salida": [
+   "2,2"
+  ],
+  "cofres": [
+   "2,3(d1,S)",
+   "3,2(d1,E)",
+   "2,1(d1,N)"
+  ],
+  "eventos": [
+   "lighthouse@4,1(d3,NE)",
+   "chest@4,4(d4,SE)"
+  ],
+  "lados": 5,
+  "dmed": "2.0",
+  "reliq": [
+   "barricade"
+  ],
+  "piezas": [
+   "7x",
+   "7x",
+   "7x"
+  ]
+ },
+ {
+  "pz": 1,
+  "hero": "reinhart",
+  "seed": 2,
+  "gold": 150,
+  "deck": [
+   "arrow",
+   "bastion"
+  ],
+  "salida": [
+   "2,2"
+  ],
+  "cofres": [
+   "2,1(d1,N)",
+   "3,1(d2,NE)",
+   "4,2(d2,E)"
+  ],
+  "eventos": [
+   "merchant@3,0(d3,NE)",
+   "pigs@0,1(d3,NO)",
+   "shrine@0,0(d4,NO)"
+  ],
+  "lados": 4,
+  "dmed": "2.5",
+  "reliq": [
+   "barricade"
+  ],
+  "piezas": [
+   "7x",
+   "7x",
+   "7x"
+  ]
+ },
+ {
+  "pz": 1,
+  "hero": "reinhart",
+  "seed": 3,
+  "gold": 150,
+  "deck": [
+   "arrow",
+   "bastion"
+  ],
+  "salida": [
+   "2,2"
+  ],
+  "cofres": [
+   "2,1(d1,N)",
+   "3,1(d2,NE)",
+   "3,4(d3,SE)"
+  ],
+  "eventos": [
+   "chest@0,0(d4,NO)",
+   "guild@0,1(d3,NO)"
+  ],
+  "lados": 4,
+  "dmed": "2.6",
+  "reliq": [
+   "barricade"
+  ],
+  "piezas": [
+   "7x",
+   "7x",
+   "7x"
+  ]
+ },
+ {
+  "pz": 1,
+  "hero": "reinhart",
+  "seed": 4,
+  "gold": 150,
+  "deck": [
+   "arrow",
+   "bastion"
+  ],
+  "salida": [
+   "2,2"
+  ],
+  "cofres": [
+   "1,0(d3,NO)",
+   "0,2(d2,O)",
+   "1,3(d2,SO)"
+  ],
+  "eventos": [
+   "merchant@4,1(d3,NE)",
+   "shrine@3,0(d3,NE)",
+   "guild@4,3(d3,SE)"
+  ],
+  "lados": 5,
+  "dmed": "2.7",
+  "reliq": [
+   "barricade"
+  ],
+  "piezas": [
+   "7x",
+   "7x",
+   "7x"
+  ]
+ },
+ {
+  "pz": 1,
+  "hero": "sylvana",
+  "seed": 1,
+  "gold": 150,
+  "deck": [
+   "arrow",
+   "monk"
+  ],
+  "salida": [
+   "2,2"
+  ],
+  "cofres": [
+   "2,3(d1,S)",
+   "3,2(d1,E)",
+   "2,1(d1,N)"
+  ],
+  "eventos": [
+   "lighthouse@4,1(d3,NE)",
+   "chest@4,4(d4,SE)"
+  ],
+  "lados": 5,
+  "dmed": "2.0",
+  "reliq": [
+   "quiver"
+  ],
+  "piezas": [
+   "7x",
+   "7x",
+   "7x"
+  ]
+ },
+ {
+  "pz": 1,
+  "hero": "sylvana",
+  "seed": 2,
+  "gold": 150,
+  "deck": [
+   "arrow",
+   "monk"
+  ],
+  "salida": [
+   "2,2"
+  ],
+  "cofres": [
+   "2,1(d1,N)",
+   "3,1(d2,NE)",
+   "4,2(d2,E)"
+  ],
+  "eventos": [
+   "merchant@3,0(d3,NE)",
+   "pigs@0,1(d3,NO)",
+   "shrine@0,0(d4,NO)"
+  ],
+  "lados": 4,
+  "dmed": "2.5",
+  "reliq": [
+   "quiver"
+  ],
+  "piezas": [
+   "7x",
+   "7x",
+   "7x"
+  ]
+ },
+ {
+  "pz": 1,
+  "hero": "sylvana",
+  "seed": 3,
+  "gold": 150,
+  "deck": [
+   "arrow",
+   "monk"
+  ],
+  "salida": [
+   "2,2"
+  ],
+  "cofres": [
+   "2,1(d1,N)",
+   "3,1(d2,NE)",
+   "3,4(d3,SE)"
+  ],
+  "eventos": [
+   "chest@0,0(d4,NO)",
+   "guild@0,1(d3,NO)"
+  ],
+  "lados": 4,
+  "dmed": "2.6",
+  "reliq": [
+   "quiver"
+  ],
+  "piezas": [
+   "7x",
+   "7x",
+   "7x"
+  ]
+ },
+ {
+  "pz": 1,
+  "hero": "sylvana",
+  "seed": 4,
+  "gold": 150,
+  "deck": [
+   "arrow",
+   "monk"
+  ],
+  "salida": [
+   "2,2"
+  ],
+  "cofres": [
+   "1,0(d3,NO)",
+   "0,2(d2,O)",
+   "1,3(d2,SO)"
+  ],
+  "eventos": [
+   "merchant@4,1(d3,NE)",
+   "shrine@3,0(d3,NE)",
+   "guild@4,3(d3,SE)"
+  ],
+  "lados": 5,
+  "dmed": "2.7",
+  "reliq": [
+   "quiver"
+  ],
+  "piezas": [
+   "7x",
+   "7x",
+   "7x"
+  ]
+ },
+ {
+  "pz": 1,
+  "hero": "radagast",
+  "seed": 1,
+  "gold": 150,
+  "deck": [
+   "orb",
+   "augur"
+  ],
+  "salida": [
+   "2,2"
+  ],
+  "cofres": [
+   "2,3(d1,S)",
+   "3,2(d1,E)",
+   "2,1(d1,N)"
+  ],
+  "eventos": [
+   "lighthouse@4,1(d3,NE)",
+   "chest@4,4(d4,SE)"
+  ],
+  "lados": 5,
+  "dmed": "2.0",
+  "reliq": [
+   "tome"
+  ],
+  "piezas": [
+   "7x",
+   "7x",
+   "7x"
+  ]
+ },
+ {
+  "pz": 1,
+  "hero": "radagast",
+  "seed": 2,
+  "gold": 150,
+  "deck": [
+   "orb",
+   "augur"
+  ],
+  "salida": [
+   "2,2"
+  ],
+  "cofres": [
+   "2,1(d1,N)",
+   "3,1(d2,NE)",
+   "4,2(d2,E)"
+  ],
+  "eventos": [
+   "merchant@3,0(d3,NE)",
+   "pigs@0,1(d3,NO)",
+   "shrine@0,0(d4,NO)"
+  ],
+  "lados": 4,
+  "dmed": "2.5",
+  "reliq": [
+   "tome"
+  ],
+  "piezas": [
+   "7x",
+   "7x",
+   "7x"
+  ]
+ },
+ {
+  "pz": 1,
+  "hero": "radagast",
+  "seed": 3,
+  "gold": 150,
+  "deck": [
+   "orb",
+   "augur"
+  ],
+  "salida": [
+   "2,2"
+  ],
+  "cofres": [
+   "2,1(d1,N)",
+   "3,1(d2,NE)",
+   "3,4(d3,SE)"
+  ],
+  "eventos": [
+   "chest@0,0(d4,NO)",
+   "guild@0,1(d3,NO)"
+  ],
+  "lados": 4,
+  "dmed": "2.6",
+  "reliq": [
+   "tome"
+  ],
+  "piezas": [
+   "7x",
+   "7x",
+   "7x"
+  ]
+ },
+ {
+  "pz": 1,
+  "hero": "radagast",
+  "seed": 4,
+  "gold": 150,
+  "deck": [
+   "orb",
+   "augur"
+  ],
+  "salida": [
+   "2,2"
+  ],
+  "cofres": [
+   "1,0(d3,NO)",
+   "0,2(d2,O)",
+   "1,3(d2,SO)"
+  ],
+  "eventos": [
+   "merchant@4,1(d3,NE)",
+   "shrine@3,0(d3,NE)",
+   "guild@4,3(d3,SE)"
+  ],
+  "lados": 5,
+  "dmed": "2.7",
+  "reliq": [
+   "tome"
+  ],
+  "piezas": [
+   "7x",
+   "7x",
+   "7x"
+  ]
+ },
+ {
+  "pz": 1,
+  "hero": "yrsa",
+  "seed": 1,
+  "gold": 150,
+  "deck": [
+   "sala",
+   "frost"
+  ],
+  "salida": [
+   "2,2"
+  ],
+  "cofres": [
+   "2,3(d1,S)",
+   "3,2(d1,E)",
+   "2,1(d1,N)"
+  ],
+  "eventos": [
+   "lighthouse@4,1(d3,NE)",
+   "chest@4,4(d4,SE)"
+  ],
+  "lados": 5,
+  "dmed": "2.0",
+  "reliq": [
+   "balance"
+  ],
+  "piezas": [
+   "7x",
+   "7x",
+   "7x"
+  ]
+ },
+ {
+  "pz": 1,
+  "hero": "yrsa",
+  "seed": 2,
+  "gold": 150,
+  "deck": [
+   "sala",
+   "frost"
+  ],
+  "salida": [
+   "2,2"
+  ],
+  "cofres": [
+   "2,1(d1,N)",
+   "3,1(d2,NE)",
+   "4,2(d2,E)"
+  ],
+  "eventos": [
+   "merchant@3,0(d3,NE)",
+   "pigs@0,1(d3,NO)",
+   "shrine@0,0(d4,NO)"
+  ],
+  "lados": 4,
+  "dmed": "2.5",
+  "reliq": [
+   "balance"
+  ],
+  "piezas": [
+   "7x",
+   "7x",
+   "7x"
+  ]
+ },
+ {
+  "pz": 1,
+  "hero": "yrsa",
+  "seed": 3,
+  "gold": 150,
+  "deck": [
+   "sala",
+   "frost"
+  ],
+  "salida": [
+   "2,2"
+  ],
+  "cofres": [
+   "2,1(d1,N)",
+   "3,1(d2,NE)",
+   "3,4(d3,SE)"
+  ],
+  "eventos": [
+   "chest@0,0(d4,NO)",
+   "guild@0,1(d3,NO)"
+  ],
+  "lados": 4,
+  "dmed": "2.6",
+  "reliq": [
+   "balance"
+  ],
+  "piezas": [
+   "7x",
+   "7x",
+   "7x"
+  ]
+ },
+ {
+  "pz": 1,
+  "hero": "yrsa",
+  "seed": 4,
+  "gold": 150,
+  "deck": [
+   "sala",
+   "frost"
+  ],
+  "salida": [
+   "2,2"
+  ],
+  "cofres": [
+   "1,0(d3,NO)",
+   "0,2(d2,O)",
+   "1,3(d2,SO)"
+  ],
+  "eventos": [
+   "merchant@4,1(d3,NE)",
+   "shrine@3,0(d3,NE)",
+   "guild@4,3(d3,SE)"
+  ],
+  "lados": 5,
+  "dmed": "2.7",
+  "reliq": [
+   "balance"
+  ],
+  "piezas": [
+   "7x",
+   "7x",
+   "7x"
+  ]
+ },
+ {
+  "pz": 2,
+  "hero": "reinhart",
+  "seed": 1,
+  "gold": 150,
+  "deck": [
+   "arrow",
+   "bastion"
+  ],
+  "salida": [
+   "2,2"
+  ],
+  "cofres": [
+   "2,3(d1,S)",
+   "3,2(d1,E)",
+   "2,1(d1,N)"
+  ],
+  "eventos": [
+   "lighthouse@4,1(d3,NE)",
+   "chest@4,4(d4,SE)"
+  ],
+  "lados": 5,
+  "dmed": "2.0",
+  "reliq": [
+   "barricade"
+  ],
+  "piezas": [
+   "7x",
+   "7x",
+   "7x"
+  ]
+ },
+ {
+  "pz": 2,
+  "hero": "reinhart",
+  "seed": 2,
+  "gold": 150,
+  "deck": [
+   "arrow",
+   "bastion"
+  ],
+  "salida": [
+   "2,2"
+  ],
+  "cofres": [
+   "2,1(d1,N)",
+   "3,1(d2,NE)",
+   "4,2(d2,E)"
+  ],
+  "eventos": [
+   "merchant@3,0(d3,NE)",
+   "pigs@0,1(d3,NO)",
+   "shrine@0,0(d4,NO)"
+  ],
+  "lados": 4,
+  "dmed": "2.5",
+  "reliq": [
+   "barricade"
+  ],
+  "piezas": [
+   "7x",
+   "7x",
+   "7x"
+  ]
+ },
+ {
+  "pz": 2,
+  "hero": "reinhart",
+  "seed": 3,
+  "gold": 150,
+  "deck": [
+   "arrow",
+   "bastion"
+  ],
+  "salida": [
+   "2,2"
+  ],
+  "cofres": [
+   "2,1(d1,N)",
+   "3,1(d2,NE)",
+   "3,4(d3,SE)"
+  ],
+  "eventos": [
+   "chest@0,0(d4,NO)",
+   "guild@0,1(d3,NO)"
+  ],
+  "lados": 4,
+  "dmed": "2.6",
+  "reliq": [
+   "barricade"
+  ],
+  "piezas": [
+   "7x",
+   "7x",
+   "7x"
+  ]
+ },
+ {
+  "pz": 2,
+  "hero": "reinhart",
+  "seed": 4,
+  "gold": 150,
+  "deck": [
+   "arrow",
+   "bastion"
+  ],
+  "salida": [
+   "2,2"
+  ],
+  "cofres": [
+   "1,0(d3,NO)",
+   "0,2(d2,O)",
+   "1,3(d2,SO)"
+  ],
+  "eventos": [
+   "merchant@4,1(d3,NE)",
+   "shrine@3,0(d3,NE)",
+   "guild@4,3(d3,SE)"
+  ],
+  "lados": 5,
+  "dmed": "2.7",
+  "reliq": [
+   "barricade"
+  ],
+  "piezas": [
+   "7x",
+   "7x",
+   "7x"
+  ]
+ },
+ {
+  "pz": 2,
+  "hero": "sylvana",
+  "seed": 1,
+  "gold": 150,
+  "deck": [
+   "arrow",
+   "monk"
+  ],
+  "salida": [
+   "2,2"
+  ],
+  "cofres": [
+   "2,3(d1,S)",
+   "3,2(d1,E)",
+   "2,1(d1,N)"
+  ],
+  "eventos": [
+   "lighthouse@4,1(d3,NE)",
+   "chest@4,4(d4,SE)"
+  ],
+  "lados": 5,
+  "dmed": "2.0",
+  "reliq": [
+   "quiver"
+  ],
+  "piezas": [
+   "7x",
+   "7x",
+   "7x"
+  ]
+ },
+ {
+  "pz": 2,
+  "hero": "sylvana",
+  "seed": 2,
+  "gold": 150,
+  "deck": [
+   "arrow",
+   "monk"
+  ],
+  "salida": [
+   "2,2"
+  ],
+  "cofres": [
+   "2,1(d1,N)",
+   "3,1(d2,NE)",
+   "4,2(d2,E)"
+  ],
+  "eventos": [
+   "merchant@3,0(d3,NE)",
+   "pigs@0,1(d3,NO)",
+   "shrine@0,0(d4,NO)"
+  ],
+  "lados": 4,
+  "dmed": "2.5",
+  "reliq": [
+   "quiver"
+  ],
+  "piezas": [
+   "7x",
+   "7x",
+   "7x"
+  ]
+ },
+ {
+  "pz": 2,
+  "hero": "sylvana",
+  "seed": 3,
+  "gold": 150,
+  "deck": [
+   "arrow",
+   "monk"
+  ],
+  "salida": [
+   "2,2"
+  ],
+  "cofres": [
+   "2,1(d1,N)",
+   "3,1(d2,NE)",
+   "3,4(d3,SE)"
+  ],
+  "eventos": [
+   "chest@0,0(d4,NO)",
+   "guild@0,1(d3,NO)"
+  ],
+  "lados": 4,
+  "dmed": "2.6",
+  "reliq": [
+   "quiver"
+  ],
+  "piezas": [
+   "7x",
+   "7x",
+   "7x"
+  ]
+ },
+ {
+  "pz": 2,
+  "hero": "sylvana",
+  "seed": 4,
+  "gold": 150,
+  "deck": [
+   "arrow",
+   "monk"
+  ],
+  "salida": [
+   "2,2"
+  ],
+  "cofres": [
+   "1,0(d3,NO)",
+   "0,2(d2,O)",
+   "1,3(d2,SO)"
+  ],
+  "eventos": [
+   "merchant@4,1(d3,NE)",
+   "shrine@3,0(d3,NE)",
+   "guild@4,3(d3,SE)"
+  ],
+  "lados": 5,
+  "dmed": "2.7",
+  "reliq": [
+   "quiver"
+  ],
+  "piezas": [
+   "7x",
+   "7x",
+   "7x"
+  ]
+ },
+ {
+  "pz": 2,
+  "hero": "radagast",
+  "seed": 1,
+  "gold": 150,
+  "deck": [
+   "orb",
+   "augur"
+  ],
+  "salida": [
+   "2,2"
+  ],
+  "cofres": [
+   "2,3(d1,S)",
+   "3,2(d1,E)",
+   "2,1(d1,N)"
+  ],
+  "eventos": [
+   "lighthouse@4,1(d3,NE)",
+   "chest@4,4(d4,SE)"
+  ],
+  "lados": 5,
+  "dmed": "2.0",
+  "reliq": [
+   "tome"
+  ],
+  "piezas": [
+   "7x",
+   "7x",
+   "7x"
+  ]
+ },
+ {
+  "pz": 2,
+  "hero": "radagast",
+  "seed": 2,
+  "gold": 150,
+  "deck": [
+   "orb",
+   "augur"
+  ],
+  "salida": [
+   "2,2"
+  ],
+  "cofres": [
+   "2,1(d1,N)",
+   "3,1(d2,NE)",
+   "4,2(d2,E)"
+  ],
+  "eventos": [
+   "merchant@3,0(d3,NE)",
+   "pigs@0,1(d3,NO)",
+   "shrine@0,0(d4,NO)"
+  ],
+  "lados": 4,
+  "dmed": "2.5",
+  "reliq": [
+   "tome"
+  ],
+  "piezas": [
+   "7x",
+   "7x",
+   "7x"
+  ]
+ },
+ {
+  "pz": 2,
+  "hero": "radagast",
+  "seed": 3,
+  "gold": 150,
+  "deck": [
+   "orb",
+   "augur"
+  ],
+  "salida": [
+   "2,2"
+  ],
+  "cofres": [
+   "2,1(d1,N)",
+   "3,1(d2,NE)",
+   "3,4(d3,SE)"
+  ],
+  "eventos": [
+   "chest@0,0(d4,NO)",
+   "guild@0,1(d3,NO)"
+  ],
+  "lados": 4,
+  "dmed": "2.6",
+  "reliq": [
+   "tome"
+  ],
+  "piezas": [
+   "7x",
+   "7x",
+   "7x"
+  ]
+ },
+ {
+  "pz": 2,
+  "hero": "radagast",
+  "seed": 4,
+  "gold": 150,
+  "deck": [
+   "orb",
+   "augur"
+  ],
+  "salida": [
+   "2,2"
+  ],
+  "cofres": [
+   "1,0(d3,NO)",
+   "0,2(d2,O)",
+   "1,3(d2,SO)"
+  ],
+  "eventos": [
+   "merchant@4,1(d3,NE)",
+   "shrine@3,0(d3,NE)",
+   "guild@4,3(d3,SE)"
+  ],
+  "lados": 5,
+  "dmed": "2.7",
+  "reliq": [
+   "tome"
+  ],
+  "piezas": [
+   "7x",
+   "7x",
+   "7x"
+  ]
+ },
+ {
+  "pz": 2,
+  "hero": "yrsa",
+  "seed": 1,
+  "gold": 150,
+  "deck": [
+   "sala",
+   "frost"
+  ],
+  "salida": [
+   "2,2"
+  ],
+  "cofres": [
+   "2,3(d1,S)",
+   "3,2(d1,E)",
+   "2,1(d1,N)"
+  ],
+  "eventos": [
+   "lighthouse@4,1(d3,NE)",
+   "chest@4,4(d4,SE)"
+  ],
+  "lados": 5,
+  "dmed": "2.0",
+  "reliq": [
+   "balance"
+  ],
+  "piezas": [
+   "7x",
+   "7x",
+   "7x"
+  ]
+ },
+ {
+  "pz": 2,
+  "hero": "yrsa",
+  "seed": 2,
+  "gold": 150,
+  "deck": [
+   "sala",
+   "frost"
+  ],
+  "salida": [
+   "2,2"
+  ],
+  "cofres": [
+   "2,1(d1,N)",
+   "3,1(d2,NE)",
+   "4,2(d2,E)"
+  ],
+  "eventos": [
+   "merchant@3,0(d3,NE)",
+   "pigs@0,1(d3,NO)",
+   "shrine@0,0(d4,NO)"
+  ],
+  "lados": 4,
+  "dmed": "2.5",
+  "reliq": [
+   "balance"
+  ],
+  "piezas": [
+   "7x",
+   "7x",
+   "7x"
+  ]
+ },
+ {
+  "pz": 2,
+  "hero": "yrsa",
+  "seed": 3,
+  "gold": 150,
+  "deck": [
+   "sala",
+   "frost"
+  ],
+  "salida": [
+   "2,2"
+  ],
+  "cofres": [
+   "2,1(d1,N)",
+   "3,1(d2,NE)",
+   "3,4(d3,SE)"
+  ],
+  "eventos": [
+   "chest@0,0(d4,NO)",
+   "guild@0,1(d3,NO)"
+  ],
+  "lados": 4,
+  "dmed": "2.6",
+  "reliq": [
+   "balance"
+  ],
+  "piezas": [
+   "7x",
+   "7x",
+   "7x"
+  ]
+ },
+ {
+  "pz": 2,
+  "hero": "yrsa",
+  "seed": 4,
+  "gold": 150,
+  "deck": [
+   "sala",
+   "frost"
+  ],
+  "salida": [
+   "2,2"
+  ],
+  "cofres": [
+   "1,0(d3,NO)",
+   "0,2(d2,O)",
+   "1,3(d2,SO)"
+  ],
+  "eventos": [
+   "merchant@4,1(d3,NE)",
+   "shrine@3,0(d3,NE)",
+   "guild@4,3(d3,SE)"
+  ],
+  "lados": 5,
+  "dmed": "2.7",
+  "reliq": [
+   "balance"
+  ],
+  "piezas": [
+   "7x",
+   "7x",
+   "7x"
+  ]
+ },
+ {
+  "pz": 3,
+  "hero": "reinhart",
+  "seed": 1,
+  "gold": 150,
+  "deck": [
+   "arrow",
+   "bastion"
+  ],
+  "salida": [
+   "2,2"
+  ],
+  "cofres": [
+   "2,3(d1,S)",
+   "3,2(d1,E)",
+   "2,1(d1,N)"
+  ],
+  "eventos": [
+   "lighthouse@4,1(d3,NE)",
+   "chest@4,4(d4,SE)"
+  ],
+  "lados": 5,
+  "dmed": "2.0",
+  "reliq": [
+   "barricade"
+  ],
+  "piezas": [
+   "7x",
+   "7x",
+   "7x"
+  ]
+ },
+ {
+  "pz": 3,
+  "hero": "reinhart",
+  "seed": 2,
+  "gold": 150,
+  "deck": [
+   "arrow",
+   "bastion"
+  ],
+  "salida": [
+   "2,2"
+  ],
+  "cofres": [
+   "2,1(d1,N)",
+   "3,1(d2,NE)",
+   "4,2(d2,E)"
+  ],
+  "eventos": [
+   "merchant@3,0(d3,NE)",
+   "pigs@0,1(d3,NO)",
+   "shrine@0,0(d4,NO)"
+  ],
+  "lados": 4,
+  "dmed": "2.5",
+  "reliq": [
+   "barricade"
+  ],
+  "piezas": [
+   "7x",
+   "7x",
+   "7x"
+  ]
+ },
+ {
+  "pz": 3,
+  "hero": "reinhart",
+  "seed": 3,
+  "gold": 150,
+  "deck": [
+   "arrow",
+   "bastion"
+  ],
+  "salida": [
+   "2,2"
+  ],
+  "cofres": [
+   "2,1(d1,N)",
+   "3,1(d2,NE)",
+   "3,4(d3,SE)"
+  ],
+  "eventos": [
+   "chest@0,0(d4,NO)",
+   "guild@0,1(d3,NO)"
+  ],
+  "lados": 4,
+  "dmed": "2.6",
+  "reliq": [
+   "barricade"
+  ],
+  "piezas": [
+   "7x",
+   "7x",
+   "7x"
+  ]
+ },
+ {
+  "pz": 3,
+  "hero": "reinhart",
+  "seed": 4,
+  "gold": 150,
+  "deck": [
+   "arrow",
+   "bastion"
+  ],
+  "salida": [
+   "2,2"
+  ],
+  "cofres": [
+   "1,0(d3,NO)",
+   "0,2(d2,O)",
+   "1,3(d2,SO)"
+  ],
+  "eventos": [
+   "merchant@4,1(d3,NE)",
+   "shrine@3,0(d3,NE)",
+   "guild@4,3(d3,SE)"
+  ],
+  "lados": 5,
+  "dmed": "2.7",
+  "reliq": [
+   "barricade"
+  ],
+  "piezas": [
+   "7x",
+   "7x",
+   "7x"
+  ]
+ },
+ {
+  "pz": 3,
+  "hero": "sylvana",
+  "seed": 1,
+  "gold": 150,
+  "deck": [
+   "arrow",
+   "monk"
+  ],
+  "salida": [
+   "2,2"
+  ],
+  "cofres": [
+   "2,3(d1,S)",
+   "3,2(d1,E)",
+   "2,1(d1,N)"
+  ],
+  "eventos": [
+   "lighthouse@4,1(d3,NE)",
+   "chest@4,4(d4,SE)"
+  ],
+  "lados": 5,
+  "dmed": "2.0",
+  "reliq": [
+   "quiver"
+  ],
+  "piezas": [
+   "7x",
+   "7x",
+   "7x"
+  ]
+ },
+ {
+  "pz": 3,
+  "hero": "sylvana",
+  "seed": 2,
+  "gold": 150,
+  "deck": [
+   "arrow",
+   "monk"
+  ],
+  "salida": [
+   "2,2"
+  ],
+  "cofres": [
+   "2,1(d1,N)",
+   "3,1(d2,NE)",
+   "4,2(d2,E)"
+  ],
+  "eventos": [
+   "merchant@3,0(d3,NE)",
+   "pigs@0,1(d3,NO)",
+   "shrine@0,0(d4,NO)"
+  ],
+  "lados": 4,
+  "dmed": "2.5",
+  "reliq": [
+   "quiver"
+  ],
+  "piezas": [
+   "7x",
+   "7x",
+   "7x"
+  ]
+ },
+ {
+  "pz": 3,
+  "hero": "sylvana",
+  "seed": 3,
+  "gold": 150,
+  "deck": [
+   "arrow",
+   "monk"
+  ],
+  "salida": [
+   "2,2"
+  ],
+  "cofres": [
+   "2,1(d1,N)",
+   "3,1(d2,NE)",
+   "3,4(d3,SE)"
+  ],
+  "eventos": [
+   "chest@0,0(d4,NO)",
+   "guild@0,1(d3,NO)"
+  ],
+  "lados": 4,
+  "dmed": "2.6",
+  "reliq": [
+   "quiver"
+  ],
+  "piezas": [
+   "7x",
+   "7x",
+   "7x"
+  ]
+ },
+ {
+  "pz": 3,
+  "hero": "sylvana",
+  "seed": 4,
+  "gold": 150,
+  "deck": [
+   "arrow",
+   "monk"
+  ],
+  "salida": [
+   "2,2"
+  ],
+  "cofres": [
+   "1,0(d3,NO)",
+   "0,2(d2,O)",
+   "1,3(d2,SO)"
+  ],
+  "eventos": [
+   "merchant@4,1(d3,NE)",
+   "shrine@3,0(d3,NE)",
+   "guild@4,3(d3,SE)"
+  ],
+  "lados": 5,
+  "dmed": "2.7",
+  "reliq": [
+   "quiver"
+  ],
+  "piezas": [
+   "7x",
+   "7x",
+   "7x"
+  ]
+ },
+ {
+  "pz": 3,
+  "hero": "radagast",
+  "seed": 1,
+  "gold": 150,
+  "deck": [
+   "orb",
+   "augur"
+  ],
+  "salida": [
+   "2,2"
+  ],
+  "cofres": [
+   "2,3(d1,S)",
+   "3,2(d1,E)",
+   "2,1(d1,N)"
+  ],
+  "eventos": [
+   "lighthouse@4,1(d3,NE)",
+   "chest@4,4(d4,SE)"
+  ],
+  "lados": 5,
+  "dmed": "2.0",
+  "reliq": [
+   "tome"
+  ],
+  "piezas": [
+   "7x",
+   "7x",
+   "7x"
+  ]
+ },
+ {
+  "pz": 3,
+  "hero": "radagast",
+  "seed": 2,
+  "gold": 150,
+  "deck": [
+   "orb",
+   "augur"
+  ],
+  "salida": [
+   "2,2"
+  ],
+  "cofres": [
+   "2,1(d1,N)",
+   "3,1(d2,NE)",
+   "4,2(d2,E)"
+  ],
+  "eventos": [
+   "merchant@3,0(d3,NE)",
+   "pigs@0,1(d3,NO)",
+   "shrine@0,0(d4,NO)"
+  ],
+  "lados": 4,
+  "dmed": "2.5",
+  "reliq": [
+   "tome"
+  ],
+  "piezas": [
+   "7x",
+   "7x",
+   "7x"
+  ]
+ },
+ {
+  "pz": 3,
+  "hero": "radagast",
+  "seed": 3,
+  "gold": 150,
+  "deck": [
+   "orb",
+   "augur"
+  ],
+  "salida": [
+   "2,2"
+  ],
+  "cofres": [
+   "2,1(d1,N)",
+   "3,1(d2,NE)",
+   "3,4(d3,SE)"
+  ],
+  "eventos": [
+   "chest@0,0(d4,NO)",
+   "guild@0,1(d3,NO)"
+  ],
+  "lados": 4,
+  "dmed": "2.6",
+  "reliq": [
+   "tome"
+  ],
+  "piezas": [
+   "7x",
+   "7x",
+   "7x"
+  ]
+ },
+ {
+  "pz": 3,
+  "hero": "radagast",
+  "seed": 4,
+  "gold": 150,
+  "deck": [
+   "orb",
+   "augur"
+  ],
+  "salida": [
+   "2,2"
+  ],
+  "cofres": [
+   "1,0(d3,NO)",
+   "0,2(d2,O)",
+   "1,3(d2,SO)"
+  ],
+  "eventos": [
+   "merchant@4,1(d3,NE)",
+   "shrine@3,0(d3,NE)",
+   "guild@4,3(d3,SE)"
+  ],
+  "lados": 5,
+  "dmed": "2.7",
+  "reliq": [
+   "tome"
+  ],
+  "piezas": [
+   "7x",
+   "7x",
+   "7x"
+  ]
+ },
+ {
+  "pz": 3,
+  "hero": "yrsa",
+  "seed": 1,
+  "gold": 150,
+  "deck": [
+   "sala",
+   "frost"
+  ],
+  "salida": [
+   "2,2"
+  ],
+  "cofres": [
+   "2,3(d1,S)",
+   "3,2(d1,E)",
+   "2,1(d1,N)"
+  ],
+  "eventos": [
+   "lighthouse@4,1(d3,NE)",
+   "chest@4,4(d4,SE)"
+  ],
+  "lados": 5,
+  "dmed": "2.0",
+  "reliq": [
+   "balance"
+  ],
+  "piezas": [
+   "7x",
+   "7x",
+   "7x"
+  ]
+ },
+ {
+  "pz": 3,
+  "hero": "yrsa",
+  "seed": 2,
+  "gold": 150,
+  "deck": [
+   "sala",
+   "frost"
+  ],
+  "salida": [
+   "2,2"
+  ],
+  "cofres": [
+   "2,1(d1,N)",
+   "3,1(d2,NE)",
+   "4,2(d2,E)"
+  ],
+  "eventos": [
+   "merchant@3,0(d3,NE)",
+   "pigs@0,1(d3,NO)",
+   "shrine@0,0(d4,NO)"
+  ],
+  "lados": 4,
+  "dmed": "2.5",
+  "reliq": [
+   "balance"
+  ],
+  "piezas": [
+   "7x",
+   "7x",
+   "7x"
+  ]
+ },
+ {
+  "pz": 3,
+  "hero": "yrsa",
+  "seed": 3,
+  "gold": 150,
+  "deck": [
+   "sala",
+   "frost"
+  ],
+  "salida": [
+   "2,2"
+  ],
+  "cofres": [
+   "2,1(d1,N)",
+   "3,1(d2,NE)",
+   "3,4(d3,SE)"
+  ],
+  "eventos": [
+   "chest@0,0(d4,NO)",
+   "guild@0,1(d3,NO)"
+  ],
+  "lados": 4,
+  "dmed": "2.6",
+  "reliq": [
+   "balance"
+  ],
+  "piezas": [
+   "7x",
+   "7x",
+   "7x"
+  ]
+ },
+ {
+  "pz": 3,
+  "hero": "yrsa",
+  "seed": 4,
+  "gold": 150,
+  "deck": [
+   "sala",
+   "frost"
+  ],
+  "salida": [
+   "2,2"
+  ],
+  "cofres": [
+   "1,0(d3,NO)",
+   "0,2(d2,O)",
+   "1,3(d2,SO)"
+  ],
+  "eventos": [
+   "merchant@4,1(d3,NE)",
+   "shrine@3,0(d3,NE)",
+   "guild@4,3(d3,SE)"
+  ],
+  "lados": 5,
+  "dmed": "2.7",
+  "reliq": [
+   "balance"
+  ],
+  "piezas": [
+   "7x",
+   "7x",
+   "7x"
+  ]
+ }
+]

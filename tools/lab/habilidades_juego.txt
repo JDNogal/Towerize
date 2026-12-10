@@ -1,0 +1,168 @@
+## Arqueros · Arqueros Raudos (arrow.rapid)
+ rain «Lluvia de Flechas» 2r: Cada 30 s, si hay un objetivo, llueven 8 flechas en un radio de 1,5 centrado en él. Cada flecha hace el 60% del daño de la torre a un enemigo al azar dentro del radio.
+ poison «Puntas envenenadas» 3r: Cada golpe tiene un 50% de aplicar 1 stack de veneno al enemigo.
+ burst «Ráfaga» 2r: Uno de cada 6 disparos lanza 2 flechas a la vez al mismo objetivo.
+## Arqueros · Ballesteros (arrow.xbow)
+ charged «Disparo cargado» 2r: Cada 30 s dispara al enemigo con más vida actual dentro del rango y lo mata de un golpe. Mini-élites y Élites pierden el 20% de su vida máxima y los Jefes el 10%. Ignora la armadura.
+ racha «Racha» 3r: Cada acierto seguido al mismo enemigo suma Racha, hasta 3. Cada punto da +10% de daño y +5% de velocidad de ataque. Se pierde al cambiar de objetivo o al matarlo.
+ mark «Marca de cazador» 2r: Cada impacto deja al enemigo marcado durante 4 s: todas tus torres y unidades tienen un +10% de probabilidad de crítico contra él.
+## Catapulta · Trebuchet (cata.treb)
+ arsenal «Arsenal improvisado» 2r: Cada disparo es al azar: roca (daño completo), barril de brea (60% del daño; deja un charco de 4 s que deja pegajosos a los enemigos, hasta un 40% de ralentización) o colmena (40% del daño; un enjambre pica 3 s a todos en 1,1: 20% del daño de la torre por segundo como daño físico, +50% a los enemigos ralentizados). La brea es inflamable.
+ debris «Restos del asedio» 2r: Cada munición deja algo en el camino durante 5 s. Roca: cascotes que hacen tropezar (aturden 0,6 s) al primer enemigo que los cruza. Brea: el charco dura 2 s más. Colmena: un panal que suelta otro enjambre (2 s) cuando pasa un enemigo.
+ breach «Rompemurallas» 2r: Cada impacto de roca aplica armadura rota a todos los alcanzados: −5 de armadura durante 8 s, acumulable hasta −10.
+## Catapulta · Ogros Lanzarrocas (cata.ogre)
+ roll «Rodar» 2r: La roca rueda 4 en vez de 3.
+ crush «Aplastar» 2r: Los enemigos arrollados por una roca quedan aturdidos 0,4 s. Los jefes, la mitad.
+ presion «Presión» 2r: Cada enemigo que arrolla una roca suma Presión. Con 30, la siguiente roca es una avalancha: rueda 8, hace 3× el daño del disparo a hasta 12 enemigos y los empuja 0,5 hacia atrás.
+## Cañoneros · Cañón de riel (cannon.rail)
+ perfor «Perforación total» 1r: El disparo ya no pierde daño al atravesar enemigos.
+ recarga «Recarga en caliente» 1r: Por cada enemigo que mata un disparo, la siguiente carga es un 5% más rápida (hasta un 40%).
+ estela «Estela iónica» 1r: La línea del disparo queda electrificada 3 s: cada segundo hace un 10% del daño del disparo como daño eléctrico y deja electrizados a los enemigos que la pisan.
+## Cañoneros · Drones bombarderos (cannon.bomb)
+ escuad «Escuadrilla» 2r: 3 drones en vez de 2.
+ picado «Bombardeo en picado» 2r: Cada 14 s, un dron se lanza en picado contra el grupo de enemigos más grande y estalla: 8× el daño de una bomba, con el doble de área. Alcanza también a los voladores. La torre reconstruye el dron en 5 s.
+ metafil «Metralla afilada» 2r: Las bombas sueltan metralla: cada una aplica 1 stack de sangrado a los enemigos que alcanza.
+## Cryomago · Hechicero Helado (frost.hel)
+ frzh «Congelación» 3r: Cada golpe tiene un 10% de congelar al enemigo 1 s.
+ icicle «Témpanos» 3r: Cada 25 s, si hay un objetivo, caen 4 témpanos en un radio de 1,5 centrado en él. Cada uno hace el 500% del daño del golpe (mágico) en un área de 0,5 y ralentiza a los alcanzados.
+ shatter «Fragilidad» 3r: Cuando un enemigo congelado por esta torre se descongela, estalla en escarcha: hace daño mágico de ×1,5 el daño de un disparo a todos los enemigos a 1 o menos.
+## Cryomago · Guardián de la Ventisca (frost.vent)
+ deep «Escarcha profunda» 3r: La ralentización del aura crece cuanto más tiempo lleva el enemigo dentro: del 50% al entrar hasta el 55% tras 4 s.
+ resv «Reserva de escarcha» 2r: El frío del aura llena su Reserva de escarcha: con unos 3 enemigos dentro, en unos 30 s, y antes cuantos más haya. Llena, congela a todos los de dentro 2 s. Los jefes, la mitad.
+ bite «Escarcha intensa» 2r: El daño del aura a cada enemigo sube un +10% por cada segundo que lleva dentro, hasta un +40%. Vuelve a cero si sale del aura.
+## Augur Voltaico · Señor de la Tormenta (augur.lord)
+ drench «Lluvia» 2r: La nube llueve: los enemigos bajo ella quedan mojados (3 s). Reciben un +20% de daño eléctrico, quedan congelados más tiempo y se les apaga la quemadura.
+ cumulo «Cumulonimbo» 1r: La nube es un 40% más grande.
+ hail «Granizo» 2r: Cada segundo cae granizo sobre todos los enemigos bajo la nube: 30% del daño de la torre como daño físico.
+## Augur Voltaico · Heraldo del Juicio (augur.herald)
+ wrath «Ira divina» 2r: El rayo del juicio hace además un 8% de la vida actual de su objetivo (los jefes, la mitad).
+ fork «Rayo bifurcado» 2r: El rayo del juicio se divide y cae también sobre el enemigo más cercano a su objetivo (2,5), con la mitad de daño.
+ fulg «Fulgurita» 2r: Donde cae el rayo del juicio, el suelo se vuelve cristal durante 4 s: cada segundo, los enemigos que lo pisan reciben daño eléctrico y 1 stack de electrizado.
+## Orbe arcano · Foco Arcano (orb.foco)
+ hex «Maleficio» 2r: Cada orbe deja resistencia mágica rota a su objetivo: −5 por orbe, hasta −10.
+ nova «Nova Arcana» 2r: Cada 6 orbes que impactan, el siguiente estalla en una nova: 2× el daño del orbe como daño mágico a todos en 1,2.
+ poly «Polimorfia» 2r: Cada orbe tiene un 10% de dejar transformado (en rana) a su objetivo durante 3 s. Las élites, la mitad; los jefes son inmunes.
+## Orbe arcano · Segador de Almas (orb.reap)
+ raise «Alzar a los caídos» 2r: Los enemigos que mata el orbe (salvo jefes) se alzan como espectros durante 5 s, hasta 3 a la vez. Caminan hacia los portales y bloquean y golpean a los enemigos que encuentran.
+ knight «Caballero Espectral» 1r: Cada 10 espectros alzados aparece un Caballero Espectral durante 12 s: mucho más resistente, bloquea por completo a todo lo que no sea jefe (a los jefes, en parte) y golpea en área. Al desvanecerse lanza un grito de ultratumba: los enemigos a 2 quedan aterrados 1,5 s.
+ harvest «Cosecha de almas» 2r: Cada enemigo que muere por el orbe o por sus espectros entrega su alma: +1% de daño del orbe y de los espectros durante el resto de la partida, hasta +30%.
+## Láser de arco · Red eléctrica (laser.red)
+ fence «Valla eléctrica» 2r: Los enemigos que cruzan un arco de la red reciben 3× el daño de un tick y quedan aturdidos 0,5 s. Como mucho una vez cada 3 s por enemigo.
+ shortc «Cortocircuito» 2r: Cada golpe tiene un 25% de saltar a otro enemigo que esté a 1,5 de cualquier otra torre de la red, con el 60% del daño.
+ overload «Sobrecarga» 2r: Cada 15 s, toda la red descarga a la vez: 3× el daño de un tick a todos los enemigos dentro del rango de cualquiera de sus torres.
+## Láser de arco · Arco voltaico (laser.volt)
+ hv «Alto voltaje» 3r: Cada tick del arco añade 1,5 de carga en vez de 1.
+ ground «Toma de tierra» 2r: La descarga hace también el 35% de su daño a los enemigos a 1 del objetivo.
+ jump «Arco saltarín» 1r: Tras descargar, el arco salta solo al siguiente enemigo, que empieza con el 35% de la carga.
+## Búnker · Supresión (bunker.sup)
+ trigger «Gatillo fácil» 3r: La cadencia sube aún más mientras dispara: hasta +50% extra con la Cadencia llena (cargador).
+ magz «Cargador ampliado» 3r: El cargador tiene +15 balas.
+ expan «Balas expansivas» 3r: Cada bala tiene un 10% de aplicar 1 stack de sangrado.
+## Búnker · Nido de francotirador (bunker.nido)
+ concen «Concentración» 3r: Gana Concentración mientras apunta: tarda el triple en disparar, pero cada disparo hace +230% de daño.
+ lmark «Marcador láser» 2r: La torre apunta con un láser visible: su objetivo queda fijado y cada golpe de tus torres y unidades le hace +2,5 de daño plano. No se acumula.
+ blink «Sin pestañear» 1r: Si un disparo mata a su objetivo, durante 2 s se concentra el doble de rápido.
+## Robots · Mechas (robots.mecha)
+ drill «¡Giga Taladro!» 2r: Cada 20 s, si hay enemigos, el mecha carga desde su bandera 4 hacia los portales con un taladro que ocupa todo el carril: 2× su daño a todo lo que atraviesa y los empuja media casilla.
+ react «Blindaje reactivo» 3r: Cada golpe que recibe un robot tiene un 25% de rebotar: el robot recibe la mitad de daño y devuelve al atacante el 100% de su propio daño.
+ shoulder «Cañón de hombro» 2r: Cada 6 s, el mecha dispara un misil al enemigo más fuerte a 3 de su bandera: 2× su daño en un área de 0,8.
+## Robots · Androides kamikaze (robots.kami)
+ reens «Reensamblaje rápido» 3r: Los androides caídos se reensamblan en 5 s.
+ decoy «Señuelo» 2r: Cada 15 s, un androide pita 1,5 s: los enemigos a 2 se amontonan a su alrededor, y entonces explota con doble de daño.
+ scrap «Chatarra volátil» 2r: Al explotar, cada androide suelta 3 piezas que caen cerca y explotan un segundo después con el 60% de su daño.
+## Enjambre de nanitos · Hackeo (nano.hack)
+ infect «Infección» 3r: Los enemigos que toca el enjambre quedan infectados 4 s: reciben un +15% de daño de todas las fuentes.
+ virus «Virus» 2r: Cuando muere un enemigo infectado, la infección salta a los enemigos a 1,5 o menos.
+ reprog «Reprogramar» 2r: Cada segundo, un enemigo infectado tiene un 30% de atacar al enemigo más cercano con el daño del enjambre. Si mata o muere, la infección pasa a otro enemigo cercano.
+## Enjambre de nanitos · Enjambre devorador (nano.devour)
+ hunger «Hambre voraz» 3r: El enjambre crece un 8% por enemigo devorado, hasta ×1,8.
+ acid «Ácido nanométrico» 3r: Cada segundo, los enemigos dentro del enjambre sufren armadura rota y resistencia mágica rota: −2 de cada una, acumulable hasta −10.
+ bottom «Sin fondo» 2r: Al empezar la oleada, el enjambre conserva el 50% del crecimiento de la anterior.
+## Altar de runas · Altar mayor (altar.altar)
+ twin «Runas gemelas» 2r: El altar lanza 2 runas a la vez.
+ major «Runa mayor» 2r: Los bufos de las runas son un 50% más fuertes y duran 2 s más.
+ affin «Afinidad» 1r: Puedes marcar una torre favorita (botón de bandera): recibe la mitad de todas las runas.
+## Altar de runas · Senda rúnica (altar.senda)
+ cadena «Cadena rúnica» 1r: Cuando una runa se activa, se activan también las que estén a 2 de ella.
+ persist «Runa persistente» 1r: Cada runa aguanta 2 activaciones antes de gastarse.
+ sello «Sello mayor» 1r: Cada 6 runas lanza un sello: ocupa todo el ancho del camino y 3 de largo, con el efecto de la runa que toque un 50% más fuerte. No caduca: se activa cuando tiene 4 enemigos encima o cuando el primero va a salir de él.
+## Dron de mantenimiento · Helipuerto (dron.dron)
+ fleet «Flota» 2r: 2 drones en vez de 1.
+ overclock «Overclock» 2r: La torre que ajusta un dron dispara ×2 más rápido durante 5 s. Con Overclock, el dron no se para: cuando ya ha dado todos los ajustes de crítico, sigue repartiendo Overclock (primero a las torres que están disparando).
+ weld «Asistencia de campo» 2r: Mientras vuela, el dron cura cada segundo un 5% a las unidades a 1,5 y les da un escudo del 10% de su vida.
+## Dron de mantenimiento · Dron petrolero (dron.petro)
+ mancha «Mancha de aceite» 2r: Charcos de brea un 25% más grandes y que ralentizan un 15% más.
+ chispazo «Chispazo» 2r: Cada 6 s, el dron dispara a un enemigo que esté sobre uno de sus charcos: poco daño, pero las chispas saltan a todos los del charco, les ponen 2 stacks de quemadura y prenden la brea.
+ municion «Munición incendiaria» 1r: Las torres de la misma pieza que el dron, o pegadas a él, ponen 1 stack de quemadura con cada disparo (como mucho, 2 por segundo cada torre).
+## Envenenadora · Alquimista (poison.alch)
+ plague «Plaga» 2r: Cuando muere un enemigo envenenado por esta torre, el 50% de sus stacks pasa a los enemigos cercanos (2).
+ catal «Catalizador» 3r: El veneno de esta torre hace un +15% de daño a los enemigos que ya están sufriendo daño por otro estado distinto.
+ flask «Matraz volátil» 2r: Cada 20 s, lanza un matraz a la zona de su rango con más enemigos y crea allí un charco extra de veneno durante 4 s.
+## Envenenadora · Pestilencia (poison.pest)
+ ponz «Ponzoña» 2r: Cada vez que esta torre aplica veneno, pone 1.3 veces los stacks.
+ toxin «Toxina letal» 3r: +10% de probabilidad de crítico, y el veneno de esta torre hace más daño cuanta más vida tiene el objetivo: nada a los pequeños y hasta un +10% a élites y jefes.
+ epid «Epidemia» 3r: Cuando muere un enemigo envenenado por esta torre, explota y hace a los enemigos a 1,5 o menos daño elemental igual al 15% del veneno que le quedaba.
+## Monasterio · Monjes de Batalla (monk.fist)
+ chi «Chi interior» 3r: El golpe espiritual de cada monje pasa a añadir un 40% de su daño como daño mágico.
+ fists «Puños veloces» 3r: Los monjes golpean con un −15% de enfriamiento.
+ counter «Contraataque» 2r: Cada golpe que recibe un monje tiene un 20% de probabilidad de devolverlo al instante con un golpe propio.
+## Monasterio · Maestros Ebrios (monk.drunk)
+ gourd «Trago de calabaza» 3r: Cuando un monje baja del 50% de vida, bebe de su calabaza (como mucho una vez cada 8 s): se cura un 20% de su vida máxima y queda ebrio 5 s.
+ stagger «Tambaleo» 2r: Mientras está ebrio, el monje esquiva un 25% de los golpes.
+ fireb «Llamarada etílica» 2r: Al beber, el monje escupe un cono de alcohol en llamas (1,5) que aplica quemadura a los enemigos de delante.
+## Baluarte · Paladines (bastion.pal)
+ heal «Manos curativas» 3r: Cada 10 s, cura a todos sus soldados un 20% de su vida máxima.
+ wall «Muro de escudos» 3r: Los soldados reciben un 10% menos de daño y cada uno tiene corpulencia 2: detiene solo a un enemigo grande, o a dos enemigos normales a la vez.
+ sacred «Aura sagrada» 2r: Las unidades aliadas (soldados y héroe) a 2 o menos de la bandera ganan +5 de armadura y +5 de resistencia mágica.
+## Baluarte · Asesinos (bastion.ass)
+ dodge «Esquiva» 3r: Cada golpe que reciben los soldados tiene un 20% de ser esquivado.
+ cut «Filo sangrante» 3r: Cada golpe tiene un 10% de aplicar 1 stack de sangrado. Además, cada golpe a un enemigo con sangrado le hace al instante el daño de todos sus stacks, aunque esté quieto.
+ back «Golpe por la espalda» 3r: El primer golpe de cada soldado a un enemigo nuevo hace ×2 de daño.
+## Tesla · Cadena (tesla.cad)
+ cond «Conductor» 3r: El rayo rebota 1 vez más (rebote). Si no quedan enemigos nuevos a su alcance, rebota de vuelta a los que ya tocó.
+ disch «Descarga» 3r: Cada impacto tiene un 10% de aturdir al enemigo 0,5 s. Los jefes, la mitad.
+ storm «Pararrayos» 2r: Cada 8 s, si hay un objetivo, cae un rayo sobre el enemigo con más vida dentro del rango. Hace 5× el daño del disparo y también rebota.
+## Tesla · Electrocutor (tesla.ele)
+ accum «Acumulador» 3r: Cada impacto aplica 2 stacks de electrizado en vez de 1.
+ short «Cortocircuito» 2r: Cuando un enemigo llega a 10 stacks de electrizado, recibe un golpe extra de 3× el daño del disparo y pierde todos sus stacks.
+ reson «Resonancia» 3r: Los stacks de electrizado duran 6 s en vez de 4 s.
+## Salamandra · Corazón Volcánico (sala.volc)
+ erupt «Erupción» 2r: Mientras el Calor está lleno, cada 6 s estalla un anillo de fuego alrededor de la torre: aplica 6 stacks de quemadura a todos los enemigos a 1,5 o menos. No gasta Calor.
+ flare «Llamarada» 2r: Con el Calor alto, el cono también llega más lejos: hasta +0,5 casillas de alcance con el Calor lleno.
+ embr «Brasas internas» 1r: La salamandra se enfría el doble de despacio cuando no tiene objetivo, así que conserva el Calor entre grupos de enemigos.
+## Salamandra · Aliento de Forja (sala.forge)
+ melt «Fundir» 2r: Mientras su objetivo tenga 20 stacks de quemadura o más, cada segundo le aplica armadura rota: −2 de armadura, acumulable hasta −10.
+ blue «Llama azul» 2r: Cuando su objetivo supera 30 stacks de quemadura, la llama se vuelve azul y además le hace cada segundo un 25% del daño de su quemadura como daño mágico.
+ sbite «Mordisco» 2r: Cada 5 s, la salamandra muerde al enemigo que está quemando: un golpe de daño físico igual a 20× sus stacks por tick.
+## Lanzallamas · Detonador (flame.detn)
+ overp «Sobrepresión» 2r: La explosión es un 30% más grande y hace un +30% de daño.
+ chainr «Reacción en cadena» 2r: La explosión deja 6 stacks de quemadura a los enemigos que alcanza. Además, un enemigo envenenado explota al momento, sin esperar a los 30 stacks.
+ tarb «Bidones de brea» 2r: Cada 12 s deja un bidón de brea en el camino, dentro de su alcance (hasta 1 a la vez). Al tocarlo un enemigo ardiendo, o el fuego, explota: 15× el daño de un tick a 1 y deja brea ardiendo.
+## Lanzallamas · Muro de fuego (flame.muro)
+ morew «Más muros» 2r: Mantiene 2 franjas de fuego a la vez, en puntos distintos del camino.
+ densef «Combustible denso» 2r: Las franjas duran 2 s más y meten un +25% de stacks de quemadura.
+ ash «Humo y ceniza» 2r: Dentro de una franja, los enemigos van un 25% más lentos y atacan a tus unidades un 25% más despacio.
+## Chorro de ácido · Corrosión (acid.corr)
+ conc «Ácido concentrado» 3r: Cada golpe rompe −2 de armadura (armadura rota), acumulable hasta −10, en vez de −1 hasta −5.
+ pudd «Charcos» 2r: Los enemigos que mata el veneno de esta torre se deshacen en un charco de veneno que dura 2 s.
+ sores «Llagas» 2r: Cuando un enemigo se queda sin armadura, cada golpe del chorro tiene un 50% de aplicarle 1 stack de sangrado.
+## Chorro de ácido · Nube viajera (acid.cloud)
+ dfront «Doble frente» 1r: Suelta 2 nubes a la vez. En los cruces, cada una se va por una rama distinta.
+ slowadv «Avance lento» 2r: La nube avanza un 30% más despacio y mete un +50% de stacks de veneno.
+ trailx «Estela tóxica» 2r: La nube deja tras de sí un rastro de veneno que dura 3 s. Además, si alcanza a un enemigo ardiendo, estalla: daño de veneno igual a 10× sus stacks a todos a 1.
+## Torre sónica · Rave de la Resistencia (sonic.spk)
+ bass «Bajo profundo» 2r: Cada 8 s, si hay enemigos, lanza una onda grave: 2× el daño y aturde 0,6 s a los que alcanza.
+ seren «Serenata bélica» 2r: Invoca a un guitarrista rebelde junto a la torre: sus acordes golpean en área (1, 50% del daño) y cada 2 s curan un 5% a las unidades a 2. Si cae, vuelve a los 10 s.
+ feedb «Acople» 2r: Los enemigos ralentizados dentro de su alcance reciben un +15% de daño de tus torres.
+## Torre sónica · Torre sónica gigante (sonic.giant)
+ daze «Desorientación» 1r: Los enemigos empujados quedan desorientados: se paran 0,4 s y el siguiente golpe que reciben hace un +50%.
+ echo «Eco» 2r: Al apagarse una onda, hay un 75% de que suene una réplica con el 60% del daño.
+ swall «Muro de sonido» 1r: Las ondas empujan también a los voladores, y las élites y los jefes resisten menos el empuje (×1,5 antes de su resistencia).
+## Criaturas alienígenas · Colmena (alien.hive)
+ larva «Larvas» 3r: Al morir, cada criatura suelta 2 larvas que pelean 6 s (con menos vida y daño).
+ brood «Puesta» 3r: Cada 10 s nace una criatura extra, hasta 2 más que el grupo. Las extra no reaparecen al morir.
+ swcor «Mordisco ácido» 3r: Cada criatura que muerde al mismo enemigo le deja resistencia mágica rota: −6 mientras siga encima (puede quedar negativa).
+## Criaturas alienígenas · Depredadores (alien.pred)
+ devour «Devorar» 3r: Si el enemigo baja del 15% de vida (élites y jefes no), se lo comen de golpe y se curan la mitad de su vida.
+ ambush «Emboscada» 2r: Cada 9 s, un depredador salta sobre un enemigo a su alcance, le hace el doble de daño y lo aturde 0,6 s.
+ frenzy «Frenesí» 3r: Al matar, ataca un 15% más rápido durante 4 s (se acumula hasta 3 veces).
